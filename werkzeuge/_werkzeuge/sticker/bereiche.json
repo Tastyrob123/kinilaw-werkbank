@@ -1,0 +1,110 @@
+{
+ "quelle": "bau.py aus fundus/fundus.json (Sticker-Elemente) und 03-marke/programm (P06)",
+ "bereiche": [
+  {
+   "id": "marke",
+   "gruppe": "sticker",
+   "name": "Sticker aus dem Markenbuch",
+   "format": "rund Ø 96 mm · sieben Sticker",
+   "satz": "Das Siegel Hamburg · Siargao mit dem K, Siargao · General Luna und Hamburg mit ihren Koordinaten auf Kokos und in den Standortfarben Kokospalme und Hafenblau, dazu «Fisch nach Fang» auf Calamansi und «Roher Fisch · sofort gegessen» auf Kokos.",
+   "wozu": "Gebaut wie das Siegel des Markenbuchs: Grund, Doppelring, Umschrift oben und unten, in der Mitte das K, der Schriftzug oder die Raute.",
+   "pdf": "/kinilaw-werkbank/werkzeuge/_werkzeuge/sticker/haus/pdf/kinilaw-sticker-marke.pdf",
+   "sticker": [
+    {
+     "element": "siegel",
+     "bild": "haus/vorbild/siegel.webp",
+     "namen": {
+      "oben": "HAMBURG · 53°33' N",
+      "unten": "SIARGAO · 9°47' N",
+      "mitte": "Zeichen K"
+     }
+    },
+    {
+     "element": "sticker-siargao",
+     "bild": "haus/vorbild/sticker-siargao.webp",
+     "namen": {
+      "oben": "SIARGAO · GENERAL LUNA",
+      "unten": "9°47' N · 126°09' E",
+      "mitte": "Schriftzug KINILAW"
+     }
+    },
+    {
+     "element": "sticker-hamburg",
+     "bild": "haus/vorbild/sticker-hamburg.webp",
+     "namen": {
+      "oben": "HAMBURG",
+      "unten": "53°33' N · 10°00' E",
+      "mitte": "Schriftzug KINILAW"
+     }
+    },
+    {
+     "element": "sticker-siargao-palme",
+     "bild": "haus/vorbild/sticker-siargao-palme.webp",
+     "namen": {
+      "oben": "9°47' N · 126°09' E",
+      "unten": "SIARGAO",
+      "mitte": "Schriftzug KINILAW"
+     }
+    },
+    {
+     "element": "sticker-hamburg-blau",
+     "bild": "haus/vorbild/sticker-hamburg-blau.webp",
+     "namen": {
+      "oben": "53°33' N · 10°00' E",
+      "unten": "HAMBURG",
+      "mitte": "Schriftzug KINILAW"
+     }
+    },
+    {
+     "element": "sticker-fang",
+     "bild": "haus/vorbild/sticker-fang.webp",
+     "namen": {
+      "oben": "FISCH NACH FANG",
+      "unten": "HAMBURG · SIARGAO",
+      "mitte": "Raute"
+     }
+    },
+    {
+     "element": "sticker-roh",
+     "bild": "haus/vorbild/sticker-roh.webp",
+     "namen": {
+      "oben": "ROHER FISCH",
+      "unten": "SOFORT GEGESSEN",
+      "mitte": "Raute"
+     }
+    }
+   ],
+   "quelle": "10-markenbuch/siegel.py (STICKER, siegel()) · fundus/elemente"
+  },
+  {
+   "id": "verpackung",
+   "gruppe": "sticker2",
+   "name": "Verpackung und Lieferung",
+   "format": "rund Ø 216 und 96 mm · Etikett 120 × 60 mm",
+   "satz": "Der Bowl-Deckel mit dem Schriftzug und den Koordinaten beider Orte, das Siegel rund mit dem K, das Siegel Hamburg Gänsemarkt und das Verschluss-Etikett «Erst beim Essen angiessen».",
+   "wozu": "Aus dem Verpackungsprogramm von KINILAW: Deckel, Siegel und Verschluss für Mitnahme und Lieferung.",
+   "pdf": "/kinilaw-werkbank/werkzeuge/_werkzeuge/sticker/haus/pdf/kinilaw-sticker-verpackung.pdf",
+   "sticker": [
+    {
+     "element": "bowl-deckel",
+     "bild": "haus/vorbild/bowl-deckel.webp"
+    },
+    {
+     "element": "siegel-rund",
+     "bild": "haus/vorbild/siegel-rund.webp"
+    },
+    {
+     "svg": "haus/siegel-gaensemarkt.svg",
+     "id": "siegel-gaensemarkt",
+     "name": "Siegel Hamburg Gänsemarkt",
+     "bild": "haus/vorbild/siegel-gaensemarkt.webp"
+    },
+    {
+     "element": "etikett",
+     "bild": "haus/vorbild/etikett.webp"
+    }
+   ],
+   "quelle": "03-marke/programm/liste.json (P01, P04, P05, P06) · fundus/elemente"
+  }
+ ]
+}

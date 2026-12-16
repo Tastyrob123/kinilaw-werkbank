@@ -1,0 +1,260 @@
+{
+ "_hinweis": "Hausangaben für Guests (gelesen über _bau/hausdatei.py von reception.py, _bau/haus_js_bau.py, _bau/ohne_server_bau.py). Prüfung 07.12.2026 reception-F71: vorher fest im Code. reception-F75: Name und Ansprechperson stehen nur in der gemeinsamen Hausdatei ../_haus/haus.json (Abschnitt «haus»); hier steht, was Guests allein braucht.",
+ "zeitzone": "Asia/Manila",
+ "bereich_antworten": "Vom Haus beantwortet",
+ "karten_start": [
+  {
+   "titel": "Öffnungszeiten",
+   "zeile": "Siargao und Hamburg",
+   "frage": "Wann haben Sie geöffnet?"
+  },
+  {
+   "titel": "Die Karte",
+   "zeile": "Sechs Gerichte",
+   "frage": "Was steht auf der Karte?"
+  },
+  {
+   "titel": "Kinilaw",
+   "zeile": "Roh essen",
+   "frage": "Was ist Kinilaw?"
+  },
+  {
+   "titel": "Fisch",
+   "zeile": "Aus der Region",
+   "frage": "Woher kommt der Fisch?"
+  }
+ ],
+ "chat_start": "Öffnungszeiten, die Karte, die Säuren, der Fisch, die beiden Orte.",
+ "themen": [
+  [
+   "Öffnungszeiten",
+   "offen|geöffnet|öffn|schliess|geschlossen|\\buhr|wann|heute|feiertag|weihnacht|heiligabend|silvester|ostern|\\bopen|opening|\\bclos|\\bhours?\\b|\\btime\\b|today|tonight|\\blate\\b"
+  ],
+  [
+   "Kinder & Hunde",
+   "kind|baby|famili|hochstuhl|hund|tier|kids|children|child|family|high ?chair|dog|pet"
+  ],
+  [
+   "Ernährung & Allergien",
+   "vegan|vegetar|fleischlos|pflanzlich|gluten|laktose|allerg|nuss|nüsse|halal|unverträglich|vegetarian|allerg|nut"
+  ],
+  [
+   "Fisch",
+   "fisch|thun|lachs|garnel|krabb|meeresfr|\\broh\\b|\\brohe|gefror|fish|tuna|salmon|seafood|\\braw\\b|frozen"
+  ],
+  [
+   "Säuren & Zutaten",
+   "säure|sauer|essig|calamansi|kokos|ingwer|scharf|zutat|acid|vinegar|coconut|ginger|spicy|ingredient"
+  ],
+  [
+   "Zahlung & WLAN",
+   "wlan|wi-?fi|internet|passwort|mit karte|kartenzahlung|bargeld|bezahl|zahlen|gutschein|paypal|credit|card|cash|\\bpay|voucher|gift"
+  ],
+  [
+   "Karte & Gerichte",
+   "karte|gericht|essen|schale|bowl|preis|kost|teuer|portion|menu|dish|food|price|eat"
+  ],
+  [
+   "Geschichte",
+   "geschicht|kinilaw|kilaw|ceviche|bedeut|herkunft|history|meaning"
+  ],
+  [
+   "Standorte",
+   "\\bwo\\b|adresse|anschrift|standort|hausnummer|strasse|straße|anfahrt|parken|parkpl|gänsemarkt|where|address|location|direction|parking"
+  ],
+  [
+   "Kontakt & Reservierung",
+   "telefon|anruf|nummer|reserv|buchen|tisch für|personen|gruppe|kontakt|mail|whatsapp|phone|call|book|table for|contact|email"
+  ],
+  [
+   "Mitnahme & Lieferung",
+   "liefer|bestell|mitnehm|mitnahme|abhol|to ?go|lieferando|wolt|deliver|takeaway|take away|order"
+  ]
+ ],
+ "fotos": {
+  "_hinweis": "Fotos der Website (website/assets/bild/bNN-<breite>.webp) für Guests; reception-F72: vorher fest in reception.js. pool = Reihe für Bilder ohne Thema; ansicht = Kopf-Foto je Ansicht; thema = drei Fotos je Thema der Fragen (das erste ist das Foto des Themas); bereich = Foto und Zeichen je Bereich des Grundwissens. bereich_frei = Fotos für neue Bereiche, die Julie anlegt.",
+  "pool": [
+   "b14",
+   "b20",
+   "b31",
+   "b08",
+   "b22",
+   "b36",
+   "b11",
+   "b02",
+   "b29",
+   "b10",
+   "b19",
+   "b24",
+   "b01",
+   "b07",
+   "b09",
+   "b12",
+   "b13",
+   "b15",
+   "b16",
+   "b18",
+   "b21",
+   "b23",
+   "b25",
+   "b26",
+   "b27",
+   "b28",
+   "b32",
+   "b33",
+   "b34",
+   "b04"
+  ],
+  "ansicht": {
+   "eingang": "b20-800",
+   "gefragt": "b11-800",
+   "nachgetragen": "b10-1200",
+   "wissen": "b24-1200",
+   "chat": "b31-1200"
+  },
+  "thema": {
+   "Öffnungszeiten": [
+    "b31",
+    "b18",
+    "b24"
+   ],
+   "Kinder & Hunde": [
+    "b25",
+    "b12",
+    "b05"
+   ],
+   "Ernährung & Allergien": [
+    "b01",
+    "b13",
+    "b16"
+   ],
+   "Fisch": [
+    "b36",
+    "b26",
+    "b15"
+   ],
+   "Säuren & Zutaten": [
+    "b07",
+    "b11",
+    "b20"
+   ],
+   "Karte & Gerichte": [
+    "b28",
+    "b33",
+    "b17"
+   ],
+   "Geschichte": [
+    "b03",
+    "b23",
+    "b21"
+   ],
+   "Standorte": [
+    "b30",
+    "b19",
+    "b06"
+   ],
+   "Kontakt & Reservierung": [
+    "b08",
+    "b29",
+    "b04"
+   ],
+   "Mitnahme & Lieferung": [
+    "b14",
+    "b22",
+    "b32"
+   ],
+   "Zahlung & WLAN": [
+    "b27",
+    "b10",
+    "b34"
+   ],
+   "Other questions": [
+    "b35",
+    "b09",
+    "b02"
+   ]
+  },
+  "bereich": {
+   "Öffnungszeiten": "b24",
+   "Standorte": "b30",
+   "Die Karte": "b28",
+   "Die eigene Schale": "b33",
+   "Säuren & Zutaten": "b07",
+   "Fisch": "b36",
+   "Geschichte": "b26",
+   "KINILAW": "b27",
+   "Your answers": "b10"
+  },
+  "bereich_zeichen": {
+   "Öffnungszeiten": "uhr",
+   "Standorte": "pin",
+   "Die Karte": "menu",
+   "Die eigene Schale": "menu",
+   "Säuren & Zutaten": "glas",
+   "Fisch": "kugel",
+   "Geschichte": "kalender",
+   "KINILAW": "haus"
+  },
+  "bereich_frei": [
+   "b14",
+   "b16",
+   "b19",
+   "b31",
+   "b32",
+   "b12",
+   "b33",
+   "b34"
+  ],
+  "stellen": {
+   "_hinweis": "Feste Stellen in Guests (reception-F72 Nachprüfung): start = Kopf von Overview, wartet/ohne_antwort = Karten «Waiting for you», antworten/fassungen/veroeffentlichen = drei Wege unten, weg = fünf Schritte «How a question travels», vorschlaege = Tafel Suggestions, ersatz = Kopf ohne eigenes Foto, standard = Bild ohne Thema, zeilen = Foto je Zeile des Grundwissens. Werte unverändert aus reception.js übernommen.",
+   "start": "b14-1800",
+   "wartet": "b11",
+   "ohne_antwort": "b20",
+   "antworten": "b10",
+   "fassungen": "b31",
+   "veroeffentlichen": "b29",
+   "weg": [
+    "b35",
+    "b17",
+    "b12",
+    "b09",
+    "b34"
+   ],
+   "vorschlaege": "b08",
+   "ersatz": "b08-1200",
+   "standard": "b14",
+   "zeilen": {
+    "zeiten": "b31",
+    "siargao": "b19",
+    "hamburg": "b30",
+    "telefon": "b08",
+    "gerichte": "b28",
+    "karte": "b17",
+    "pflanzlich": "b01",
+    "namen": "b05",
+    "siargao-karte": "b32",
+    "schale": "b33",
+    "saeuren": "b20",
+    "kaennchen": "b13",
+    "zutaten": "b11",
+    "fisch-siargao": "b36",
+    "fisch-hamburg": "b26",
+    "gefroren": "b15",
+    "region": "b29",
+    "kilaw": "b03",
+    "belegt": "b23",
+    "so": "b16",
+    "sinuglaw": "b22",
+    "ceviche": "b21",
+    "haus": "b27",
+    "schichten": "b02",
+    "tisch-siargao": "b35",
+    "mitnahme": "b14",
+    "raum-siargao": "b25",
+    "raum-hamburg": "b30"
+   },
+   "_hinweis_kinilaw": "KINILAW 11.12.2026: Wege («How a question travels») und «Publish» mit eigenen Fotos, damit in der Übersicht kein Foto zweimal steht."
+  }
+ },
+ "_hinweis_kinilaw": "KINILAW 11.12.2026: Themen, Vorschläge, Bereiche und Fotos für KINILAW (Deutsch, Suchmuster Deutsch und Englisch). Fotoplätze bNN zeigen KINILAW-Fotos (haus/werk/fotos.py). Ansprechperson nicht belegt: Bereich der eigenen Antworten ohne Namen."
+}

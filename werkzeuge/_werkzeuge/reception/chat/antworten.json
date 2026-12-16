@@ -1,0 +1,681 @@
+{
+ "haus": "KINILAW",
+ "start": "Öffnungszeiten, die Karte, die Säuren, der Fisch, die beiden Orte.",
+ "stand": "2026-12-11T15:55:06+08:00",
+ "kontakt": {
+  "telefon": "Siargao +63 917 555 0142 · Hamburg +49 40 555 014 20"
+ },
+ "antworten": [
+  {
+   "id": "f:zeiten",
+   "bereich": "Öffnungszeiten",
+   "frage": "Öffnungszeiten",
+   "antwort": "Siargao: 10–21 Uhr · Hamburg: 11–22 Uhr",
+   "woerter": [
+    "offen",
+    "geöffnet",
+    "öffnungszeiten",
+    "öffnen",
+    "schliessen",
+    "geschlossen",
+    "uhr",
+    "uhrzeit",
+    "wann",
+    "zeit",
+    "zeiten",
+    "heute",
+    "abend",
+    "open",
+    "opening",
+    "hours",
+    "close",
+    "closing",
+    "time",
+    "today",
+    "tonight",
+    "siargao",
+    "hamburg"
+   ],
+   "braucht": [
+    "offen",
+    "geöffnet",
+    "öffnungszeiten",
+    "öffnen",
+    "öffnet",
+    "schliessen",
+    "schliesst",
+    "geschlossen",
+    "uhr",
+    "uhrzeit",
+    "wann",
+    "zeit",
+    "zeiten",
+    "open",
+    "opening",
+    "hours",
+    "close",
+    "closing",
+    "closed",
+    "time",
+    "when",
+    "until"
+   ]
+  },
+  {
+   "id": "f:siargao",
+   "bereich": "Standorte",
+   "frage": "Siargao",
+   "antwort": "Der erste Laden steht auf Siargao, vor der Nordostküste von Mindanao. Gegessen wird hier vor allem am Tisch.",
+   "woerter": [
+    "siargao",
+    "insel",
+    "philippinen",
+    "wo",
+    "standort",
+    "standorte",
+    "ort",
+    "liegen",
+    "island",
+    "philippines",
+    "where",
+    "location"
+   ],
+   "link": {
+    "text": "Siargao",
+    "href": "/kinilaw-werkbank/werkzeuge/siargao.html"
+   }
+  },
+  {
+   "id": "f:hamburg",
+   "bereich": "Standorte",
+   "frage": "Hamburg",
+   "antwort": "Der zweite Laden steht zentral am Gänsemarkt. Zum Mitnehmen, geliefert oder an einem der zehn bis zwölf Plätze.",
+   "woerter": [
+    "hamburg",
+    "gänsemarkt",
+    "wo",
+    "standort",
+    "standorte",
+    "ort",
+    "liegen",
+    "mitnehmen",
+    "liefern",
+    "plätze",
+    "where",
+    "location",
+    "takeaway",
+    "delivery"
+   ],
+   "link": {
+    "text": "Hamburg",
+    "href": "/kinilaw-werkbank/werkzeuge/hamburg.html"
+   }
+  },
+  {
+   "id": "f:telefon",
+   "bereich": "Standorte",
+   "frage": "Telefon",
+   "antwort": "Siargao: +63 917 555 0142 · Hamburg: +49 40 555 014 20",
+   "woerter": [
+    "telefon",
+    "telefonnummer",
+    "nummer",
+    "anrufen",
+    "anruf",
+    "erreichen",
+    "kontakt",
+    "phone",
+    "call",
+    "number",
+    "contact"
+   ],
+   "braucht": [
+    "telefon",
+    "telefonnummer",
+    "nummer",
+    "anrufen",
+    "anruf",
+    "erreichen",
+    "kontakt",
+    "phone",
+    "call",
+    "number",
+    "contact"
+   ]
+  },
+  {
+   "id": "f:gerichte",
+   "bereich": "Die Karte",
+   "frage": "Die Gerichte",
+   "antwort": "Sechs Gerichte, an jedem Ort gleich gebaut. Der Fisch kommt aus der Region: auf Siargao vom Morgenmarkt, in Hamburg aus Nord- und Ostsee.",
+   "woerter": [
+    "karte",
+    "speisekarte",
+    "gerichte",
+    "gericht",
+    "essen",
+    "speisen",
+    "angebot",
+    "menu",
+    "food",
+    "dishes"
+   ],
+   "link": {
+    "text": "Zur Karte",
+    "href": "/kinilaw-werkbank/werkzeuge/karte.html"
+   }
+  },
+  {
+   "id": "f:karte",
+   "bereich": "Die Karte",
+   "frage": "Auf der Karte",
+   "antwort": "Auf der Karte:\n- K01 CLOUD 9 · Tuba: Kokosessig, Ingwer, Calamansi, auf Knoblauchreis.\n- K02 JACKING HORSE · Sinuglaw: Roher Fisch und Schweinebauch vom Grill.\n- K03 ÖVELGÖNNE · Gata: In Kokosmilch, auf schwarzem Klebreis.\n- K04 LANDUNGSBRÜCKEN · Kilawen: Gegarte Meeresfrüchte in Zuckerrohressig.\n- K05 ROCK ISLAND · Puso: Bananenblüte in Nipa-Essig, pflanzlich.\n- K06 TUASON · Kurat: Auf der Haut abgeflammt, mit der schärfsten Säure.",
+   "woerter": [
+    "karte",
+    "speisekarte",
+    "gerichte",
+    "menu",
+    "dishes"
+   ],
+   "link": {
+    "text": "Zur Karte",
+    "href": "/kinilaw-werkbank/werkzeuge/karte.html"
+   }
+  },
+  {
+   "id": "f:pflanzlich",
+   "bereich": "Die Karte",
+   "frage": "Pflanzlich",
+   "antwort": "Auf der Karte:\n- K05 ROCK ISLAND · Puso: Bananenblüte in Nipa-Essig, pflanzlich.",
+   "woerter": [
+    "pflanzlich",
+    "vegan",
+    "vegetarisch",
+    "vegetarier",
+    "veganer",
+    "fleischlos",
+    "ohne",
+    "bananenblüte",
+    "vegetarian",
+    "plant",
+    "veggie"
+   ],
+   "link": {
+    "text": "Zur Karte",
+    "href": "/kinilaw-werkbank/werkzeuge/karte.html"
+   }
+  },
+  {
+   "id": "f:namen",
+   "bereich": "Die Karte",
+   "frage": "Die Namen",
+   "antwort": "Die Namen kommen von Wellen auf Siargao und Orten in Hamburg.",
+   "woerter": [
+    "namen",
+    "name",
+    "heissen",
+    "heisst",
+    "wellen",
+    "names"
+   ],
+   "braucht": [
+    "namen",
+    "name",
+    "heissen",
+    "heisst",
+    "benannt",
+    "names",
+    "called"
+   ]
+  },
+  {
+   "id": "f:siargao-karte",
+   "bereich": "Die Karte",
+   "frage": "Nur auf Siargao",
+   "antwort": "Neben den sechs Gerichten stehen auf Siargao eigene Gerichte mit Fisch von dort.\n- S01 DEL CARMEN · Bangus: Bauch vom Milchfisch in Nipa-Säure, mit grüner Mango und Atchara. Benannt nach dem Mangrovenwald von Del Carmen.\n- S02 MAGPUPUNGKO · Pusit: Tintenfisch, kurz blanchiert, in Kokos-Säure, auf Kamote mit Ananas vom Grill. Benannt nach den Felsenbecken bei Pilar.\n- P3 LUMPIA-KELCH · Zum Teilen: Drei Kelche aus ausgebackenem Lumpia-Teig, gefüllt mit Bananenblüte in Nipa-Säure und reifer Mango.",
+   "woerter": [
+    "siargao",
+    "nur",
+    "eigene",
+    "teilen",
+    "lumpia",
+    "bangus",
+    "pusit",
+    "tintenfisch",
+    "milchfisch",
+    "only"
+   ],
+   "link": {
+    "text": "Siargao",
+    "href": "/kinilaw-werkbank/werkzeuge/siargao.html"
+   }
+  },
+  {
+   "id": "f:schale",
+   "bereich": "Die eigene Schale",
+   "frage": "Die eigene Schale",
+   "antwort": "Sechs Schritte. Basis, Fisch, Säure, Crunch und Kraut gehören in jede Schale.\n- Basis: Knoblauchreis, schwarzer Klebreis, Kamote vom Grill oder grüne Papaya mit Gurke.\n- Kilaw: Fisch aus dem Fang des Tages, gegarte Meeresfrüchte oder Bananenblüte.\n- Säure: TUBA, GATA, ILOKO, NIPA oder KURAT, passend zum Fisch.\n- Vom Grill: Schweinebauch, Tokwa oder Ananas.\n- Frisch: Bis zu zwei aus Gurke, grüner Mango, reifer Mango, Avocado und Atchara.\n- Abschluss: Ein Crunch, ein Kraut und auf Wunsch ein Öl.",
+   "woerter": [
+    "eigene",
+    "schale",
+    "selbst",
+    "zusammenstellen",
+    "build",
+    "own",
+    "bowl",
+    "basis",
+    "toppings"
+   ],
+   "link": {
+    "text": "Zur Karte",
+    "href": "/kinilaw-werkbank/werkzeuge/karte.html"
+   },
+   "braucht": [
+    "schale",
+    "schalen",
+    "eigene",
+    "selbst",
+    "zusammenstellen",
+    "kombinieren",
+    "aussuchen",
+    "basis",
+    "toppings",
+    "build",
+    "own",
+    "bowl",
+    "bowls"
+   ]
+  },
+  {
+   "id": "f:saeuren",
+   "bereich": "Säuren & Zutaten",
+   "frage": "Fünf Säuren",
+   "antwort": "Jede kommt aus einer anderen Gegend der Philippinen. An jedem Ort stehen dieselben fünf auf der Karte, von der mildesten bis zur schärfsten.\n- GATA · Mindanao: Kokosmilch, Kokosessig, Calamansi, Ingwer, Zitronengras\n- TUBA · Visayas: Kokosessig, Calamansi, Kokoswasser, Ingwer, rote Zwiebel\n- NIPA · Bulacan: Nipa-Essig, grüne Mango, Biasong, Ingwer, rote Zwiebel\n- ILOKO · Nord-Luzon: Zuckerrohressig, Calamansi, Zwiebel, Knoblauch, Siling labuyo\n- KURAT · Iligan: Pinakurat, gewürzter Kokosessig, mit Calamansi und Knoblauch",
+   "woerter": [
+    "säure",
+    "säuren",
+    "sauer",
+    "essig",
+    "mild",
+    "scharf",
+    "schärfste",
+    "acid",
+    "vinegar",
+    "sour",
+    "spicy"
+   ],
+   "link": {
+    "text": "Zur Karte",
+    "href": "/kinilaw-werkbank/werkzeuge/karte.html"
+   }
+  },
+  {
+   "id": "f:kaennchen",
+   "bereich": "Säuren & Zutaten",
+   "frage": "Die Säure am Tisch",
+   "antwort": "Die Säure kommt im Kännchen dazu und wird am Tisch angegossen.",
+   "woerter": [
+    "säure",
+    "kännchen",
+    "angiessen",
+    "angegossen",
+    "tisch",
+    "sauce"
+   ]
+  },
+  {
+   "id": "f:zutaten",
+   "bereich": "Säuren & Zutaten",
+   "frage": "Neun Zutaten von den Philippinen",
+   "antwort": "An jedem Ort dieselben. Sie machen den grössten Teil jedes Gerichts aus, alles ausser dem Fisch.\n- Calamansi\n- Kokosessig und Tuba\n- Kokosmilch\n- Ingwer\n- Siling labuyo\n- Rote Zwiebel\n- Biasong und Dayap\n- Grüne Mango\n- Ube und Kamote",
+   "woerter": [
+    "zutaten",
+    "zutat",
+    "philippinen",
+    "calamansi",
+    "kokos",
+    "ingwer",
+    "mango",
+    "ube",
+    "kamote",
+    "ingredients"
+   ]
+  },
+  {
+   "id": "f:fisch-siargao",
+   "bereich": "Fisch",
+   "frage": "Fisch auf Siargao",
+   "antwort": "Fisch und Meeresfrüchte kommen auf Siargao vom Markt, je nach Fang.\n- Gelbflossen-Thun\n- Tanigue\n- Talakitok\n- Malasugi\n- Bangus\n- Garnelen\n- Tintenfisch\n- Seeigel",
+   "woerter": [
+    "fisch",
+    "meeresfrüchte",
+    "markt",
+    "fang",
+    "thun",
+    "thunfisch",
+    "garnelen",
+    "seeigel",
+    "siargao",
+    "fish",
+    "seafood",
+    "tuna"
+   ],
+   "braucht": [
+    "fisch",
+    "fische",
+    "meeresfrüchte",
+    "markt",
+    "fang",
+    "thun",
+    "thunfisch",
+    "garnelen",
+    "seeigel",
+    "tintenfisch",
+    "fish",
+    "seafood",
+    "tuna"
+   ]
+  },
+  {
+   "id": "f:fisch-hamburg",
+   "bereich": "Fisch",
+   "frage": "Fisch in Hamburg",
+   "antwort": "Aus Nord- und Ostsee und aus Aquakultur der Region. Krabben gegart.\n- Makrele\n- Hering\n- Dorsch\n- Steinbutt\n- Lachsforelle\n- Nordseekrabben",
+   "woerter": [
+    "fisch",
+    "nordsee",
+    "ostsee",
+    "aquakultur",
+    "makrele",
+    "hering",
+    "dorsch",
+    "steinbutt",
+    "lachsforelle",
+    "krabben",
+    "hamburg",
+    "fish"
+   ],
+   "braucht": [
+    "fisch",
+    "fische",
+    "nordsee",
+    "ostsee",
+    "aquakultur",
+    "makrele",
+    "hering",
+    "dorsch",
+    "steinbutt",
+    "lachsforelle",
+    "krabben",
+    "nordseekrabben",
+    "fish"
+   ]
+  },
+  {
+   "id": "f:gefroren",
+   "bereich": "Fisch",
+   "frage": "Vorher gefroren",
+   "antwort": "24 Stunden wird Fisch für den Rohverzehr vorher gefroren, nach der Pflicht der EU. −20 Grad Celsius mindestens. Erst danach wird er roh angemacht.",
+   "woerter": [
+    "gefroren",
+    "gefrieren",
+    "tiefgefroren",
+    "roh",
+    "sicher",
+    "eu",
+    "frozen",
+    "raw",
+    "safe"
+   ]
+  },
+  {
+   "id": "f:region",
+   "bereich": "Fisch",
+   "frage": "Fisch aus der Region",
+   "antwort": "Fisch wird nicht importiert.",
+   "woerter": [
+    "importiert",
+    "import",
+    "region",
+    "regional",
+    "herkunft",
+    "woher",
+    "imported"
+   ]
+  },
+  {
+   "id": "f:kilaw",
+   "bereich": "Geschichte",
+   "frage": "Was ist Kinilaw?",
+   "antwort": "So sagt man es in den Visayas, der Inselgruppe in der Mitte der Philippinen. Kinilaw ist das Gericht dazu: roher Fisch, angemacht mit Essig und Zitrus, gegessen, solange er innen roh und kühl ist.",
+   "woerter": [
+    "kinilaw",
+    "kilaw",
+    "bedeutet",
+    "bedeutung",
+    "heisst",
+    "roh",
+    "gericht",
+    "meaning"
+   ],
+   "link": {
+    "text": "Die Geschichte",
+    "href": "/kinilaw-werkbank/werkzeuge/geschichte.html"
+   }
+  },
+  {
+   "id": "f:belegt",
+   "bereich": "Geschichte",
+   "frage": "Belegt seit Jahrhunderten",
+   "antwort": "Auf den Philippinen wird Kinilaw seit Jahrhunderten so gegessen: roh, mit Säure angemacht, sofort.\n- Butuan, 10.–13. Jh.: In Butuan auf Mindanao liegen gewürfelte Fischgräten neben Hälften der Tabon-tabon-Frucht.\n- Wörterbuch 1613: Das erste Wörterbuch der Region verzeichnet das Wort.\n- Fernandez und Alegre 1991: Fernandez und Alegre schreiben «Kinilaw: A Philippine Cuisine of Freshness».",
+   "woerter": [
+    "geschichte",
+    "alt",
+    "jahrhunderte",
+    "butuan",
+    "wörterbuch",
+    "history",
+    "old"
+   ],
+   "link": {
+    "text": "Die Geschichte",
+    "href": "/kinilaw-werkbank/werkzeuge/geschichte.html"
+   }
+  },
+  {
+   "id": "f:so",
+   "bereich": "Geschichte",
+   "frage": "So wird Kinilaw gegessen",
+   "antwort": "- Roh: Der Fisch des Tages wird roh in Würfel geschnitten, kurz bevor er an den Tisch geht.\n- Sauer: Essig, Calamansi, Ingwer und rote Zwiebel kommen dazu. Die Säure gart den Fisch nur an der Oberfläche.\n- Sofort: Gegessen wird gleich danach. Innen ist der Fisch noch roh und kühl.",
+   "woerter": [
+    "gegessen",
+    "sofort",
+    "roh",
+    "sauer",
+    "würfel",
+    "eat",
+    "raw"
+   ]
+  },
+  {
+   "id": "f:sinuglaw",
+   "bereich": "Geschichte",
+   "frage": "Sinuglaw und Kilawin",
+   "antwort": "Sinuglaw verbindet Kinilaw mit Schweinebauch vom Grill. Bei Kilawin wird das Fleisch vorher gegart.",
+   "woerter": [
+    "sinuglaw",
+    "kilawin",
+    "kilawen",
+    "schweinebauch",
+    "fleisch",
+    "pork",
+    "meat"
+   ]
+  },
+  {
+   "id": "f:ceviche",
+   "bereich": "Geschichte",
+   "frage": "Kinilaw und Ceviche",
+   "antwort": "- Herkunft: Philippinen, vor allem Visayas und Mindanao (Ceviche: Peru, Pazifikküste)\n- Säure: Essig aus Kokos, Nipa oder Zuckerrohr, dazu Calamansi (Ceviche: Saft der Limette)\n- Gegessen: Sofort nach dem Anmachen (Ceviche: Nach kurzer Marinade)",
+   "woerter": [
+    "ceviche",
+    "unterschied",
+    "peru",
+    "vergleich",
+    "difference"
+   ],
+   "link": {
+    "text": "Die Geschichte",
+    "href": "/kinilaw-werkbank/werkzeuge/geschichte.html"
+   }
+  },
+  {
+   "id": "f:haus",
+   "bereich": "KINILAW",
+   "frage": "KINILAW",
+   "antwort": "Roher Fisch in Kokosessig und Calamansi, sofort gegessen, wie auf den Philippinen. Auf Siargao und in Hamburg.",
+   "woerter": [
+    "kinilaw",
+    "restaurant",
+    "konzept",
+    "was",
+    "über",
+    "about",
+    "concept"
+   ]
+  },
+  {
+   "id": "f:schichten",
+   "bereich": "KINILAW",
+   "frage": "Drei Schichten",
+   "antwort": "KINILAW ist so gebaut, dass es an jedem weiteren Ort gleich funktioniert.\n- Kern: An jedem Ort gleich: die Marke, die Technik mit rohem Fisch und Säure, der Aufbau der Schalen, die Küche, der Service.\n- Ursprung: An jedem Ort gleich und der grösste Teil jedes Gerichts: Säure, Sud, Würze und Toppings von den Philippinen.\n- Region: Je Ort verschieden: Fisch und Meeresfrüchte aus Region und Saison, Gemüse und Kräuter von dort. Fisch wird nicht importiert.",
+   "woerter": [
+    "schichten",
+    "kern",
+    "ursprung",
+    "region",
+    "gleich",
+    "system"
+   ]
+  },
+  {
+   "id": "f:tisch-siargao",
+   "bereich": "KINILAW",
+   "frage": "Am Tisch auf Siargao",
+   "antwort": "Der Fisch kommt auf warmem Reis oder kalter Papaya, die Säure im Kännchen dazu und wird am Tisch angegossen.",
+   "woerter": [
+    "tisch",
+    "sitzen",
+    "hier",
+    "reis",
+    "papaya",
+    "siargao",
+    "dine"
+   ],
+   "braucht": [
+    "tisch",
+    "sitzen",
+    "hier essen",
+    "dine",
+    "reis",
+    "papaya",
+    "serviert"
+   ]
+  },
+  {
+   "id": "f:mitnahme",
+   "bereich": "KINILAW",
+   "frage": "Mitnahme und Lieferung",
+   "antwort": "In Hamburg liegt der Schwerpunkt auf Mitnahme und Lieferung. Wer bleibt, sitzt an einem der zehn bis zwölf Plätze.",
+   "woerter": [
+    "mitnahme",
+    "mitnehmen",
+    "lieferung",
+    "liefern",
+    "abholen",
+    "plätze",
+    "sitzplätze",
+    "hamburg",
+    "takeaway",
+    "delivery",
+    "seats"
+   ]
+  },
+  {
+   "id": "f:raum-siargao",
+   "bereich": "KINILAW",
+   "frage": "Der Raum auf Siargao",
+   "antwort": "Ein offenes Haus mit Bögen zum Garten. Am Abend leuchten die Wellenleuchten über den Tischen. Bögen und Nischen in warmem Kalkputz, Rattan und Geflecht, Olivenbäume und Monstera. Dazu dunkles Holz und grober, kantiger Naturstein.",
+   "woerter": [
+    "raum",
+    "garten",
+    "draussen",
+    "einrichtung",
+    "nipa",
+    "dach",
+    "siargao",
+    "garden",
+    "outside"
+   ],
+   "braucht": [
+    "raum",
+    "räume",
+    "garten",
+    "draussen",
+    "einrichtung",
+    "dach",
+    "aussehen",
+    "room",
+    "garden",
+    "outside",
+    "inside"
+   ]
+  },
+  {
+   "id": "f:raum-hamburg",
+   "bereich": "KINILAW",
+   "frage": "Der Raum in Hamburg",
+   "antwort": "Bögen in Kalkputz, Tresen aus Teak, Olivenbäume, hinter den Fenstern Backstein.",
+   "woerter": [
+    "raum",
+    "tresen",
+    "einrichtung",
+    "hamburg",
+    "drinnen",
+    "inside"
+   ],
+   "braucht": [
+    "raum",
+    "räume",
+    "tresen",
+    "einrichtung",
+    "drinnen",
+    "aussehen",
+    "room",
+    "inside"
+   ]
+  }
+ ],
+ "karten": [
+  [
+   "Öffnungszeiten",
+   "Siargao und Hamburg",
+   "Wann haben Sie geöffnet?"
+  ],
+  [
+   "Die Karte",
+   "Sechs Gerichte",
+   "Was steht auf der Karte?"
+  ],
+  [
+   "Kinilaw",
+   "Roh essen",
+   "Was ist Kinilaw?"
+  ],
+  [
+   "Fisch",
+   "Aus der Region",
+   "Woher kommt der Fisch?"
+  ]
+ ]
+}

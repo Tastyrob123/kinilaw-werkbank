@@ -1,0 +1,32 @@
+{
+ "zeit": "2026-12-11T15:55:06+08:00",
+ "fassung": 0,
+ "notiz": "Erste Veröffentlichung: Antworten der Website",
+ "daten": {
+  "team": {},
+  "eintraege": [],
+  "nachgetragen": [],
+  "karten": [
+   {
+    "titel": "Öffnungszeiten",
+    "zeile": "Siargao und Hamburg",
+    "frage": "Wann haben Sie geöffnet?"
+   },
+   {
+    "titel": "Die Karte",
+    "zeile": "Sechs Gerichte",
+    "frage": "Was steht auf der Karte?"
+   },
+   {
+    "titel": "Kinilaw",
+    "zeile": "Roh essen",
+    "frage": "Was ist Kinilaw?"
+   },
+   {
+    "titel": "Fisch",
+    "zeile": "Aus der Region",
+    "frage": "Woher kommt der Fisch?"
+   }
+  ]
+ }
+}

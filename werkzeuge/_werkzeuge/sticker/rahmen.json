@@ -1,0 +1,19 @@
+{
+ "_quelle": "~/Cloud-Haeuser/kinilaw-werkzeuge/OFFEN.md (Seitenleiste des Kontrollpanels)",
+ "zeiten": [
+  "Siargao · 10–21 Uhr",
+  "Hamburg · 11–22 Uhr"
+ ],
+ "telefone": [
+  {
+   "t": "+63 917 555 0142",
+   "link": "tel:+639175550142",
+   "ort": "Siargao"
+  },
+  {
+   "t": "+49 40 555 014 20",
+   "link": "tel:+494055501420",
+   "ort": "Hamburg"
+  }
+ ]
+}

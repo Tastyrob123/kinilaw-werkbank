@@ -1,0 +1,20 @@
+{
+ "ArchivoExpanded-100_900.woff2": {
+  "familie": "Archivo SemiBold Expanded",
+  "copyright": "Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)",
+  "lizenz": "",
+  "lizenz_adresse": "http://scripts.sil.org/OFL"
+ },
+ "DMMono-400.woff2": {
+  "familie": "DM Mono",
+  "copyright": "Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)",
+  "lizenz": "",
+  "lizenz_adresse": "http://scripts.sil.org/OFL"
+ },
+ "InstrumentSans-400_600.woff2": {
+  "familie": "Instrument Sans",
+  "copyright": "Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)",
+  "lizenz": "",
+  "lizenz_adresse": "https://scripts.sil.org/OFL"
+ }
+}

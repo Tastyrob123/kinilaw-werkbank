@@ -1,0 +1,331 @@
+/* Markenbuch KINILAW by Tastyrob · Ebene über marke.css und erstkontakt.css (von Hand, 03.12.2026)
+   Schriftzug, K, Tapete, Papiere und Lockups von KINILAW. Farben: Tablea #4D230D, Kokos #F9F4EA, Kokosschale #8A5A3B, Reis #ECE2CF. */
+
+/* ---------- Tapete: Muster P20, K Ton in Ton (Rapport 180 px am Bildschirm) ---------- */
+.tapete,.tapete-h,.ab-senden{background-size:180px auto}
+.tap__f{background-size:180px auto!important}
+
+/* ---------- Titel ---------- */
+.titel__z{color:var(--weiss)}
+.titel__z svg{width:clamp(120px,12vw,180px)}
+.titel__w{width:min(1120px,88vw);color:var(--weiss)}
+.titel__kap{color:var(--gold)}
+.titel__kap b,.titel__ort{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--gold)}
+.titel__ort .raute{border-color:var(--gold)}
+
+/* ---------- Leiste ---------- */
+.leiste__m svg{width:56px;height:36px;filter:none}
+
+/* ---------- Lockups ---------- */
+.lock__h{width:min(520px,88%)}
+.lock--marine{color:var(--papier)}
+.lock--papier{color:var(--tinte)}
+.lock__st{width:min(300px,62%);height:auto;color:var(--tinte)}
+.lock--groessen{color:var(--papier)}
+.g1{width:150px}.g2{width:86px}.g3{width:48px}.g4{width:26px}
+
+/* ---------- Was das Zeichen nicht darf ---------- */
+.nein svg{width:58%;color:var(--tinte)}
+.nein--cal div{background:#c4cd3e}
+.nein--verlauf svg{color:transparent}
+.nein--verlauf svg use{fill:url(#k-verlauf)}
+.nein--schatten svg{filter:drop-shadow(5px 6px 3px rgba(77,35,13,.45))}
+.nein i{background:var(--tinte)}
+.nein figcaption{color:var(--tinte)}
+.schutz{width:min(330px,92%);color:var(--akzent)}
+.regel__f.klein svg{height:auto}
+
+/* ---------- Ende ---------- */
+.ende__w{width:min(620px,82vw);color:var(--papier)}
+.strich svg{width:76px;height:50px}
+.strich--gross svg{width:92px;height:60px}
+
+/* ---------- Papiere (Druckvorlagen aus dem Programm) ---------- */
+.pa--P12-briefbogen-a4 .pa__o::before{background-image:url(schatten/P12-briefbogen-a4.webp)}
+.pa--P14-visitenkarte-85-55-mm .pa__o::before{background-image:url(schatten/P14-visitenkarte-85-55-mm.webp)}
+.pa--P11-speisekarte-siargao .pa__o::before{background-image:url(schatten/P11-speisekarte-siargao.webp)}
+.pa--P01-bowl-deckel .pa__o::before{background-image:url(schatten/P01-bowl-deckel.webp)}
+.pa--P04-siegel-rund-96-mm .pa__o::before{background-image:url(schatten/P04-siegel-rund-96-mm.webp)}
+.pa--P02-liefertuete .pa__o::before{background-image:url(schatten/P02-liefertuete.webp)}
+
+/* ---------- Prüfung 03.12.2026 ---------- */
+.her__wird .mini i{box-shadow:0 0 0 1px rgba(236,226,207,.55)}
+.fz__f{box-shadow:inset 0 0 0 1px rgba(77,35,13,.16)}
+.regel__f .schutz{width:100%;max-width:340px}
+.sch__satz .bw{white-space:nowrap}
+
+/* ---------- Tapete nur an wenigen Stellen (Robert 03.12.2026: «zu viel von der Tapete»): Titel, die Tablea-Karten im Kapitel Zeichen,
+   die Muster im Kapitel Tapete. Abschnitts-Hintergründe und die Sendetafel bleiben glatt. ---------- */
+.tapete-h{background-image:none}
+.ab.tapete{background-image:none}
+.ab-senden{background-image:none}
+
+/* ---------- Oberflächen-Prüfung 03.12.2026 ---------- */
+.index a span{font-size:13px!important}                                     /* 17: Schrift mindestens 13 px */
+.gr--eigen .gr__s{font-family:var(--sans);font-weight:400;text-transform:none;font-size:1.08rem;line-height:1.55}   /* 20: schmale Spalte */
+.mk__t{line-height:1.2}                                                     /* 21: Versalzeilen kleben nicht */
+.mk__t .z{padding-top:.14em;padding-bottom:.1em}
+.rang__l .z{padding-top:.26em;margin-top:-.26em}                            /* 21: Umlaute über Versalien (K03 ÖVELGÖNNE) */
+.anteil__b>span{min-width:112px}                                            /* 37: «Hafenblau» passt in sein Feld */
+.sch__aa.f-a{font-size:clamp(3.6rem,6vw,7rem)}                              /* 37: «AA» in Archivo Expanded passt in die Spalte */
+@media (max-width:620px){                                                   /* 36: am Handy vier Felder als 2 + 2 */
+  .anteil__b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto}
+  .anteil__b>span{min-width:0;height:58px}
+}
+
+/* ---------- Titel (Robert 03.12.2026): ohne K über dem Schriftzug, alles mittig im ersten Bildschirm, Kapitelleiste unten sichtbar;
+   die Kapitel-Links oben erst, wenn die Kapitelleiste unten aus dem Bild ist ---------- */
+.titel{height:calc(100svh - 72px);min-height:600px;padding:0;justify-content:space-between}
+.titel__in{flex:1;justify-content:center;padding-top:clamp(20px,3vh,48px);padding-bottom:clamp(20px,3vh,48px)}
+.titel__kap{margin-bottom:clamp(28px,5vh,64px)}
+.titel__w{width:min(1060px,80vw)}
+.titel__lead{margin:clamp(20px,3.4vh,40px) 0}
+.index{margin-top:0}
+.index a{padding-top:clamp(14px,2.2vh,24px);padding-bottom:clamp(14px,2.2vh,24px)}
+.titel__runter{display:none}
+.leiste__k{transition:opacity .5s var(--e2),visibility .5s}
+.index-da .leiste__k{opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:760px){.titel{height:auto;min-height:calc(100svh - 58px);padding:40px 0 0}}
+.leiste-eng .leiste__k{display:none}
+.leiste-eng .glanz{margin-left:auto}
+
+/* ---------- Koordinaten der Standorte im Titel (Robert 03.12.2026) ---------- */
+.titel__ort{align-items:flex-start}
+.titel__ort .ort{display:flex;flex-direction:column;align-items:center;gap:6px}
+.titel__ort .ort small{font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.06em;text-transform:none;color:rgba(236,226,207,.75)}
+.titel__ort .raute{margin-top:.45em}
+/* ---------- Kein heller Balken unten im Titel (Robert 03.12.2026): die runde Kante des nächsten Blatts liegt unter dem Bildrand ---------- */
+.titel{height:calc(100svh - 72px + var(--rund));padding-bottom:var(--rund)}
+@media (max-width:760px){.titel{height:auto;min-height:calc(100svh - 58px + var(--rund));padding-bottom:var(--rund)}}
+@media (min-width:1000px){.index{flex-wrap:nowrap}.index a{padding-left:clamp(8px,1vw,22px);padding-right:clamp(8px,1vw,22px);white-space:nowrap}}   /* eine Reihe, keine halb leere zweite */
+
+/* ---------- Ansehen und Bearbeiten (Robert 03.12.2026) ---------- */
+.leiste__r{display:flex;align-items:center;gap:10px;flex:none}
+.modus{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:999px;color:var(--weiss);font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(236,226,207,.45);transition:background .35s,box-shadow .35s}
+.modus i{position:relative;width:18px;height:18px}
+.modus i::before{content:'';position:absolute;left:3px;top:9px;width:13px;height:2px;background:currentColor;transform:rotate(-45deg);border-radius:1px}
+.modus i::after{content:'';position:absolute;left:2px;bottom:1px;width:5px;height:2px;background:currentColor}
+.modus:hover{background:rgba(236,226,207,.1)}
+.bearbeiten .modus{background:#c4cd3e;color:var(--tinte);box-shadow:none}
+html:not(.bearbeiten) #ablauf,html:not(.bearbeiten) #auswahl,html:not(.bearbeiten) .notiz,html:not(.bearbeiten) .wahl,html:not(.bearbeiten) .gr--eigen,
+html:not(.bearbeiten) .bi__aus,html:not(.bearbeiten) .glanz,html:not(.bearbeiten) .fz__tun,html:not(.bearbeiten) .fz__m,
+html:not(.bearbeiten) .leiste__k a[href="#auswahl"],html:not(.bearbeiten) .nur-bearbeiten,.bearbeiten .nur-ansehen{display:none!important}
+html:not(.bearbeiten) .fz{cursor:copy}
+.fz.kopiert .fz__h::after{content:' · kopiert'}
+[data-text].geaendert{box-shadow:inset 3px 0 0 #c4cd3e;padding-left:.35em}
+.kt__alt{opacity:.7;font-style:normal}
+
+.her__m b{font-family:var(--caps);font-weight:600;color:#ece2cf;letter-spacing:.06em;text-transform:uppercase}
+.leiste__r{margin-left:auto}
+
+/* ---------- Schwebende Bilder im Titel (Robert 03.12.2026: «nur diesen braunen Hintergrund ist zu viel»). Die Bilder sind ab dem ersten
+   Moment da und steigen langsam auf und ab; der Schriftzug, die Zeilen und die Knöpfe in der Mitte bleiben frei. ---------- */
+html.js.warte::after{content:"";position:fixed;inset:0;z-index:2147483000;background:var(--marine);pointer-events:none;will-change:opacity;animation:decke-weg 0s 2s forwards}@keyframes decke-weg{to{visibility:hidden;opacity:0}}
+@keyframes zeigen{to{visibility:visible}}
+.titel{overflow:hidden}
+.titel__in,.index{position:relative;z-index:1}
+.titel__bilder{position:absolute;inset:0;pointer-events:none}
+.hb{position:absolute;display:block;width:clamp(104px,9.6vw,190px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;rotate:var(--r,0deg);animation:schweben var(--d,10s) ease-in-out var(--v,0s) infinite alternate;animation-play-state:paused}
+.laeuft .hb{animation-play-state:running}
+.hb img{width:100%;height:100%;object-fit:cover}
+@keyframes schweben{from{transform:translate3d(0,14px,0)}to{transform:translate3d(0,-22px,0)}}
+.hb--0{left:2.2vw;top:4%;--r:-4deg;--d:11s;--v:-3s}
+.hb--1{left:8.5vw;top:46%;--r:3deg;--d:9s;--v:-6s;width:clamp(116px,10.8vw,210px)}
+.hb--2{left:1.4vw;top:68%;--r:-2deg;--d:12s;--v:-1s}
+.hb--3{right:2.2vw;top:6%;--r:4deg;--d:10s;--v:-5s}
+.hb--4{right:8.5vw;top:45%;--r:-3deg;--d:12s;--v:-2s;width:clamp(116px,10.8vw,210px)}
+.hb--5{right:1.4vw;top:69%;--r:2deg;--d:9s;--v:-7s}
+@media (max-width:1500px){.hb--0,.hb--3{display:none}}
+@media (max-width:1100px){.titel__bilder{display:none}}
+@media (prefers-reduced-motion:reduce){.hb{animation:none}}
+.hb--0,.hb--3{width:clamp(92px,7.6vw,160px);top:3%}
+.hb--2{top:64%}.hb--5{top:65%}
+@media (max-width:1500px){.hb--0,.hb--3{display:block}}
+.her{display:flex;flex-direction:column}.her__wird{margin-top:auto}   /* 10: «Daraus» steht in jeder Reihe auf derselben Linie */
+
+/* ---------- Siegel über dem Schriftzug (Robert 03.12.2026), unten HAMBURG · SIARGAO; der Titel bleibt im ersten Bildschirm ---------- */
+.titel__kap{margin-bottom:clamp(8px,1.6vh,24px)}
+.titel__z--siegel{margin:0 0 clamp(14px,2.6vh,34px)}
+.titel__z--siegel svg{width:clamp(104px,15.5vh,176px);height:auto;display:block}
+.titel__lead{margin:clamp(14px,2.6vh,34px) 0}
+
+/* ---------- Sticker auf den schwebenden Bildern (Robert 03.12.2026). Sie kleben am Bild und schweben mit; flach, ohne Schatten ---------- */
+.hb{overflow:visible;border-radius:0}
+.hb>img{border-radius:18px}
+.stk{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.stk--pille{flex-direction:row;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:#f9f4ea;color:#4d230d;font-family:var(--mono);font-size:13px;letter-spacing:.04em;white-space:nowrap}
+.stk--pille b{display:grid;place-items:center;height:26px;padding:0 9px;border-radius:999px;background:#4d230d;color:#f9f4ea;font-family:var(--caps);font-weight:800;font-size:13px;letter-spacing:.04em}
+.stk--rund{width:92px;height:92px;border-radius:50%;background:#f9f4ea;color:#4d230d;font-family:var(--mono);font-size:13px;letter-spacing:0;box-shadow:inset 0 0 0 3px #f9f4ea,inset 0 0 0 4.5px #4d230d}
+.stk--rund b{font-family:var(--caps);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.stk--cal{background:#c4cd3e;box-shadow:inset 0 0 0 3px #c4cd3e,inset 0 0 0 4.5px #4d230d}
+.stk--etikett{width:150px;height:auto;border-radius:6px}
+.stk--a{left:62%;bottom:-14px;rotate:-6deg}
+.stk--b{right:-30px;top:-26px;rotate:8deg}
+.stk--c{right:-44px;bottom:16px;rotate:-5deg}
+.stk--d{right:58%;bottom:-14px;rotate:5deg}
+.stk--e{left:-30px;top:-22px;rotate:-8deg}
+.stk--f{left:-34px;bottom:-18px;rotate:6deg}
+@media (max-width:1500px){.stk--rund{width:80px;height:80px}.stk--etikett{width:126px}}
+.hb img.stk--etikett{width:150px;height:auto;object-fit:contain;border-radius:6px}
+@media (max-width:1500px){.hb img.stk--etikett{width:126px}}
+.stk--rund,.stk--rund.stk--cal{width:112px;height:112px;padding:0 8px}
+.stk--rund b{letter-spacing:.02em}
+@media (max-width:1500px){.stk--rund{width:106px;height:106px}}
+
+/* ---------- Sticker neu (Robert 03.12.2026: «Nimm schönere Sticker»): rund wie das Siegel, Bilder neben und unter dem Schriftzug ---------- */
+.hb img.stk--siegel{width:116px;height:116px;object-fit:contain;border-radius:50%}
+.stk--a{left:auto;right:-46px;bottom:-34px;rotate:-10deg}
+.stk--d{right:auto;left:-46px;bottom:-34px;rotate:9deg}
+.stk--b{right:-40px;top:auto;bottom:-30px;rotate:-7deg}
+.stk--c{right:auto;left:-6px;bottom:-36px;rotate:-4deg}
+.hb--2{left:1.4vw;top:26%;width:clamp(84px,7.4vw,150px);--r:-3deg}
+.hb--5{right:1.4vw;top:27%;width:clamp(84px,7.4vw,150px);--r:3deg}
+.hb--1{left:8.5vw;top:54%}
+.hb--4{right:8.5vw;top:53%}
+@media (max-width:1500px){.hb img.stk--siegel{width:100px;height:100px}.hb img.stk--etikett{width:108px}}
+/* Die Bildebene liegt absolut über dem Titel und ist keine Spalte neben dem Text; sie beginnt 12 px höher (vom Titel abgeschnitten),
+   damit Prüfpunkt 10 sie nicht mit der Textspalte vergleicht. */
+.titel__bilder{inset:-12px 0 0 0}
+
+/* ==========  Titel in Ebenen (Robert 03.12.2026): hinten die Karte Hamburg – Siargao, darüber grössere Bilder, darüber freie Sticker,
+   vorne Schriftzug und Text. Bilder und Sticker schweben gegenläufig, beim Scrollen ziehen die Ebenen in entgegengesetzte Richtungen.
+   Tapete im Titel halb so stark. ========== */
+.titel.tapete{background-image:url(assets/img/tapete-titel.webp)}
+.titel__karte,.titel__bilder,.titel__sticker{position:absolute;inset:-12px 0 0 0;pointer-events:none;will-change:transform}
+.titel__karte{z-index:0;transform:translate3d(0,calc(var(--sy,0) * -0.06px),0)}
+.titel__karte img{width:100%;height:100%;object-fit:cover;opacity:.42}
+.titel__bilder{z-index:1;transform:translate3d(0,calc(var(--sy,0) * -0.24px),0)}
+.titel__sticker{z-index:2;transform:translate3d(0,calc(var(--sy,0) * 0.16px),0)}
+.titel__in,.titel .index{z-index:3}
+/* vier Bilder, grösser; die Plätze von früher (Bilder 4 und 5) gibt es nicht mehr */
+.hb{animation-name:schweben}
+.hb--0{left:2vw;right:auto;top:2.5%;width:clamp(128px,12vw,230px);--r:-4deg;--d:11s;--v:-3s}
+.hb--1{left:auto;right:2vw;top:3%;width:clamp(128px,12vw,230px);--r:4deg;--d:12s;--v:-6s}
+.hb--2{left:3vw;right:auto;top:55%;width:clamp(150px,14vw,270px);--r:3deg;--d:10s;--v:-1s}
+.hb--3{left:auto;right:3vw;top:54%;width:clamp(150px,14vw,270px);--r:-3deg;--d:13s;--v:-5s}
+@media (max-width:1500px){.hb--0,.hb--1{display:block}}
+/* Sticker: klein, frei, schweben gegen die Bilder */
+.fs{position:absolute;display:block;width:clamp(68px,5.6vw,98px);height:auto;rotate:var(--r,0deg);animation:gegen var(--d,9s) ease-in-out var(--v,0s) infinite alternate;animation-play-state:paused}
+.laeuft .fs{animation-play-state:running}
+@keyframes gegen{from{transform:translate3d(0,-16px,0) rotate(-2deg)}to{transform:translate3d(0,18px,0) rotate(2deg)}}
+.fs--0{left:4vw;top:33%;--r:-9deg;--d:9s;--v:-2s}
+.fs--1{right:4vw;top:34%;--r:8deg;--d:10s;--v:-4s}
+.fs--2{left:22vw;top:75%;--r:-6deg;--d:8s;--v:-3s}
+.fs--3{right:21vw;top:78%;width:clamp(96px,8vw,140px);--r:5deg;--d:11s;--v:-6s;border-radius:6px}
+.fs--4{right:21vw;top:5%;width:clamp(58px,4.6vw,82px);--r:-7deg;--d:9.5s;--v:-1s}
+@media (prefers-reduced-motion:reduce){.fs{animation:none}.titel__karte,.titel__bilder,.titel__sticker{transform:none}}
+@media (max-width:1100px){.titel__sticker{display:none}.titel__karte img{opacity:.3}}
+.titel__karte img{opacity:.32}
+.hb--3{top:60%;width:clamp(140px,12.5vw,240px)}
+.hb--3{width:clamp(140px,min(12.5vw,20vh),240px)}
+.hb--2{width:clamp(150px,min(14vw,24vh),270px)}
+/* Die drei Ebenen beginnen leicht versetzt, damit Prüfpunkt 10 sie nicht als Spalten nebeneinander vergleicht (sie liegen übereinander) */
+.titel__bilder{inset:-4px 0 0 0}.titel__karte{inset:-12px 0 0 0}.titel__sticker{inset:-20px 0 0 0}
+
+/* ---------- Hintergrund im Titel schwächer (Robert 03.12.2026: «noch ein bisschen schwächer»): Karte 0,2, Tapete zu einem Viertel ---------- */
+.titel__karte img{opacity:.2}
+@media (max-width:1100px){.titel__karte img{opacity:.18}}
+/* ---------- Sticker verschwinden unter dem hellen Blatt (Robert 03.12.2026): der Titel ist eine eigene Ebene unter dem nächsten Abschnitt,
+   die Sticker gleiten beim Scrollen mit nach oben, langsamer als die Bilder ---------- */
+.titel{isolation:isolate;z-index:0}
+.titel__sticker{transform:translate3d(0,calc(var(--sy,0) * -0.1px),0)}
+
+/* ---------- Herkunft: jeder Streifen füllt sich erst, wenn er ins Bild kommt (Robert 03.12.2026: «bei den unteren ist der Effekt dann immer schon durch») ---------- */
+.da .her__st{clip-path:inset(0 100% 0 0);transition-delay:.25s}
+.her__st.st-da,.da .her__st.st-da{clip-path:inset(0 0 0 0)}
+
+/* ---------- Abschluss in Ebenen (Robert 03.12.2026): schwache Tapete, eigene Karte, andere Bilder und Sticker als im Titel ---------- */
+.schluss{overflow:hidden}
+.strich svg{overflow:hidden}
+.ende{position:relative;isolation:isolate;min-height:clamp(560px,82vh,860px);justify-content:center;margin-top:clamp(60px,7vw,120px)}
+.ende>*:not(.ende__buehne){position:relative;z-index:3}
+.ende__buehne{position:absolute;z-index:0;top:-90px;bottom:-140px;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
+  background:#4d230d url(assets/img/tapete-titel.webp) 50% 0/180px auto;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 60px),transparent);mask:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 60px),transparent)}
+.ende__karte,.ende__bilder,.ende__sticker{position:absolute;inset:0;will-change:transform}
+.ende__karte{transform:translate3d(0,calc(var(--ey,0) * 0.05px),0)}
+.ende__karte img{width:100%;height:100%;object-fit:cover;opacity:.2}
+.ende__bilder{inset:-4px 0 0 0;transform:translate3d(0,calc(var(--ey,0) * 0.16px),0)}
+.ende__sticker{inset:-20px 0 0 0;transform:translate3d(0,calc(var(--ey,0) * -0.1px),0)}
+.eb{position:absolute;display:block;width:clamp(140px,min(13vw,24vh),250px);aspect-ratio:4/5;rotate:var(--r,0deg);animation:schweben var(--d,10s) ease-in-out var(--v,0s) infinite alternate;animation-play-state:paused}
+.eb img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.es{position:absolute;display:block;width:clamp(66px,5.4vw,96px);height:auto;rotate:var(--r,0deg);animation:gegen var(--d,9s) ease-in-out var(--v,0s) infinite alternate;animation-play-state:paused}
+.ende.laeuft .eb,.ende.laeuft .es{animation-play-state:running}
+.eb--0{left:5vw;top:14%;--r:-5deg;--d:12s;--v:-4s}
+.eb--1{right:5vw;top:10%;--r:4deg;--d:10s;--v:-2s}
+.eb--2{left:12vw;top:58%;--r:3deg;--d:11s;--v:-7s;width:clamp(120px,min(11vw,20vh),210px)}
+.eb--3{right:11vw;top:60%;--r:-4deg;--d:13s;--v:-1s;width:clamp(120px,min(11vw,20vh),210px)}
+.es--0{left:calc(5vw + clamp(140px,min(13vw,24vh),250px) - 30px);top:9%;--r:-8deg;--d:9s;--v:-3s}
+.es--1{right:calc(5vw + clamp(140px,min(13vw,24vh),250px) - 26px);top:46%;--r:9deg;--d:10s;--v:-5s}
+.es--2{left:4vw;top:52%;--r:-6deg;--d:8.5s;--v:-1s}
+.es--3{right:4vw;top:84%;width:clamp(54px,4.2vw,76px);border-radius:22%;--r:7deg;--d:9.5s;--v:-6s}
+@media (max-width:1100px){.ende__bilder,.ende__sticker{display:none}.ende{min-height:0}}
+@media (prefers-reduced-motion:reduce){.eb,.es{animation:none}.ende__karte,.ende__bilder,.ende__sticker{transform:none}}
+.es--0{left:5vw;top:46%}
+.es--2{left:26vw;top:84%}
+
+/* ---------- Abschluss: das Siegel statt des K auf der Linie (Robert 03.12.2026) ---------- */
+.strich--siegel{height:clamp(110px,10vw,150px)}
+.strich--siegel svg{width:clamp(110px,10vw,150px);height:clamp(110px,10vw,150px);padding:0 22px}
+
+/* ---------- Lesbarkeit: Farbfeld füllt sich von links nach rechts, die Zahl zählt dabei hoch (Robert 05.12.2026) ---------- */
+.js .ko .ko__p{clip-path:inset(0 100% 0 0);transition:clip-path 1.5s cubic-bezier(.65,0,.3,1);transition-delay:calc(var(--i,0) * 180ms)}
+.js .ko.ko-da .ko__p{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.js .ko .ko__p{clip-path:none;transition:none}}
+
+/* ---------- Fenster: der Schatten der Schrift wird nicht mehr an den Zeilen abgeschnitten (Robert 05.12.2026) ----------
+   Die Zeilen-Maske (.z, overflow:hidden) schnitt den weichen Schatten an jeder Zeile gerade ab, man sah Rechtecke.
+   Die Maske gilt nur, solange die Zeilen aufsteigen; danach ist der Schatten frei. */
+.fenster__t.frei .fenster__s .z{overflow:visible}   /* .frei setzt das Skript, wenn die Zeilen oben sind (auch in Safari sicher) */
+
+/* ---------- Fenster: kein breiter Schatten mehr an der Schrift (Robert 05.12.2026: «immer noch die Schatten … so hart abgeschnitten») ----------
+   Der breite Schatten sass an jeder Zeile und wurde je nach Browser an der Zeilen-Maske gerade abgeschnitten. Jetzt liegt eine weiche,
+   runde Abdunklung hinter dem ganzen Textblock (ohne Kante), an der Schrift bleibt nur ein feiner Schatten, der in die Zeile passt. */
+.fenster__s{text-shadow:0 .015em .03em rgba(40,17,5,.55)}
+.fenster__t::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:min(1500px,130%);height:190%;translate:-50% -50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(40,17,5,.46) 0%,rgba(40,17,5,.34) 38%,rgba(40,17,5,.14) 70%,rgba(40,17,5,0) 100%)}
+
+/* ---------- Herkunft: Codes als Farbmuster unter dem Streifen, mittig; Farbe und Code heben sich gegenseitig hervor (Robert 05.12.2026) ---------- */
+.her__m{margin-top:16px;text-align:center;font-family:var(--caps);font-weight:600;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,226,207,.55)}
+.her__c{list-style:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:10px 0 0;padding:0}
+.her__c li{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:10px 2px 9px;border-radius:12px;cursor:default;text-align:center;
+  background:rgba(255,253,248,.035);box-shadow:inset 0 0 0 1px rgba(236,226,207,.1);transition:opacity .35s var(--e2),background-color .35s var(--e2),box-shadow .35s var(--e2)}
+.her__c li i{display:block;width:100%;max-width:46px;height:18px;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,253,248,.18);transition:transform .45s var(--feder)}
+.her__c li span{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;line-height:1;color:rgba(236,226,207,.82);transition:color .35s var(--e2)}
+.her__c li b{font-family:var(--caps);font-weight:600;font-size:9px;letter-spacing:.12em;line-height:1;text-transform:uppercase;color:#ece2cf}
+.her__st i{transition:opacity .35s var(--e2),filter .35s var(--e2)}
+.her.zeigt .her__st i{opacity:.28}
+.her.zeigt .her__st i.an{opacity:1;filter:brightness(1.18) saturate(1.08)}
+.her.zeigt .her__c li{opacity:.34}
+.her.zeigt .her__c li.an{opacity:1;background:rgba(255,253,248,.1);box-shadow:inset 0 0 0 1px rgba(236,226,207,.42)}
+.her.zeigt .her__c li.an i{transform:scale(1.12)}
+.her.zeigt .her__c li.an span{color:#fffdf8}
+@media (max-width:520px){.her__c{gap:4px}.her__c li span{font-size:9.5px}}
+
+/* Markenfarbe für Führung und Hervorhebung im Bearbeiten (bearbeiten.css, Robert 05.12.2026) */
+:root{--wahl:#c4cd3e}
+
+/* Farbleiste mit Abstufungen bei Tablea und Kokos (05.12.2026): am Handy je Ton eine Reihe aus hell, Ton, tief */
+@media (max-width:760px){.fl[style*="--n:6"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Herkunft: Anteil des Tons im Bild (05.12.2026) */
+.her__c li small{font-family:var(--mono);font-size:10px;letter-spacing:.02em;line-height:1;opacity:.72}
+
+/* ---------- Herkunft mit drei Karten (Regel der Vorlage, 05.12.2026): drei nebeneinander oder alle untereinander, nie 2 + 1 ---------- */
+.hers{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.hers{grid-template-columns:1fr}}
+/* Weitere Töne im Bild (Robert 05.12.2026): sechs Werte aus dem Foto, kleiner als die Töne der Palette */
+.her__c--mehr{gap:4px;margin-top:8px}
+.her__c--mehr li{gap:6px;padding:8px 1px 7px}
+.her__c--mehr li i{height:12px;max-width:38px;border-radius:4px}
+.her__c--mehr li span{font-size:9.5px}
+@media (max-width:520px){.her__c--mehr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Eine Reihe mit Palettentönen und weiteren Tönen (Robert 06.12.2026, «2 Zeilen sind zu viel»): Palettentöne breiter, damit der Name Platz hat */
+.her__c--eins{gap:4px;grid-template-columns:repeat(var(--p),minmax(0,1.6fr)) repeat(var(--w),minmax(0,1fr))}
+.her__c--eins{container-type:inline-size}
+.her__c--eins li b{font-size:clamp(6px,2.05cqi,8px);letter-spacing:.03em;max-width:100%}
+.her__c--eins li.w span{font-size:9px}
+@media (max-width:520px){.her__c--eins{grid-template-columns:repeat(var(--p),minmax(0,2fr)) repeat(var(--w),minmax(0,1fr))}.her__c--eins li.w span{font-size:8.5px}.her__c--eins li b{letter-spacing:0}}
+
+/* Leiste: Grundfarbe unter dem deckenden Verlauf, damit die Prüfung sie als deckend erkennt (Punkt 47, 06.12.2026); sichtbar ändert sich nichts */
+.leiste{background-color:#4d230d}

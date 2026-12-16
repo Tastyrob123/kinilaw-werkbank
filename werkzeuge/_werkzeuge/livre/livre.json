@@ -1,0 +1,133 @@
+{
+ "haus": "KINILAW",
+ "namen": {
+  "zentrale": "Control panel",
+  "website": "Edit website",
+  "karten": "Menus & price lists",
+  "gaeste": "Guests",
+  "marke": "Brand book",
+  "markeneditor": "Brand book editor",
+  "sticker": "Sticker editor",
+  "druck": "Print & feed",
+  "besuche": "Visitors"
+ },
+ "kennung": "e2f56cd7e3be",
+ "stand": {
+  "fotos": 36,
+  "haus": 36,
+  "hochgeladen": 0,
+  "farben": 18,
+  "dateien": 29,
+  "datum": "2026-12-11"
+ },
+ "farben": [
+  {
+   "k": "tablea",
+   "n": "Tablea",
+   "h": "#4d230d",
+   "welt": "druck"
+  },
+  {
+   "k": "kokos",
+   "n": "Kokos",
+   "h": "#f9f4ea",
+   "welt": "druck"
+  },
+  {
+   "k": "kokosschale",
+   "n": "Kokosschale",
+   "h": "#8a5a3b",
+   "welt": "druck"
+  },
+  {
+   "k": "reis",
+   "n": "Reis",
+   "h": "#ece2cf",
+   "welt": "druck"
+  },
+  {
+   "k": "calamansi",
+   "n": "Calamansi",
+   "h": "#c4cd3e",
+   "welt": "druck"
+  },
+  {
+   "k": "papier",
+   "n": "Papier",
+   "h": "#fffdf8",
+   "welt": "druck"
+  },
+  {
+   "k": "k-hell",
+   "n": "K Ton in Ton hell",
+   "h": "#e6dccb",
+   "welt": "druck"
+  },
+  {
+   "k": "k-dunkel",
+   "n": "K Ton in Ton dunkel",
+   "h": "#5e2e15",
+   "welt": "druck"
+  },
+  {
+   "k": "brandung",
+   "n": "Brandung",
+   "h": "#7dbfd3",
+   "welt": "saft"
+  },
+  {
+   "k": "elbnebel",
+   "n": "Elbnebel",
+   "h": "#c7d3dd",
+   "welt": "saft"
+  },
+  {
+   "k": "kokospalme",
+   "n": "Kokospalme",
+   "h": "#5d7a3a",
+   "welt": "saft"
+  },
+  {
+   "k": "hafenblau",
+   "n": "Hafenblau",
+   "h": "#24405f",
+   "welt": "saft"
+  },
+  {
+   "k": "web-tablea",
+   "n": "Tablea",
+   "h": "#4d230d",
+   "welt": "website"
+  },
+  {
+   "k": "web-gold",
+   "n": "Gold",
+   "h": "#ece2cf",
+   "welt": "website"
+  },
+  {
+   "k": "web-kokos",
+   "n": "Kokos",
+   "h": "#f9f4ea",
+   "welt": "website"
+  },
+  {
+   "k": "web-reis",
+   "n": "Reis",
+   "h": "#efe6d5",
+   "welt": "website"
+  },
+  {
+   "k": "web-dunkel",
+   "n": "Dunkel",
+   "h": "#2a1206",
+   "welt": "website"
+  },
+  {
+   "k": "web-papier",
+   "n": "Papier",
+   "h": "#fffdf8",
+   "welt": "website"
+  }
+ ]
+}

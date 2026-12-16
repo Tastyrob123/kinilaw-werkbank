@@ -1,0 +1,56 @@
+{
+ "index.html": [
+  "assets/bild/b16-480.webp",
+  "assets/bild/b09-480.webp",
+  "assets/bild/b31-480.webp",
+  "assets/bild/b05-480.webp",
+  "assets/bild/b11-480.webp",
+  "assets/bild/b14-480.webp",
+  "assets/bild/b25-480.webp",
+  "assets/bild/b34-480.webp",
+  "assets/bild/b36-480.webp",
+  "assets/bild/b07-480.webp",
+  "assets/bild/b33-480.webp",
+  "assets/bild/b01-480.webp"
+ ],
+ "geschichte.html": [
+  "assets/bild/b15-480.webp",
+  "assets/bild/b03-480.webp",
+  "assets/bild/b13-480.webp",
+  "assets/bild/b26-480.webp",
+  "assets/bild/b11-480.webp",
+  "assets/bild/b17-480.webp",
+  "assets/bild/b07-480.webp",
+  "assets/bild/b01-480.webp"
+ ],
+ "karte.html": [
+  "assets/bild/b17-480.webp",
+  "assets/bild/b04-480.webp",
+  "assets/bild/b21-480.webp",
+  "assets/bild/b23-480.webp",
+  "assets/bild/b15-480.webp",
+  "assets/bild/b16-480.webp",
+  "assets/bild/b32-480.webp",
+  "assets/bild/b33-480.webp",
+  "assets/bild/b01-480.webp"
+ ],
+ "siargao.html": [
+  "assets/bild/b05-480.webp",
+  "assets/bild/b10-480.webp",
+  "assets/bild/b12-480.webp",
+  "assets/bild/b18-480.webp",
+  "assets/bild/b24-480.webp",
+  "assets/bild/b25-480.webp",
+  "assets/bild/b32-480.webp",
+  "assets/bild/b34-480.webp",
+  "assets/bild/b36-480.webp",
+  "assets/bild/b33-480.webp"
+ ],
+ "hamburg.html": [
+  "assets/bild/b30-480.webp",
+  "assets/bild/b06-480.webp",
+  "assets/bild/b14-480.webp",
+  "assets/bild/b07-480.webp",
+  "assets/bild/b01-480.webp"
+ ]
+}

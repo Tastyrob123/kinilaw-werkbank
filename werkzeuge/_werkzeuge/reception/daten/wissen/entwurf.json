@@ -1,0 +1,156 @@
+{
+ "fassung": 0,
+ "team": {},
+ "eintraege": [],
+ "nachgetragen": [
+  {
+   "nid": "beispiel-1",
+   "zeit": "2026-12-10T09:30:00+08:00",
+   "geaendert": "2026-12-10T09:30:00+08:00",
+   "frage": "Wann haben Sie in Hamburg geöffnet?",
+   "antwort": "Siargao: 10–21 Uhr · Hamburg: 11–22 Uhr",
+   "woerter": [
+    "hamburg",
+    "geöffnet",
+    "öffnungszeiten"
+   ],
+   "bis": null,
+   "beispiel": true
+  },
+  {
+   "nid": "beispiel-2",
+   "zeit": "2026-12-10T14:00:00+08:00",
+   "geaendert": "2026-12-10T14:00:00+08:00",
+   "frage": "Woher kommt der Fisch in Hamburg?",
+   "antwort": "Aus Nord- und Ostsee und aus Aquakultur der Region. Krabben gegart.\n- Makrele\n- Hering\n- Dorsch\n- Steinbutt\n- Lachsforelle\n- Nordseekrabben",
+   "woerter": [
+    "fisch",
+    "hamburg",
+    "woher"
+   ],
+   "bis": null,
+   "beispiel": true
+  },
+  {
+   "nid": "beispiel-3",
+   "zeit": "2026-12-09T10:20:00+08:00",
+   "geaendert": "2026-12-09T10:20:00+08:00",
+   "frage": "Gibt es etwas Pflanzliches?",
+   "antwort": "Auf der Karte:\n- K05 ROCK ISLAND · Puso: Bananenblüte in Nipa-Essig, pflanzlich.",
+   "woerter": [
+    "pflanzlich",
+    "vegan",
+    "vegetarisch"
+   ],
+   "bis": null,
+   "beispiel": true
+  },
+  {
+   "nid": "beispiel-4",
+   "zeit": "2026-12-09T15:40:00+08:00",
+   "geaendert": "2026-12-09T15:40:00+08:00",
+   "frage": "Wie scharf ist KURAT?",
+   "antwort": "Jede kommt aus einer anderen Gegend der Philippinen. An jedem Ort stehen dieselben fünf auf der Karte, von der mildesten bis zur schärfsten.\n- GATA · Mindanao: Kokosmilch, Kokosessig, Calamansi, Ingwer, Zitronengras\n- TUBA · Visayas: Kokosessig, Calamansi, Kokoswasser, Ingwer, rote Zwiebel\n- NIPA · Bulacan: Nipa-Essig, grüne Mango, Biasong, Ingwer, rote Zwiebel\n- ILOKO · Nord-Luzon: Zuckerrohressig, Calamansi, Zwiebel, Knoblauch, Siling labuyo\n- KURAT · Iligan: Pinakurat, gewürzter Kokosessig, mit Calamansi und Knoblauch",
+   "woerter": [
+    "scharf",
+    "kurat",
+    "säure"
+   ],
+   "bis": null,
+   "beispiel": true
+  },
+  {
+   "nid": "beispiel-5",
+   "zeit": "2026-12-08T12:10:00+08:00",
+   "geaendert": "2026-12-08T12:10:00+08:00",
+   "frage": "Kann ich Sie anrufen?",
+   "antwort": "Siargao: +63 917 555 0142 · Hamburg: +49 40 555 014 20",
+   "woerter": [
+    "telefon",
+    "anrufen",
+    "nummer"
+   ],
+   "bis": null,
+   "beispiel": true
+  },
+  {
+   "nid": "beispiel-6",
+   "zeit": "2026-12-07T16:00:00+08:00",
+   "geaendert": "2026-12-07T16:00:00+08:00",
+   "frage": "Was ist der Unterschied zu Ceviche?",
+   "antwort": "- Herkunft: Philippinen, vor allem Visayas und Mindanao (Ceviche: Peru, Pazifikküste)\n- Säure: Essig aus Kokos, Nipa oder Zuckerrohr, dazu Calamansi (Ceviche: Saft der Limette)\n- Gegessen: Sofort nach dem Anmachen (Ceviche: Nach kurzer Marinade)",
+   "woerter": [
+    "ceviche",
+    "unterschied"
+   ],
+   "bis": null,
+   "beispiel": true
+  }
+ ],
+ "aenderungen": [
+  {
+   "zeit": "2026-12-10T14:00:00+08:00",
+   "art": "nachgetragen",
+   "titel": "Woher kommt der Fisch in Hamburg?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  },
+  {
+   "zeit": "2026-12-10T09:30:00+08:00",
+   "art": "nachgetragen",
+   "titel": "Wann haben Sie in Hamburg geöffnet?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  },
+  {
+   "zeit": "2026-12-09T15:40:00+08:00",
+   "art": "nachgetragen",
+   "titel": "Wie scharf ist KURAT?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  },
+  {
+   "zeit": "2026-12-09T10:20:00+08:00",
+   "art": "nachgetragen",
+   "titel": "Gibt es etwas Pflanzliches?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  },
+  {
+   "zeit": "2026-12-08T12:10:00+08:00",
+   "art": "nachgetragen",
+   "titel": "Kann ich Sie anrufen?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  },
+  {
+   "zeit": "2026-12-07T16:00:00+08:00",
+   "art": "nachgetragen",
+   "titel": "Was ist der Unterschied zu Ceviche?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  }
+ ],
+ "karten": [
+  {
+   "titel": "Öffnungszeiten",
+   "zeile": "Siargao und Hamburg",
+   "frage": "Wann haben Sie geöffnet?"
+  },
+  {
+   "titel": "Die Karte",
+   "zeile": "Sechs Gerichte",
+   "frage": "Was steht auf der Karte?"
+  },
+  {
+   "titel": "Kinilaw",
+   "zeile": "Roh essen",
+   "frage": "Was ist Kinilaw?"
+  },
+  {
+   "titel": "Fisch",
+   "zeile": "Aus der Region",
+   "frage": "Woher kommt der Fisch?"
+  }
+ ]
+}

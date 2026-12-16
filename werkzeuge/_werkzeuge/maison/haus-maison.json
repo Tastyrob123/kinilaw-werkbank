@@ -1,0 +1,1160 @@
+{
+ "_hinweis": "Angaben des Hauses für das Control panel (maison-F42, 09.12.2026). Gelesen von bau.py (Teil «bau», «rundgang») und quelle/dash_bau.py (Teil «dash», «dash_haus»). Name, Ort und Ansprechperson stehen in der gemeinsamen Hausdatei _werkzeuge/_haus/haus.json, Telefon und Zeiten in website/bau.py, Namen der Werkzeuge in oberflaeche/kleid/catgun.js. Werte unverändert aus dem Code übernommen. Für ein zweites Haus nur diese Datei ändern.",
+ "rundgang": [
+  {
+   "ziel": [
+    ".m-f5__titel",
+    "#oben"
+   ],
+   "oben": true,
+   "titel": "This is the {zentrale_klein}",
+   "text": "The way into all tools of {name}. From here you look after the website, the menus, the chat, the brand and the print work yourself."
+  },
+  {
+   "ziel": [
+    ".hz-z:first-child a",
+    ".hz-tafel"
+   ],
+   "titel": "One window per tool",
+   "text": "{namen}. Below each name you see what is waiting there."
+  },
+  {
+   "ziel": [
+    ".m-f5__zeile"
+   ],
+   "titel": "Today on the website",
+   "text": "How many guests visited the website today and how many pages they opened. One click opens the whole list."
+  },
+  {
+   "ziel": [
+    ".m-insel",
+    ".m-oben"
+   ],
+   "oben": true,
+   "titel": "Always there",
+   "text": "One click on this bar brings you back to the tools. From every tool you can come back here."
+  },
+  {
+   "ziel": [
+    "#bureau .m-saal__kopf",
+    "#bureau"
+   ],
+   "nur_mit_saelen": true,
+   "titel": "Each tool shows itself",
+   "text": "Further down, each tool shows what it does for {name}, with pictures from the tool itself."
+  }
+ ],
+ "bau": {
+  "ARCHIV": [
+   "b24",
+   "b22",
+   "b16",
+   "b19",
+   "b28",
+   "b36"
+  ],
+  "FENSTER": {
+   "bureau": [
+    "PR-88",
+    "35% 50%",
+    "50% 55%",
+    [
+     0,
+     0.66
+    ]
+   ],
+   "carte": [
+    "PR-70",
+    "50% 50%",
+    "50% 50%"
+   ],
+   "reception": [
+    "PR-08",
+    "62% 50%",
+    "50% 50%"
+   ],
+   "livre": [
+    "ZS-02",
+    "50% 50%",
+    "50% 50%"
+   ],
+   "markenbuch-editor": [
+    "PR-77",
+    "50% 50%",
+    "50% 50%"
+   ],
+   "sticker": [
+    "PR-19",
+    "50% 50%",
+    "50% 50%"
+   ],
+   "imprimerie": [
+    "PR-81",
+    "50% 50%",
+    "50% 50%"
+   ]
+  },
+  "BAU": {
+   "bureau": [
+    "b24",
+    0.5
+   ],
+   "carte": [
+    "b23",
+    0.55
+   ],
+   "reception": [
+    "b08",
+    0.4
+   ],
+   "livre": [
+    "b22",
+    0.55
+   ],
+   "markenbuch-editor": [
+    "b16",
+    0.5
+   ],
+   "sticker": [
+    "b36",
+    0.5
+   ],
+   "imprimerie": [
+    "b19",
+    0.55
+   ],
+   "registre": [
+    "b29",
+    0.6
+   ]
+  },
+  "AUS_ALT": {
+   "bureau-vorher": "Edit website: menu and opening hours, before and after",
+   "carte-seite": "Menus & price lists: page 1 of the kitchen menu, Pub Grub",
+   "carte-preise": "The menu on the website: Bagel & Coffee Combo and Eggs your way with their prices",
+   "reception-chat": "The chat on the website: «Ask us»",
+   "reception-anfrage": "Guests: a question from a guest (example)",
+   "editor-werkzeug": "Brand book editor: colours, fonts, photos, lines, logo & elements",
+   "editor-farben": "Brand book editor: the print colours of the house",
+   "sticker-reihe": "Sticker editor: four stickers of the house",
+   "imprimerie-aushang": "Print & feed: three notices for the house",
+   "registre-kurve": "Visitors: visits per day (test data)",
+   "registre-laender": "Visitors: countries of the visits (test data)"
+  },
+  "SCHIRM_ALT": {
+   "bureau-lap": "Edit website: the home page with its texts on the left and the page as guests see it",
+   "bureau-tel": "The website of the house on a phone",
+   "carte-ipad": "Menus & price lists: the kitchen menu",
+   "carte-tel": "The menu on the website, on a phone",
+   "reception-tel": "Guests: guests who want a reply",
+   "livre-lap": "Brand book: all photos of the house",
+   "editor-tel": "Brand book editor: the fonts of the house",
+   "sticker-lap": "Sticker editor: all stickers of the house",
+   "imprimerie-ipad": "Print & feed: posts for the Instagram feed",
+   "registre-tel": "Visitors: how often guests call or look up the way (test data)",
+   "registre-lap": "Visitors: where guests come from (test data)",
+   "bureau-tel2": "The Super Juices page of the website on a phone",
+   "reception-lap": "Guests: what the chat knows from you",
+   "reception-tel2": "Guests: what guests want to know",
+   "livre-tel2": "Brand book: the style guide",
+   "editor-lap": "Brand book editor: the lines of the house",
+   "sticker-tel": "Sticker editor on a phone",
+   "imprimerie-lap": "Print & feed: notices in the house"
+  },
+  "STK_ALT": {
+   "kaertchen-vorn": "business card with the wordmark",
+   "sticker-wortmarke": "sticker with the wordmark",
+   "postkarten-vorn-raum": "postcard with the room of the house",
+   "untersetzer-brekky-vorn": "coaster Good mornings start here",
+   "aufsteller4-curry": "table card Curry House",
+   "kreidetafel3-burgers": "chalkboard Burgers",
+   "sticker2-see-you": "See you at The Cat & Gun!",
+   "aufsteller-wifi": "table card Wi-Fi",
+   "bewertung-google": "card for a review on Google",
+   "kappe-kappe": "cap with the ampersand",
+   "shirt-vorn": "T-shirt with the ampersand",
+   "pins-et": "pin with the ampersand",
+   "servietten-schwarz": "black napkin with the wordmark",
+   "sticker4-the-green-glow": "Super Juices, The Green Glow",
+   "stempel-holz": "wooden stamp",
+   "untersetzer-pool-vorn": "coaster with the ampersand",
+   "sticker5-stay-cool": "Stay cool, Siargao",
+   "sticker3-matcha": "Mmmatcha, hot or iced",
+   "sticker9-flat-white": "Flat White, hot or iced",
+   "sticker8-pilsner": "On tap: Pilsner",
+   "sticker11-sonntag": "Sundays are better when the whole neighbourhood comes together",
+   "sticker7-garten": "Backyard",
+   "pins-acht": "pin with the eight ball",
+   "plakate-pool": "poster Pool table",
+   "kundenstopper2-juices": "A-board Super Juices",
+   "ig-posts-post-morgen": "post Good mornings start here",
+   "bierdeckel-vorn": "beer mat with the wordmark",
+   "flyer-vorn-garten": "flyer with the backyard",
+   "sticker2-zeiten": "Good mornings start here, 7AM–10PM daily",
+   "untersetzer-drei-vorn": "coaster 3 years of good times"
+  },
+  "ALT": {
+   "bureau": "the overview with all parts of the website",
+   "carte": "the dishes on the left, the menu as printed on the right",
+   "reception": "the inbox with the questions of guests",
+   "livre": "the photos of the house",
+   "markenbuch-editor": "colours, fonts, logo files and photos",
+   "sticker": "a sticker with the logo",
+   "imprimerie": "the templates of the house",
+   "registre": "visits per day, where guests come from and the pages they open"
+  },
+  "FENSTER_ALT": {
+   "bureau": "Die Bögen von KINILAW am Strand von Siargao",
+   "carte": "CLOUD 9 von nah: Thunfisch in Tuba mit Blüten",
+   "reception": "Am Counter wird Kokosmilch über den Fisch gegossen",
+   "livre": "Eine offene Kokosnuss und Kokosmilch in einer Schale",
+   "markenbuch-editor": "Thunfisch wird in Würfel geschnitten",
+   "sticker": "ÖVELGÖNNE in Kokosmilch auf schwarzem Klebreis",
+   "imprimerie": "Ein Tisch voller Schalen mit Kinilaw, von oben"
+  },
+  "KOORD": [
+   "Siargao 09°47′ N 126°09′ E",
+   "Hamburg 53°33′ N 10°00′ E"
+  ]
+ },
+ "dash_haus": {
+  "guides_zahl": 11,
+  "hintergrund": "k-weich",
+  "online_bild": [
+   "PR-06-h",
+   "Ein Tisch auf Siargao mit Blick aufs Meer"
+  ],
+  "schriften": [
+   [
+    "Archivo Expanded",
+    "Titles",
+    "'Gloock'"
+   ],
+   [
+    "Instrument Sans",
+    "Running text",
+    "'Instrument Sans'"
+   ],
+   [
+    "DM Mono",
+    "Numbers",
+    "'DM Mono'"
+   ]
+  ],
+  "rhaus": [
+   [
+    "uhr",
+    "Siargao · 10–21 Uhr"
+   ],
+   [
+    "uhr",
+    "Hamburg · 11–22 Uhr"
+   ],
+   [
+    "tel",
+    "+63 917 555 0142"
+   ],
+   [
+    "tel",
+    "+49 40 555 014 20"
+   ]
+  ]
+ },
+ "dash": {
+  "WAIT": [
+   {
+    "ico": "chat",
+    "tool": "Guests",
+    "wo": "Inbox",
+    "n": "3",
+    "t": "Three guests wait for a reply",
+    "s": "They left a contact on the website. Write the reply, copy it, send it by phone, message or Instagram.",
+    "b": "Reply",
+    "foto": "PR-17",
+    "farbe": "rot"
+   },
+   {
+    "ico": "frage",
+    "tool": "Guests",
+    "wo": "Questions",
+    "n": "6",
+    "t": "Six questions the chat could not answer",
+    "s": "Write one answer each. After «Publish» the chat gives it to every guest.",
+    "b": "Answer",
+    "foto": "ZS-35",
+    "farbe": "kupfer"
+   },
+   {
+    "ico": "sticker",
+    "tool": "Sticker editor",
+    "wo": "Draft",
+    "n": "1",
+    "t": "A sticker draft is not published",
+    "s": "«Publish» makes the print files. Print & feed reads them from there.",
+    "b": "Open draft",
+    "foto": "PR-26",
+    "farbe": "kupfer"
+   }
+  ],
+  "LIVE_MENUS": [
+   "Siargao",
+   "Hamburg"
+  ],
+  "PAGES": [
+   "Start",
+   "Geschichte",
+   "Karte",
+   "Siargao",
+   "Hamburg"
+  ],
+  "OFTEN": [
+   [
+    "megafon",
+    "Notice for guests",
+    "Edit website",
+    "A line on top of every page, with dates"
+   ],
+   [
+    "uhr",
+    "Phone, address & hours",
+    "Edit website",
+    "Change once, new on every page"
+   ],
+   [
+    "menu",
+    "Change a price",
+    "Menus & price lists",
+    "Printed menu and website together"
+   ],
+   [
+    "insta",
+    "Instagram post",
+    "Print & feed",
+    "From a template of the house"
+   ],
+   [
+    "foto",
+    "Photo for a story",
+    "Brand book",
+    "1080 × 1920, crop by hand"
+   ],
+   [
+    "chat",
+    "Answer for every guest",
+    "Guests",
+    "The chat says it after «Publish»"
+   ]
+  ],
+  "TOOLS": [
+   [
+    "1",
+    "Edit website",
+    "Website",
+    "Published 23 Nov 2026",
+    "web",
+    ""
+   ],
+   [
+    "2",
+    "Menus & price lists",
+    "Menus",
+    "3 menus, all published",
+    "menu",
+    ""
+   ],
+   [
+    "3",
+    "Guests",
+    "Guests",
+    "3 inquiries · 6 questions",
+    "chat",
+    "3"
+   ],
+   [
+    "4",
+    "Brand book",
+    "Brand book",
+    "36 photos · 20 files",
+    "buch",
+    ""
+   ],
+   [
+    "5",
+    "Brand book editor",
+    "Brand editor",
+    "37 colours · 36 photos",
+    "palette",
+    ""
+   ],
+   [
+    "6",
+    "Sticker editor",
+    "Stickers",
+    "A draft is waiting",
+    "sticker",
+    "1"
+   ],
+   [
+    "7",
+    "Print & feed",
+    "Print & feed",
+    "55 templates in 15 kinds",
+    "druck",
+    ""
+   ],
+   [
+    "8",
+    "Visitors",
+    "Visitors",
+    "Today 0 visits · 0 pages",
+    "besuch",
+    ""
+   ]
+  ],
+  "PIECES": [
+   [
+    "fs-p11.webp",
+    "Speisekarte"
+   ],
+   [
+    "fs-p06.webp",
+    "Siegel"
+   ],
+   [
+    "fs-p05.webp",
+    "Etikett"
+   ],
+   [
+    "fs-p14.webp",
+    "Visitenkarte"
+   ],
+   [
+    "fs-p02.webp",
+    "Liefertüte"
+   ],
+   [
+    "fs-p09.webp",
+    "Serviette"
+   ]
+  ],
+  "COLOURS": [
+   [
+    "#4D230D",
+    "Tablea"
+   ],
+   [
+    "#F9F4EA",
+    "Kokos"
+   ],
+   [
+    "#8A5A3B",
+    "Kokosschale"
+   ],
+   [
+    "#ECE2CF",
+    "Reis"
+   ],
+   [
+    "#5D7A3A",
+    "Kokospalme"
+   ],
+   [
+    "#24405F",
+    "Hafenblau"
+   ]
+  ],
+  "VIDEOS": [
+   [
+    "w/PR-14-800.webp",
+    "A1",
+    "The control panel"
+   ],
+   [
+    "w/PR-80-800.webp",
+    "A2",
+    "Save, check, publish, go back"
+   ],
+   [
+    "w/PR-27-800.webp",
+    "A3",
+    "One brand for all tools"
+   ],
+   [
+    "w/PR-20-800.webp",
+    "B",
+    "Edit website"
+   ]
+  ],
+  "DATUM": "",
+  "OFFEN": "Siargao · 10–21 Uhr · Hamburg · 11–22 Uhr",
+  "ORT": "Siargao · Hamburg",
+  "AUFGABEN": [
+   {
+    "nr": "1",
+    "n": "3",
+    "ico": "chat",
+    "foto": "PR-17",
+    "tool": "Guests",
+    "wo": "Inbox",
+    "farbe": "rot",
+    "t": "Three guests wait for a reply",
+    "s": "They left a contact on the website. Reply by phone, message or Instagram.",
+    "fl": [
+     [
+      "chat",
+      "Read"
+     ],
+     [
+      "nachricht",
+      "Write"
+     ],
+     [
+      "insta",
+      "Send"
+     ]
+    ],
+    "b": "Reply now",
+    "wann": "Today"
+   },
+   {
+    "nr": "2",
+    "n": "6",
+    "ico": "frage",
+    "foto": "ZS-35",
+    "tool": "Guests",
+    "wo": "Questions",
+    "farbe": "kupfer",
+    "t": "Six questions the chat could not answer",
+    "s": "Answer each once. After «Publish» the chat tells every guest who asks.",
+    "fl": [
+     [
+      "frage",
+      "Answer"
+     ],
+     [
+      "check",
+      "Publish"
+     ],
+     [
+      "alle",
+      "Every guest"
+     ]
+    ],
+    "b": "Answer",
+    "wann": "Fewer inquiries"
+   },
+   {
+    "nr": "3",
+    "n": "1",
+    "ico": "sticker",
+    "foto": "PR-26",
+    "tool": "Sticker editor",
+    "wo": "Draft",
+    "farbe": "kupfer",
+    "t": "A sticker draft is waiting",
+    "s": "«Publish» makes the print files. Print & feed reads them from there.",
+    "fl": [
+     [
+      "sticker",
+      "Draft"
+     ],
+     [
+      "check",
+      "Publish"
+     ],
+     [
+      "datei",
+      "Print file"
+     ]
+    ],
+    "b": "Open draft",
+    "wann": "When you have time"
+   }
+  ],
+  "MENUS": [
+   [
+    "Siargao",
+    "teller",
+    "PR-23"
+   ],
+   [
+    "Hamburg",
+    "teller",
+    "PR-22"
+   ]
+  ],
+  "WEISS": [
+   [
+    "uhr",
+    "Opening hours"
+   ],
+   [
+    "tel",
+    "Phone"
+   ],
+   [
+    "menu",
+    "Menu"
+   ],
+   [
+    "kalender",
+    "Events"
+   ]
+  ],
+  "QUELLEN": [
+   [
+    "insta",
+    "Instagram"
+   ],
+   [
+    "google",
+    "Google"
+   ],
+   [
+    "pin",
+    "Google Maps"
+   ],
+   [
+    "fb",
+    "Facebook"
+   ],
+   [
+    "web",
+    "Direkt"
+   ]
+  ],
+  "OFT2": [
+   [
+    "megafon",
+    "Notice for guests",
+    "Edit website",
+    "R2-04"
+   ],
+   [
+    "uhr",
+    "Phone, address &amp; hours",
+    "Edit website",
+    "GE-P3"
+   ],
+   [
+    "menu",
+    "Change a price",
+    "Menus &amp; price lists",
+    "PR-18"
+   ],
+   [
+    "insta",
+    "Instagram post",
+    "Print &amp; feed",
+    "PR-72"
+   ],
+   [
+    "foto",
+    "Photo for a story",
+    "Brand book",
+    "PR-24"
+   ],
+   [
+    "chat",
+    "Answer for every guest",
+    "Guests",
+    "PR-28"
+   ]
+  ],
+  "GUIDES": "",
+  "AUF_D": [
+   {
+    "k": "reception",
+    "sk": "d-anf",
+    "leer": "No guest is waiting for a reply",
+    "neutral": "Guests waiting for a reply"
+   },
+   {
+    "k": "reception",
+    "sk": "d-fragen",
+    "leer": "The chat could answer every question",
+    "neutral": "Questions the chat could not answer"
+   },
+   {
+    "k": "sticker",
+    "sk": "d-sticker",
+    "leer": "No sticker draft is open",
+    "neutral": "Sticker drafts"
+   }
+  ],
+  "SEITEN": [
+   [
+    "index",
+    "Start"
+   ],
+   [
+    "geschichte",
+    "Geschichte"
+   ],
+   [
+    "karte",
+    "Karte"
+   ],
+   [
+    "siargao",
+    "Siargao"
+   ],
+   [
+    "hamburg",
+    "Hamburg"
+   ]
+  ],
+  "BSP_TAGE": [
+   38,
+   52,
+   47,
+   61,
+   73,
+   96,
+   88,
+   42,
+   55,
+   58,
+   69,
+   81,
+   104,
+   92
+  ],
+  "BSP_QUELLEN": [
+   [
+    "insta",
+    "Instagram",
+    46
+   ],
+   [
+    "google",
+    "Google",
+    27
+   ],
+   [
+    "pin",
+    "Google Maps",
+    15
+   ],
+   [
+    "fb",
+    "Facebook",
+    7
+   ],
+   [
+    "web",
+    "Direkt",
+    5
+   ]
+  ],
+  "BSP_GERAET": [
+   [
+    "Phone",
+    78
+   ],
+   [
+    "Computer",
+    18
+   ],
+   [
+    "Tablet",
+    4
+   ]
+  ],
+  "BSP_Q2": [
+   [
+    "insta",
+    "Instagram",
+    46
+   ],
+   [
+    "google",
+    "Google",
+    27
+   ],
+   [
+    "maps",
+    "Google Maps",
+    15
+   ],
+   [
+    "fb",
+    "Facebook",
+    7
+   ],
+   [
+    "travel",
+    "Direkt",
+    5
+   ]
+  ],
+  "BSP_SEITEN": [
+   [
+    "Karte",
+    36
+   ],
+   [
+    "Start",
+    28
+   ],
+   [
+    "Siargao",
+    15
+   ],
+   [
+    "Hamburg",
+    13
+   ],
+   [
+    "Geschichte",
+    8
+   ]
+  ],
+  "SEITE_BILD": {
+   "Karte": "karte",
+   "Start": "index",
+   "Siargao": "siargao",
+   "Hamburg": "hamburg",
+   "Geschichte": "geschichte"
+  },
+  "BEREICHE_D": [
+   [
+    "R2-01",
+    "Website &amp; Karten",
+    "Website · Speisekarten",
+    "bureau"
+   ],
+   [
+    "PR-73",
+    "Gäste",
+    "Anfragen &amp; Chat · Besucher",
+    "reception"
+   ],
+   [
+    "PR-78",
+    "Marke &amp; Druck",
+    "Marke · Sticker · Druck",
+    "livre"
+   ]
+  ],
+  "OFT_Q18": [
+   [
+    "megafon",
+    "Notice for guests",
+    "Edit website",
+    "R2-04",
+    "bureau"
+   ],
+   [
+    "uhr",
+    "Phone, address &amp; hours",
+    "Edit website",
+    "GE-P3",
+    "bureau"
+   ],
+   [
+    "menu",
+    "Change a price",
+    "Menus &amp; price lists",
+    "PR-18",
+    "carte"
+   ],
+   [
+    "insta",
+    "Instagram post",
+    "Print &amp; feed",
+    "PR-72",
+    "imprimerie"
+   ],
+   [
+    "foto",
+    "Photo for a story",
+    "Brand book",
+    "PR-24",
+    "livre"
+   ],
+   [
+    "chat",
+    "Answer for every guest",
+    "Guests",
+    "PR-28",
+    "reception"
+   ]
+  ],
+  "STELLE_Q18": {
+   "Notice for guests": "?aufgabe=hinweis",
+   "Phone, address &amp; hours": "?aufgabe=angaben",
+   "Change a price": "#prices",
+   "Instagram post": "?art=instagram",
+   "Photo for a story": "#bilder",
+   "Answer for every guest": "#gefragt"
+  },
+  "POS_Q18": {},
+  "ONLINE": {
+   "google": {
+    "vorher": 318,
+    "heute": null,
+    "wert": "4.6",
+    "satz": "reviews"
+   },
+   "insta": {
+    "vorher": 1077,
+    "heute": null,
+    "wert": "1.077",
+    "satz": "Followers"
+   }
+  },
+  "ONLINE_SEIT": "",
+  "ONLINE_TAG": "",
+  "BEREICHE_LEISTE": [
+   "Three areas",
+   "Quick changes",
+   "Live for guests right now",
+   "Needs you",
+   "Make something"
+  ],
+  "SEITEN_DATEI": [
+   [
+    "index",
+    "Start"
+   ],
+   [
+    "geschichte",
+    "Geschichte"
+   ],
+   [
+    "karte",
+    "Karte"
+   ],
+   [
+    "siargao",
+    "Siargao"
+   ],
+   [
+    "hamburg",
+    "Hamburg"
+   ]
+  ],
+  "FREI": [
+   [
+    "fs-p11",
+    "Speisekarte Siargao",
+    2,
+    3,
+    15,
+    -4,
+    1,
+    "l",
+    [
+     2.9,
+     2.4,
+     21.9
+    ]
+   ],
+   [
+    "fs-p18",
+    "Ladenschild Siargao",
+    19,
+    4,
+    26,
+    2,
+    1,
+    "l",
+    [
+     28.5,
+     6.2,
+     38.0
+    ]
+   ],
+   [
+    "fs-p12",
+    "Briefbogen",
+    47,
+    3,
+    14,
+    -3,
+    1,
+    "o",
+    [
+     3.6,
+     24.8,
+     19.7
+    ]
+   ],
+   [
+    "fs-p02",
+    "Liefertüte",
+    63,
+    4,
+    14,
+    4,
+    1,
+    "o",
+    [
+     73.7,
+     21.4,
+     21.2
+    ]
+   ],
+   [
+    "fs-p06",
+    "Siegel Hamburg Gänsemarkt",
+    81,
+    3,
+    16,
+    0,
+    1,
+    "r",
+    [
+     71.5,
+     1.9,
+     24.8
+    ]
+   ],
+   [
+    "fs-p14",
+    "Visitenkarte",
+    20,
+    23,
+    25,
+    -3,
+    2,
+    "u",
+    [
+     5.1,
+     87.1,
+     35.8
+    ]
+   ],
+   [
+    "fs-p05",
+    "Etikett «Erst beim Essen angiessen»",
+    50,
+    41,
+    23,
+    5,
+    2,
+    "u",
+    [
+     27.7,
+     20.0,
+     40.1
+    ]
+   ],
+   [
+    "fs-p09",
+    "Serviette",
+    80,
+    33,
+    17,
+    -5,
+    2,
+    "r",
+    [
+     72.3,
+     42.4,
+     24.1
+    ]
+   ],
+   [
+    "fs-sticker-roh",
+    "Sticker «Roher Fisch»",
+    3,
+    41,
+    15,
+    8,
+    2,
+    "l",
+    [
+     2.9,
+     45.7,
+     25.5
+    ]
+   ],
+   [
+    "fs-p01",
+    "Deckel der Schale",
+    22,
+    41,
+    19,
+    0,
+    3,
+    "u",
+    [
+     35.8,
+     37.6,
+     30.7
+    ]
+   ],
+   [
+    "fs-p13",
+    "Umschlag",
+    67,
+    74,
+    29,
+    4,
+    3,
+    "u",
+    [
+     47.4,
+     83.3,
+     47.4
+    ]
+   ],
+   [
+    "fs-p10",
+    "Tischset",
+    2,
+    72,
+    27,
+    -2,
+    3,
+    "l",
+    [
+     2.9,
+     64.3,
+     43.1
+    ]
+   ],
+   [
+    "fs-p19",
+    "Ladenschild Hamburg",
+    36,
+    70,
+    27,
+    -3,
+    3,
+    "u",
+    [
+     51.1,
+     62.4,
+     46.0
+    ]
+   ]
+  ],
+  "NEEDS_FOTO": [
+   "foto-PR-17.webp",
+   "foto-ZS-35.webp",
+   "foto-PR-26.webp"
+  ],
+  "NEEDS_AUS": [
+   "aus-reception-anfrage-860.webp",
+   "aus-reception-chat-860.webp",
+   "aus-sticker-reihe-860.webp"
+  ]
+ },
+ "_hinweis_kinilaw": "KINILAW (11.12.2026): Inhalte für KINILAW aus dem abgenommenen KINILAW-Kontrollpanel (~/Cloud-Haeuser/kinilaw-werkzeuge: bau.py «Alle acht», werk/bilder.py, OFFEN.md). Fotos in quelle/dash/w und quelle/kinilaw/foto (quelle/kinilaw_bilder.py). Öffnungszeiten, Telefon und Zahlen sind Beispielwerte (OFFEN-KINILAW.md); Adressen sind nicht belegt.",
+ "website": {
+  "_hinweis": "KINILAW: statt website/bau.py (fehlt). Beispielwerte wie im abgenommenen Panel, Adressen nicht belegt (leer).",
+  "TEL": "tel:+639175550142",
+  "TEL_T": "+63 917 555 0142",
+  "IG": "",
+  "STRASSE": "",
+  "GEMEINDE": "",
+  "INSEL": "",
+  "ORT": "Siargao · Hamburg",
+  "ADRESSE": "",
+  "OFFEN": "Siargao · 10–21 Uhr · Hamburg · 11–22 Uhr",
+  "SLOGAN": ""
+ }
+}

@@ -1,0 +1,94 @@
+# Unterbau · Worker des Hauses The Cat & Gun (Cloudflare, kostenloser Plan, Konto des Hauses).
+# Ohne Angabe gilt die Prüfung am Mac:  npx wrangler@4.170.0 dev --ip 127.0.0.1 --port 9090   (nichts geht in ein Konto, nichts wird hochgeladen)
+# Für das Haus gilt [env.haus]:         npx wrangler@4.170.0 deploy --env haus   (nur auf Roberts Wort, im Konto des Hauses, ANLEITUNG.md)
+
+name = "catgun-unterbau"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+workers_dev = false
+send_metrics = false
+
+# weg.js vor jedem Start und bei jeder Änderung neu bauen (werkzeuge/weg-neu.mjs): die ausgelieferte Fassung kann nie hinter weg/ zurückliegen
+[build]
+command = "node werkzeuge/weg-neu.mjs"
+watch_dir = ["src", "../weg", "../../../website"]
+
+[assets]
+directory = "dev-assets"            # werkzeuge/dev-vorbereiten.mjs legt den Ordner an (Website + _unterbau), nicht im Git
+binding = "ASSETS"
+run_worker_first = true             # jeder Aufruf geht zuerst durch den Worker (Anmeldung, Überlagerung der veröffentlichten Dateien)
+
+[[durable_objects.bindings]]
+name = "HAUS"
+class_name = "Haus"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Haus"]       # SQLite im Durable Object: im kostenlosen Plan enthalten
+
+[vars]
+HAUS_KURZ = "catgun"
+HAUS_NAME = "The Cat & Gun"
+HAUS_SPRACHE = "de"                 # Meldungen von weg.js auf Deutsch in Sie-Form, wie die Werkzeuge von KINILAW (14.12.2026)
+HAUS_WER = "Julie"
+ZEITZONE = "Asia/Manila"
+HOSTS = "127.0.0.1:9090,localhost:9090"
+QUELLE = "proxy"                    # lokal: Werkzeug-Seiten kommen von den Python-Servern 9791–9799 (nur lesen), die Website aus dev-assets
+ZIEL = "lokal"                      # veröffentlichte Website-Dateien liegen im Speicher und überlagern die gebaute Website
+PORTS = "carte:9791,maison:9792,livre:9793,bureau:9794,sticker:9795,reception:9796,registre:9797,markenbuch-editor:9798,imprimerie:9799"
+WEG_FASSUNG = "5e21aa952a"
+GAESTE_JE_TAG = "200"
+SPEICHER_GRENZE_MB = "4000"         # gemeinsam-F42: darüber nimmt der Speicher keine neuen Dateien an (507), kostenloser Plan 5 GB
+# Secrets lokal in .dev.vars (nicht im Git): PASSWORT_HASH. Visitors braucht keine (die Website zählt selbst, src/zaehlung.js).
+
+# ------------------------------------------------------------------------------------------------ Betrieb beim Haus
+[env.haus]
+name = "catgun-unterbau"
+workers_dev = false
+# Nur diese Wege laufen über den Worker; alle anderen Wege liefert Cloudflare Pages als fertige Dateien (kein Programm bei einem Gästebesuch).
+routes = [
+  { pattern = "thecatandgun.com/_werkzeuge/*", zone_name = "thecatandgun.com" },
+  { pattern = "thecatandgun.com/_unterbau/*", zone_name = "thecatandgun.com" },
+  { pattern = "thecatandgun.com/api/*", zone_name = "thecatandgun.com" },
+  { pattern = "thecatandgun.com/reception/api/*", zone_name = "thecatandgun.com" },
+  { pattern = "thecatandgun.com/_haus/*", zone_name = "thecatandgun.com" },
+  { pattern = "thecatandgun.com/stamm/*", zone_name = "thecatandgun.com" },
+  { pattern = "thecatandgun.com/werkzeuge/*", zone_name = "thecatandgun.com" },
+  { pattern = "thecatandgun.com/_schicht/*", zone_name = "thecatandgun.com" },
+  { pattern = "www.thecatandgun.com/_werkzeuge/*", zone_name = "thecatandgun.com" },
+  { pattern = "www.thecatandgun.com/_unterbau/*", zone_name = "thecatandgun.com" },
+  { pattern = "www.thecatandgun.com/api/*", zone_name = "thecatandgun.com" },
+  { pattern = "www.thecatandgun.com/reception/api/*", zone_name = "thecatandgun.com" },
+  { pattern = "www.thecatandgun.com/_haus/*", zone_name = "thecatandgun.com" },
+  { pattern = "www.thecatandgun.com/stamm/*", zone_name = "thecatandgun.com" },
+  { pattern = "www.thecatandgun.com/werkzeuge/*", zone_name = "thecatandgun.com" },
+  { pattern = "www.thecatandgun.com/_schicht/*", zone_name = "thecatandgun.com" },
+]
+# Adresse thecatandgun.com (Julie, 06.12.2026). Sie muss vor der Bereitstellung gekauft und in Julies Cloudflare-Konto aufgenommen sein.
+
+[env.haus.assets]
+directory = "haus-assets"           # werkzeuge/haus-vorbereiten.mjs: gebaute Werkzeuge + _unterbau (die Website liegt bei Pages)
+binding = "ASSETS"
+run_worker_first = true
+
+[[env.haus.durable_objects.bindings]]
+name = "HAUS"
+class_name = "Haus"
+
+[env.haus.vars]
+HAUS_ORT = "apac"                    # unterbau-F92 (11.12.2026): Speicher in der Region Asien-Pazifik, nahe Siargao; ohne diese Zeile der alte Speicher
+OHNE_ANMELDUNG = "1"                # Robert 10.12.2026: erstes Ansehen ohne Passwort; zum Einrichten des Passworts auf "0" stellen und neu hochladen
+HAUS_KURZ = "catgun"
+HAUS_NAME = "The Cat & Gun"
+HAUS_SPRACHE = "de"
+HAUS_WER = "Julie"
+ZEITZONE = "Asia/Manila"
+HOSTS = "thecatandgun.com,www.thecatandgun.com"
+QUELLE = "assets"
+ZIEL = "pages"
+PAGES_PROJEKT = "catgun-website"
+PAGES_ZWEIG = "main"
+WEG_FASSUNG = "5e21aa952a"
+GAESTE_JE_TAG = "200"
+SPEICHER_GRENZE_MB = "4000"         # gemeinsam-F42: darüber nimmt der Speicher keine neuen Dateien an (507), kostenloser Plan 5 GB
+# Secrets beim Haus (wrangler secret put … --env haus): PASSWORT_HASH, CF_PAGES_TOKEN, CF_ACCOUNT_ID
