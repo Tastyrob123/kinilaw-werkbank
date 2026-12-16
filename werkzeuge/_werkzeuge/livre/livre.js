@@ -2021,7 +2021,7 @@ function hausAusWebsite() {
     const m = /^(\d{1,2}):([0-5]\d)(?::[0-5]\d)?$/.exec(z || '');
     return m && (+m[1] < 24 || (+m[1] === 24 && m[2] === '00')) ? m[1].padStart(2, '0') + ':' + m[2] : '';
   };
-  return fetch(WURZEL + 'index.html', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(h => {
+  return fetch('/kinilaw-werkbank/werkzeuge/index.html', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(h => {
     const m = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(h); if (!m) return;
     const j = JSON.parse(m[1]);
     const zeiten = [].concat(j.openingHoursSpecification || []).filter(Boolean).map(o => {
