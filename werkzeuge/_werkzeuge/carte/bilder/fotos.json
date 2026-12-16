@@ -1,0 +1,21 @@
+{
+ "siargao": "b24",
+ "hamburg": "b14",
+ "rubriken": {
+  "Die Karte": "PR-81",
+  "Nur auf Siargao": "R2-03",
+  "Die eigene Schale": "PR-25",
+  "Fünf Säuren": "ZS-02"
+ },
+ "gerichte": {
+  "K01": "PR-17",
+  "K02": "PR-18",
+  "K03": "PR-19",
+  "K04": "PR-20",
+  "K05": "PR-78",
+  "K06": "PR-22",
+  "S01": "PR-23",
+  "S02": "PR-24",
+  "P3": "GE-P3"
+ }
+}

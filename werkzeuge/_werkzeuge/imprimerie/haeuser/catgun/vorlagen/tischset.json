@@ -1,0 +1,123 @@
+{
+"art": "tischset",
+"format": "a3q",
+"vorlagen": [
+{
+"id": "tischset-001",
+"titel": "Tischset · Kilaw",
+"bereich": "Die Geschichte",
+"vorlage": "karte",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Roher Fisch in Essig und Calamansi, sofort gegessen",
+"titel": "KINILAW",
+"liste": [
+{
+"name": "KILAW",
+"detail": "heisst in den Visayas: roh essen.",
+"preis": ""
+},
+{
+"name": "1613",
+"detail": "steht Kinilaw zum ersten Mal in einem Wörterbuch der Philippinen.",
+"preis": ""
+},
+{
+"name": "BUTUAN",
+"detail": "Funde aus dem 10. bis 13. Jahrhundert: Hälften der Tabon-tabon-Frucht und gewürfelte Fischgräten.",
+"preis": ""
+},
+{
+"name": "SÄURE",
+"detail": "Kokosessig, Nipa-Essig, Zuckerrohressig, dazu Calamansi und Dayap.",
+"preis": ""
+}
+],
+"fuss": ""
+}
+},
+{
+"id": "tischset-002",
+"titel": "Tischset · Die Karte",
+"bereich": "Die Karte",
+"vorlage": "karte",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Siargao",
+"titel": "Die Karte",
+"text": "Sechs Gerichte, an jedem Ort gleich gebaut.",
+"liste": [
+{
+"name": "K01 CLOUD 9",
+"detail": "Kokosessig, Ingwer, Calamansi, auf Knoblauchreis.",
+"preis": "380 PHP"
+},
+{
+"name": "K02 JACKING HORSE",
+"detail": "Roher Fisch und Schweinebauch vom Grill.",
+"preis": "450 PHP"
+},
+{
+"name": "K03 ÖVELGÖNNE",
+"detail": "In Kokosmilch, auf schwarzem Klebreis.",
+"preis": "420 PHP"
+},
+{
+"name": "K04 LANDUNGSBRÜCKEN",
+"detail": "Gegarte Meeresfrüchte in Zuckerrohressig.",
+"preis": "480 PHP"
+},
+{
+"name": "K05 ROCK ISLAND",
+"detail": "Bananenblüte in Nipa-Essig, pflanzlich.",
+"preis": "340 PHP"
+},
+{
+"name": "K06 TUASON",
+"detail": "Auf der Haut abgeflammt, mit der schärfsten Säure.",
+"preis": "460 PHP"
+}
+],
+"fuss": ""
+}
+},
+{
+"id": "tischset-003",
+"titel": "Tischset · Siargao",
+"bereich": "Siargao",
+"vorlage": "geteilt",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b10",
+"ueber": "9°47' N · 126°09' E",
+"titel": "Siargao",
+"text": "Gegessen wird am Tisch",
+"aktion": "10–21 Uhr"
+}
+}
+]
+}

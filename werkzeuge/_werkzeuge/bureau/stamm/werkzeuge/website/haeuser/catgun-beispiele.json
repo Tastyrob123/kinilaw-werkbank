@@ -1,0 +1,81 @@
+{
+ "_lies_mich": "Probedaten für Website bearbeiten (KINILAW 11.12.2026, Kopie der Vorlage vom 05.12.2026). Nur Anzeige im Werkzeug, nie auf der Website. Jeder Eintrag steht als «Beispiel» da. Nur belegte Werte: die Beispielzeiten (Siargao 10–21 Uhr, Hamburg 11–22 Uhr) und Beispielnummern aus OFFEN.md des Panels, die fünf Seiten der Website. Kein Name einer Person (nicht belegt). Entfernen: «Beispiele entfernen» im Werkzeug oder diese Datei löschen.",
+ "log": [
+  {
+   "zeit": "2026-12-10T18:12:00",
+   "was": "veroeffentlicht",
+   "wer": "",
+   "inhalt": [
+    "Öffnungszeiten · Siargao: 10–21 Uhr",
+    "Telefon Hamburg · Seite Hamburg: +49 40 555 014 20",
+    "Foto auf Start geändert"
+   ]
+  },
+  {
+   "zeit": "2026-12-10T17:58:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Foto auf Start geändert"
+   ]
+  },
+  {
+   "zeit": "2026-12-10T17:51:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Telefon Hamburg · Seite Hamburg: +49 40 555 014 20"
+   ]
+  },
+  {
+   "zeit": "2026-12-10T17:44:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Öffnungszeiten · Siargao: 10–21 Uhr"
+   ]
+  },
+  {
+   "zeit": "2026-12-09T10:20:00",
+   "was": "zurueckgeholt",
+   "wer": ""
+  },
+  {
+   "zeit": "2026-12-09T10:05:00",
+   "was": "verworfen",
+   "wer": ""
+  },
+  {
+   "zeit": "2026-12-09T09:52:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Foto auf Hamburg geändert"
+   ]
+  },
+  {
+   "zeit": "2026-12-08T16:30:00",
+   "was": "veroeffentlicht",
+   "wer": "",
+   "inhalt": [
+    "Telefon Siargao · Seite Siargao: +63 917 555 0142"
+   ]
+  },
+  {
+   "zeit": "2026-12-08T16:22:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Telefon Siargao · Seite Siargao: +63 917 555 0142"
+   ]
+  },
+  {
+   "zeit": "2026-12-07T08:15:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Foto auf Geschichte geändert"
+   ]
+  }
+ ]
+}

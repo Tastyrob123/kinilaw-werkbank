@@ -1,0 +1,56 @@
+{
+ "_hinweis": "Zahlen-Schalter des Hauses (Robert 08.12.2026): «beispiel» = Visitors und das Control panel zeigen die Beispielzahlen von Visitors (registre/beispiel/), Guests behält seine Beispielfragen; «echt» = die gezählten Zahlen. Julie sieht den Schalter nicht, umgestellt wird von uns. Die Zählung läuft in beiden Fällen weiter. Ohne «name» liest Guests weiter seine eigene haus.json.",
+ "zahlen": "beispiel",
+ "_hinweis_haus": "Hausangaben und Ports an einer Stelle (gemeinsam-F27, 09.12.2026). Werte unverändert aus kleid/catgun.js (Namen, Wege) und CLAUDE.md (Ports, Robert 23.11.2026). Gelesen von: Tor (_tor/tor.py, Ports), registre/server.py (ANDERE), maison/server.py (FEST); die übrigen Werkzeuge lesen weiter kleid/catgun.js. Ohne «name» oben liest Guests weiter seine eigene haus.json, darum steht der Name unter «haus».",
+ "haus": {
+  "kurz": "catgun",
+  "name": "KINILAW",
+  "voll": "KINILAW, Siargao · Hamburg",
+  "ort": "Siargao · Hamburg",
+  "ansprechperson": ""
+ },
+ "werkzeuge": {
+  "maison": {
+   "name": "Control panel",
+   "port": 9792
+  },
+  "carte": {
+   "name": "Menus & price lists",
+   "port": 9791
+  },
+  "livre": {
+   "name": "Brand book",
+   "port": 9793
+  },
+  "bureau": {
+   "name": "Edit website",
+   "port": 9794
+  },
+  "sticker": {
+   "name": "Sticker editor",
+   "port": 9795
+  },
+  "reception": {
+   "name": "Guests",
+   "port": 9796
+  },
+  "registre": {
+   "name": "Visitors",
+   "port": 9797
+  },
+  "markenbuch-editor": {
+   "name": "Brand book editor",
+   "port": 9798
+  },
+  "imprimerie": {
+   "name": "Print & feed",
+   "port": 9799
+  }
+ },
+ "ports_sonst": {
+  "werkbank": 9789,
+  "unterbau": 9800,
+  "tor": 9790
+ },
+ "_hinweis_kinilaw": "KINILAW-Kopie (11.12.2026): «kurz» bleibt intern «catgun» (Ordner- und Speichernamen der Vorlage), sichtbar ist nur «name». Ports 9790–9800. Ansprechperson nicht belegt: Gruss ohne Namen."
+}

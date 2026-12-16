@@ -1,0 +1,208 @@
+{
+"art": "aufsteller",
+"format": "tk102",
+"vorlagen": [
+{
+"id": "aufsteller-001",
+"titel": "Tischkarte · Fünf Säuren",
+"bereich": "Fünf Säuren",
+"vorlage": "deckel",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "GATA · TUBA · NIPA · ILOKO · KURAT",
+"titel": "Fünf Säuren",
+"fuss": ""
+},
+"rueck": {
+"vorlage": "karte",
+"inhalt": {
+"ueber": "Fünf Säuren",
+"titel": "Fünf Säuren",
+"liste": [
+{
+"name": "GATA",
+"detail": "Kokosmilch, Kokosessig, Calamansi, Ingwer, Zitronengras",
+"preis": ""
+},
+{
+"name": "TUBA",
+"detail": "Kokosessig, Calamansi, Kokoswasser, Ingwer, rote Zwiebel",
+"preis": ""
+},
+{
+"name": "NIPA",
+"detail": "Nipa-Essig, grüne Mango, Biasong, Ingwer, rote Zwiebel",
+"preis": ""
+},
+{
+"name": "ILOKO",
+"detail": "Zuckerrohressig, Calamansi, Zwiebel, Knoblauch, Siling labuyo",
+"preis": ""
+},
+{
+"name": "KURAT",
+"detail": "Pinakurat, gewürzter Kokosessig, mit Calamansi und Knoblauch",
+"preis": ""
+}
+],
+"fuss": ""
+},
+"ton": "hell"
+}
+},
+{
+"id": "aufsteller-002",
+"titel": "Tischkarte · Die eigene Schale",
+"bereich": "Die Karte",
+"vorlage": "buehne",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b03",
+"ueber": "Build your own",
+"titel": "Die eigene Schale",
+"aktion": "360 PHP · 12,90 €"
+},
+"rueck": {
+"vorlage": "karte",
+"inhalt": {
+"ueber": "Sechs Schritte",
+"titel": "Die eigene Schale",
+"liste": [
+{
+"name": "Basis",
+"detail": "Knoblauchreis, schwarzer Klebreis, Kamote vom Grill oder grüne Papaya mit Gurke.",
+"preis": ""
+},
+{
+"name": "Kilaw",
+"detail": "Fisch aus dem Fang des Tages, gegarte Meeresfrüchte oder Bananenblüte.",
+"preis": ""
+},
+{
+"name": "Säure",
+"detail": "TUBA, GATA, ILOKO, NIPA oder KURAT, passend zum Fisch.",
+"preis": ""
+},
+{
+"name": "Vom Grill",
+"detail": "Schweinebauch, Tokwa oder Ananas.",
+"preis": ""
+},
+{
+"name": "Frisch",
+"detail": "Bis zu zwei aus Gurke, grüner Mango, reifer Mango, Avocado und Atchara.",
+"preis": ""
+},
+{
+"name": "Abschluss",
+"detail": "Ein Crunch, ein Kraut und auf Wunsch ein Öl.",
+"preis": ""
+}
+],
+"fuss": ""
+},
+"ton": "hell"
+}
+},
+{
+"id": "aufsteller-003",
+"titel": "Tischkarte · Am Tisch angiessen",
+"bereich": "Siargao",
+"vorlage": "aushang",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Siargao",
+"titel": "Angegossen wird am Tisch.",
+"text": "Der Fisch kommt auf warmem Reis oder kalter Papaya, die Säure im Kännchen dazu und wird am Tisch angegossen.",
+"aktion": ""
+}
+},
+{
+"id": "aufsteller-004",
+"titel": "Tischkarte · K01 CLOUD 9",
+"bereich": "Die Karte",
+"vorlage": "buehne",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b01",
+"ueber": "K01 · Tuba",
+"titel": "CLOUD 9",
+"text": "Kokosessig, Ingwer, Calamansi, auf Knoblauchreis.",
+"aktion": "380 PHP · 11,50 €"
+},
+"rueck": {
+"vorlage": "karte",
+"inhalt": {
+"ueber": "Die Karte",
+"titel": "Sechs Gerichte",
+"liste": [
+{
+"name": "K01 CLOUD 9",
+"detail": "Kokosessig, Ingwer, Calamansi, auf Knoblauchreis.",
+"preis": ""
+},
+{
+"name": "K02 JACKING HORSE",
+"detail": "Roher Fisch und Schweinebauch vom Grill.",
+"preis": ""
+},
+{
+"name": "K03 ÖVELGÖNNE",
+"detail": "In Kokosmilch, auf schwarzem Klebreis.",
+"preis": ""
+},
+{
+"name": "K04 LANDUNGSBRÜCKEN",
+"detail": "Gegarte Meeresfrüchte in Zuckerrohressig.",
+"preis": ""
+},
+{
+"name": "K05 ROCK ISLAND",
+"detail": "Bananenblüte in Nipa-Essig, pflanzlich.",
+"preis": ""
+},
+{
+"name": "K06 TUASON",
+"detail": "Auf der Haut abgeflammt, mit der schärfsten Säure.",
+"preis": ""
+}
+],
+"fuss": ""
+},
+"ton": "hell"
+}
+}
+]
+}

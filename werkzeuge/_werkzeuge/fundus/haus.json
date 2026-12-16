@@ -1,0 +1,116 @@
+{
+ "_hinweis": "Hausdatei von KINILAW für Markenbuch bearbeiten (Kopie der Hausdatei von The Cat & Gun, F44, 11.12.2026). Werte, die je Haus anders sind, stehen hier statt im Code. Öffnungszeiten und Telefon sind die Beispielwerte des Kontrollpanels (OFFEN.md). Keine Ansprechperson belegt: Gruss ohne Namen. fassungen.py baut daraus haus.js (window.FUNDUS_HAUS).",
+ "name": "KINILAW",
+ "wer": "",
+ "telefon": "+63 917 555 0142",
+ "telefon2": "+49 40 555 014 20",
+ "oeffnung": "Siargao · 10–21 Uhr",
+ "oeffnung2": "Hamburg · 11–22 Uhr",
+ "ortZeile": "Siargao · Hamburg",
+ "markenbuch": {
+  "kopfFotos": {
+   "start": "b09",
+   "farben": "b09",
+   "schriften": "b16",
+   "fotos": "b36",
+   "texte": "b19",
+   "elemente": "b27",
+   "verlauf": "b22"
+  },
+  "kopfFotoSonst": "b24",
+  "heroFoto": "b09",
+  "heroSticker": "sticker-fang",
+  "heroFarben": [
+   "tablea",
+   "kokos",
+   "kokosschale",
+   "calamansi",
+   "kokospalme",
+   "hafenblau"
+  ],
+  "helleSchriftAuf": [
+   "tablea",
+   "kokosschale",
+   "kokospalme",
+   "hafenblau"
+  ],
+  "hell": "kokos",
+  "dunkel": "tablea",
+  "zeilenFarben": [
+   "calamansi",
+   "kokos",
+   "kokospalme",
+   "tablea",
+   "reis",
+   "hafenblau"
+  ],
+  "zeileTitel": "Satz des Hauses",
+  "probe": {
+   "titel": "CLOUD 9",
+   "satz": "Kinilaw aus Siargao und Hamburg.",
+   "zahl": "K01 · S02 · H01",
+   "lauf": "Knoblauchreis · Säure TUBA · Gurke · Grüne Mango",
+   "sonst": "Kinilaw aus Siargao und Hamburg."
+  },
+  "familien": {
+   "logo": [
+    "wortmarke",
+    "schriftzug",
+    "zeichen-k",
+    "app-logo"
+   ],
+   "name": [
+    "siegel",
+    "sticker-siargao",
+    "sticker-hamburg",
+    "sticker-siargao-palme",
+    "sticker-hamburg-blau"
+   ],
+   "fisch": [
+    "sticker-fang",
+    "sticker-roh"
+   ],
+   "stuecke": [
+    "bowl-deckel",
+    "siegel-rund",
+    "etikett",
+    "muster-k"
+   ]
+  },
+  "familienPraefix": {},
+  "familienNamen": {
+   "eigene": "Hier hinzugefügt",
+   "logo": "Schriftzug & K",
+   "name": "Siegel & Standorte",
+   "fisch": "Roher Fisch",
+   "zeilen": "Sätze des Hauses",
+   "stuecke": "Druckvorlagen"
+  },
+  "kapitel": [
+   [
+    "logo",
+    "Logo",
+    [
+     "logo"
+    ]
+   ],
+   [
+    "stickers",
+    "Sticker",
+    [
+     "name",
+     "fisch",
+     "zeilen",
+     "eigene"
+    ]
+   ],
+   [
+    "pieces",
+    "Druckstücke",
+    [
+     "stuecke"
+    ]
+   ]
+  ]
+ }
+}

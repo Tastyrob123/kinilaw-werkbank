@@ -1,0 +1,70 @@
+{
+"art": "banner",
+"format": "banner",
+"vorlagen": [
+{
+"id": "banner-001",
+"titel": "Ladenschild · Siargao",
+"bereich": "Laden und Papier",
+"vorlage": "deckel",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "9°47' N · 126°09' E",
+"titel": "KINILAW",
+"unter": "SIARGAO",
+"fuss": ""
+}
+},
+{
+"id": "banner-002",
+"titel": "Ladenschild · Hamburg Gänsemarkt",
+"bereich": "Laden und Papier",
+"vorlage": "deckel",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "53°33' N · 10°00' E",
+"titel": "KINILAW",
+"unter": "HAMBURG · GÄNSEMARKT",
+"fuss": ""
+}
+},
+{
+"id": "banner-003",
+"titel": "Ladenschild · Unter dem Nipa-Dach",
+"bereich": "Siargao",
+"vorlage": "geteilt",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b05",
+"ueber": "Siargao",
+"titel": "Unter dem Nipa-Dach",
+"text": "",
+"aktion": "10–21 Uhr"
+}
+}
+]
+}

@@ -1,0 +1,126 @@
+{
+"art": "etikett",
+"format": "et84",
+"vorlagen": [
+{
+"id": "etikett-001",
+"titel": "Etikett · Erst beim Essen angiessen",
+"bereich": "Hamburg Gänsemarkt",
+"vorlage": "etikett",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"titel": "Erst beim Essen angiessen",
+"text": "Säure aus dem Becher über den Fisch",
+"unter": "KINILAW"
+}
+},
+{
+"id": "etikett-002",
+"titel": "Etikett · Säure GATA",
+"bereich": "Fünf Säuren",
+"vorlage": "etikett",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"titel": "GATA",
+"text": "Kokosmilch, Kokosessig, Calamansi, Ingwer, Zitronengras",
+"unter": "Mindanao"
+}
+},
+{
+"id": "etikett-003",
+"titel": "Etikett · Säure TUBA",
+"bereich": "Fünf Säuren",
+"vorlage": "etikett",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"titel": "TUBA",
+"text": "Kokosessig, Calamansi, Kokoswasser, Ingwer, rote Zwiebel",
+"unter": "Visayas"
+}
+},
+{
+"id": "etikett-004",
+"titel": "Etikett · Säure NIPA",
+"bereich": "Fünf Säuren",
+"vorlage": "etikett",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"titel": "NIPA",
+"text": "Nipa-Essig, grüne Mango, Biasong, Ingwer, rote Zwiebel",
+"unter": "Bulacan"
+}
+},
+{
+"id": "etikett-005",
+"titel": "Etikett · Säure ILOKO",
+"bereich": "Fünf Säuren",
+"vorlage": "etikett",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"titel": "ILOKO",
+"text": "Zuckerrohressig, Calamansi, Zwiebel, Knoblauch, Siling labuyo",
+"unter": "Nord-Luzon"
+}
+},
+{
+"id": "etikett-006",
+"titel": "Etikett · Säure KURAT",
+"bereich": "Fünf Säuren",
+"vorlage": "etikett",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"titel": "KURAT",
+"text": "Pinakurat, gewürzter Kokosessig, mit Calamansi und Knoblauch",
+"unter": "Iligan"
+}
+}
+]
+}

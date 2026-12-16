@@ -1,0 +1,115 @@
+{
+"art": "plakat",
+"format": "a3h",
+"vorlagen": [
+{
+"id": "plakat-001",
+"titel": "Plakat · Kilaw heisst roh essen",
+"bereich": "Die Geschichte",
+"vorlage": "fenster",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b26",
+"ueber": "Die Geschichte",
+"titel": "Kilaw heisst roh essen",
+"unter": "Visayas",
+"text": "So sagt man es in den Visayas, der Inselgruppe in der Mitte der Philippinen."
+}
+},
+{
+"id": "plakat-002",
+"titel": "Plakat · Siargao",
+"bereich": "Siargao",
+"vorlage": "buehne",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b24",
+"ueber": "9°47' N · 126°09' E",
+"titel": "Siargao",
+"text": "Gegessen wird hier vor allem am Tisch.",
+"aktion": "Siargao · 10–21 Uhr"
+}
+},
+{
+"id": "plakat-003",
+"titel": "Plakat · Hamburg Gänsemarkt",
+"bereich": "Hamburg Gänsemarkt",
+"vorlage": "buehne",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b30",
+"ueber": "53°33' N · 10°00' E",
+"titel": "Hamburg",
+"text": "Zum Mitnehmen, geliefert oder an einem der zehn bis zwölf Plätze.",
+"aktion": "Hamburg · 11–22 Uhr"
+}
+},
+{
+"id": "plakat-004",
+"titel": "Plakat · Die Gerichte",
+"bereich": "Die Karte",
+"vorlage": "geteilt",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b16",
+"ueber": "Die Gerichte",
+"titel": "Sechs Gerichte, an jedem Ort gleich gebaut.",
+"text": "Der Fisch kommt aus der Region: auf Siargao vom Morgenmarkt, in Hamburg aus Nord- und Ostsee.",
+"aktion": "Siargao · Hamburg Gänsemarkt"
+}
+},
+{
+"id": "plakat-005",
+"titel": "Plakat · Fisch aus Nord- und Ostsee",
+"bereich": "Hamburg Gänsemarkt",
+"vorlage": "deckel",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Hamburg",
+"titel": "Fisch aus Nord- und Ostsee",
+"unter": "Makrele · Hering · Dorsch · Steinbutt · Lachsforelle",
+"text": "Dazu Aquakultur der Region. Fisch wird nicht importiert."
+}
+}
+]
+}

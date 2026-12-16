@@ -1,0 +1,29 @@
+/* Anleitung und Prüfseite im neuen Look (26.11.2026): dunkler Grund mit Foto im Rauchglas, Platten aus Glas, Titel Gloock, Akzent Gold.
+   Gleiche Werte wie look/carte-look.css (Bausteine des Bereichs-Entwurfs «Menus»). */
+@font-face{font-family:"DM Mono";src:url(/kinilaw-werkbank/werkzeuge/assets/schrift/DMMono-normal-400.woff2) format("woff2");font-display:block}
+html{background:#0f0a07}
+body.anl.cgl{--tinte:#f6eedf;--navy:#f6eedf;--taupe:#e6cfae;--leise:rgba(246,238,223,.6);--tief:rgba(246,238,223,.62);--messing:#e6cfae;--gold:#e6cfae;
+  --platte:linear-gradient(165deg,rgba(249,240,221,.1),rgba(249,240,221,.03) 45%,rgba(23,11,5,.22));--platte-s:inset 0 0 0 1px rgba(248,238,217,.14),inset 0 1px 0 rgba(249,241,226,.16);
+  --kuhle:rgba(0,0,0,.28);--kuhle-s:inset 0 0 0 1px rgba(248,238,217,.18);
+  min-height:100vh;color:#f6eedf;background:transparent;padding:44px 0}
+body.anl.cgl::before{content:"";position:fixed;inset:-60px;z-index:-2;background:url('/kinilaw-werkbank/werkzeuge/assets/bild/b23-1800.webp') center/cover;filter:blur(22px) saturate(1.1) brightness(.5);pointer-events:none}
+body.anl.cgl::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110% 70% at 50% 0%,rgba(17,10,6,.1),rgba(17,10,6,.62) 75%)}
+.cgl.anl main{position:relative;border-radius:30px;border:1px solid rgba(230,207,174,.35);background:linear-gradient(170deg,rgba(34,22,15,.94),rgba(21,12,7,.95) 60%,rgba(17,10,6,.96));box-shadow:0 40px 80px -50px rgba(0,0,0,.95)}
+.cgl.anl h1,.cgl.anl h2,.cgl.anl h3{color:#f6eedf}
+.cgl.anl h1 em{color:#e6cfae}
+.cgl.anl h2{border-top-color:rgba(248,238,217,.16)}
+.cgl.anl p,.cgl.anl li{color:rgba(246,238,223,.78)}
+.cgl.anl main b,.cgl.anl main strong{color:#f6eedf}
+.cgl.anl main a:not(.kn){color:#e6cfae}
+.cgl.anl .stich b{color:#e6cfae}
+.cgl.anl .gesund div{color:#f6eedf}
+.cgl.anl .gesund .ja{color:#c4cd3e}.cgl.anl .gesund .nein{color:#f2b2a6}
+.cgl.anl main .mono{color:rgba(246,238,223,.55)}
+.cgl.anl .kn{--o:transparent;--m:transparent;--u:transparent;--t:#f6eedf;height:40px;border:1px solid rgba(248,238,217,.18);background:rgba(250,242,227,.06);box-shadow:none;font:500 14px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#f6eedf}
+.cgl.anl .kn--gold{background:linear-gradient(150deg,#e6cfae,#9a6a48);color:#1f0f07;border:0}
+.cgl.anl .kn i{background:none;box-shadow:none;color:#e6cfae}
+@media (max-width:900px){body.anl.cgl{padding:12px}.cgl.anl main{border-radius:22px}}
+/* Seitenleiste wie im Werkzeug und bei Edit website (Robert 27.11.2026): links 280 px, daneben der Text; am Handy ohne Leiste (Weg zurück: Knopf oben) */
+body.anl.cgl{display:grid;grid-template-columns:280px minmax(0,860px);column-gap:22px;justify-content:start;align-items:start;max-width:1528px;margin:0 auto;padding:clamp(20px,2.4vw,44px) clamp(16px,2.4vw,44px) 28px}
+.cgl.anl main{margin:0;width:100%}
+@media (max-width:900px){body.anl.cgl{display:block;padding:12px}.cgl.anl .rail{display:none}}

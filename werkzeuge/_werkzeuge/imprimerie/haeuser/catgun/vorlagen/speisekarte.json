@@ -1,0 +1,267 @@
+{
+"art": "speisekarte",
+"format": "a4h",
+"vorlagen": [
+{
+"id": "speisekarte-001",
+"titel": "Speisekarte · Siargao",
+"bereich": "Siargao",
+"vorlage": "karte",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Siargao",
+"titel": "Die Karte",
+"text": "Die Säure kommt im Kännchen dazu und wird am Tisch angegossen.",
+"liste": [
+{
+"name": "K01 CLOUD 9",
+"detail": "Kokosessig, Ingwer, Calamansi, auf Knoblauchreis.",
+"preis": "380 PHP"
+},
+{
+"name": "K02 JACKING HORSE",
+"detail": "Roher Fisch und Schweinebauch vom Grill.",
+"preis": "450 PHP"
+},
+{
+"name": "K03 ÖVELGÖNNE",
+"detail": "In Kokosmilch, auf schwarzem Klebreis.",
+"preis": "420 PHP"
+},
+{
+"name": "K04 LANDUNGSBRÜCKEN",
+"detail": "Gegarte Meeresfrüchte in Zuckerrohressig.",
+"preis": "480 PHP"
+},
+{
+"name": "K05 ROCK ISLAND",
+"detail": "Bananenblüte in Nipa-Essig, pflanzlich.",
+"preis": "340 PHP"
+},
+{
+"name": "K06 TUASON",
+"detail": "Auf der Haut abgeflammt, mit der schärfsten Säure.",
+"preis": "460 PHP"
+},
+{
+"name": "S01 DEL CARMEN",
+"detail": "Bauch vom Milchfisch in Nipa-Säure, mit grüner Mango und Atchara.",
+"preis": "390 PHP"
+},
+{
+"name": "S02 MAGPUPUNGKO",
+"detail": "Tintenfisch, kurz blanchiert, in Kokos-Säure, auf Kamote mit Ananas vom Grill.",
+"preis": "440 PHP"
+},
+{
+"name": "P3 LUMPIA-KELCH",
+"detail": "Drei Kelche aus ausgebackenem Lumpia-Teig, gefüllt mit Bananenblüte in Nipa-Säure und reifer Mango.",
+"preis": "260 PHP"
+}
+],
+"fuss": ""
+}
+},
+{
+"id": "speisekarte-002",
+"titel": "Speisekarte · Hamburg Gänsemarkt",
+"bereich": "Hamburg Gänsemarkt",
+"vorlage": "karte",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Hamburg Gänsemarkt",
+"titel": "Die Karte",
+"text": "Zum Mitnehmen, geliefert oder an einem der zehn bis zwölf Plätze.",
+"liste": [
+{
+"name": "K01 CLOUD 9",
+"detail": "Kokosessig, Ingwer, Calamansi, auf Knoblauchreis.",
+"preis": "11,50 €"
+},
+{
+"name": "K02 JACKING HORSE",
+"detail": "Roher Fisch und Schweinebauch vom Grill.",
+"preis": "13,50 €"
+},
+{
+"name": "K03 ÖVELGÖNNE",
+"detail": "In Kokosmilch, auf schwarzem Klebreis.",
+"preis": "12,50 €"
+},
+{
+"name": "K04 LANDUNGSBRÜCKEN",
+"detail": "Gegarte Meeresfrüchte in Zuckerrohressig.",
+"preis": "14,50 €"
+},
+{
+"name": "K05 ROCK ISLAND",
+"detail": "Bananenblüte in Nipa-Essig, pflanzlich.",
+"preis": "10,90 €"
+},
+{
+"name": "K06 TUASON",
+"detail": "Auf der Haut abgeflammt, mit der schärfsten Säure.",
+"preis": "13,90 €"
+}
+],
+"fuss": ""
+}
+},
+{
+"id": "speisekarte-003",
+"titel": "Speisekarte · Die eigene Schale",
+"bereich": "Die Karte",
+"vorlage": "karte",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Build your own",
+"titel": "Die eigene Schale",
+"text": "Sechs Schritte. Basis, Fisch, Säure, Crunch und Kraut gehören in jede Schale.",
+"liste": [
+{
+"name": "Basis",
+"detail": "Knoblauchreis, schwarzer Klebreis, Kamote vom Grill oder grüne Papaya mit Gurke.",
+"preis": ""
+},
+{
+"name": "Kilaw",
+"detail": "Fisch aus dem Fang des Tages, gegarte Meeresfrüchte oder Bananenblüte.",
+"preis": ""
+},
+{
+"name": "Säure",
+"detail": "TUBA, GATA, ILOKO, NIPA oder KURAT, passend zum Fisch.",
+"preis": ""
+},
+{
+"name": "Vom Grill",
+"detail": "Schweinebauch, Tokwa oder Ananas.",
+"preis": ""
+},
+{
+"name": "Frisch",
+"detail": "Bis zu zwei aus Gurke, grüner Mango, reifer Mango, Avocado und Atchara.",
+"preis": ""
+},
+{
+"name": "Abschluss",
+"detail": "Ein Crunch, ein Kraut und auf Wunsch ein Öl.",
+"preis": ""
+}
+],
+"fuss": "360 PHP · 12,90 €"
+}
+},
+{
+"id": "speisekarte-004",
+"titel": "Speisekarte · Fünf Säuren",
+"bereich": "Fünf Säuren",
+"vorlage": "karte",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Die Karte",
+"titel": "Fünf Säuren",
+"text": "Jede kommt aus einer anderen Gegend der Philippinen.",
+"liste": [
+{
+"name": "GATA",
+"detail": "Mindanao · Kokosmilch, Kokosessig, Calamansi, Ingwer, Zitronengras",
+"preis": ""
+},
+{
+"name": "TUBA",
+"detail": "Visayas · Kokosessig, Calamansi, Kokoswasser, Ingwer, rote Zwiebel",
+"preis": ""
+},
+{
+"name": "NIPA",
+"detail": "Bulacan · Nipa-Essig, grüne Mango, Biasong, Ingwer, rote Zwiebel",
+"preis": ""
+},
+{
+"name": "ILOKO",
+"detail": "Nord-Luzon · Zuckerrohressig, Calamansi, Zwiebel, Knoblauch, Siling labuyo",
+"preis": ""
+},
+{
+"name": "KURAT",
+"detail": "Iligan · Pinakurat, gewürzter Kokosessig, mit Calamansi und Knoblauch",
+"preis": ""
+}
+],
+"fuss": ""
+}
+},
+{
+"id": "speisekarte-005",
+"titel": "Speisekarte · Nur auf Siargao",
+"bereich": "Siargao",
+"vorlage": "karte",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Nur auf Siargao",
+"titel": "Fisch von dort, Namen von Orten der Insel.",
+"text": "",
+"liste": [
+{
+"name": "S01 DEL CARMEN",
+"detail": "Bauch vom Milchfisch in Nipa-Säure, mit grüner Mango und Atchara.",
+"preis": "390 PHP"
+},
+{
+"name": "S02 MAGPUPUNGKO",
+"detail": "Tintenfisch, kurz blanchiert, in Kokos-Säure, auf Kamote mit Ananas vom Grill.",
+"preis": "440 PHP"
+},
+{
+"name": "P3 LUMPIA-KELCH",
+"detail": "Drei Kelche aus ausgebackenem Lumpia-Teig, gefüllt mit Bananenblüte in Nipa-Säure und reifer Mango.",
+"preis": "260 PHP"
+}
+],
+"fuss": ""
+},
+"format": "a5h"
+}
+]
+}

@@ -1,0 +1,137 @@
+{
+"art": "instagram",
+"format": "insta",
+"vorlagen": [
+{
+"id": "instagram-001",
+"titel": "Beitrag · K01 CLOUD 9",
+"bereich": "Die Karte",
+"vorlage": "geteilt",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b01",
+"ueber": "K01 · Tuba",
+"titel": "CLOUD 9",
+"text": "Kokosessig, Ingwer, Calamansi, auf Knoblauchreis.",
+"aktion": "Siargao · Hamburg Gänsemarkt"
+}
+},
+{
+"id": "instagram-002",
+"titel": "Beitrag · Kilaw heisst roh essen",
+"bereich": "Die Geschichte",
+"vorlage": "deckel",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Die Geschichte",
+"titel": "Kilaw heisst roh essen",
+"unter": "Visayas",
+"text": "So sagt man es in den Visayas, der Inselgruppe in der Mitte der Philippinen.",
+"fuss": ""
+}
+},
+{
+"id": "instagram-003",
+"titel": "Beitrag · Siargao",
+"bereich": "Siargao",
+"vorlage": "buehne",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b24",
+"ueber": "9°47' N · 126°09' E",
+"titel": "Gegessen wird am Tisch",
+"text": "Angegossen wird am Tisch.",
+"aktion": "Siargao · 10–21 Uhr"
+}
+},
+{
+"id": "instagram-004",
+"titel": "Beitrag · Hamburg Gänsemarkt",
+"bereich": "Hamburg Gänsemarkt",
+"vorlage": "fenster",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b14",
+"ueber": "53°33' N · 10°00' E",
+"titel": "Hamburg",
+"unter": "Gänsemarkt",
+"text": "Zum Mitnehmen, geliefert oder an einem der zehn bis zwölf Plätze."
+}
+},
+{
+"id": "instagram-005",
+"titel": "Beitrag · Fünf Säuren",
+"bereich": "Fünf Säuren",
+"vorlage": "deckel",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Die Karte",
+"titel": "Fünf Säuren",
+"unter": "GATA · TUBA · NIPA · ILOKO · KURAT",
+"text": "Jede kommt aus einer anderen Gegend der Philippinen.",
+"fuss": ""
+}
+},
+{
+"id": "instagram-006",
+"titel": "Beitrag · S01 DEL CARMEN",
+"bereich": "Siargao",
+"vorlage": "ansicht",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b33",
+"titel": "S01 DEL CARMEN",
+"unter": "Nur auf Siargao"
+},
+"format": "ig11"
+}
+]
+}

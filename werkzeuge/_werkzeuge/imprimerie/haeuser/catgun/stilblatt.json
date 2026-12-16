@@ -1,0 +1,7 @@
+{
+  "haus": "KINILAW",
+  "quelle": "marke.json, Regeln des Hauses: Titel in Archivo Expanded, immer in Versalien.",
+  "geboten": {
+    "versalien_in_rolle": ["titel"]
+  }
+}

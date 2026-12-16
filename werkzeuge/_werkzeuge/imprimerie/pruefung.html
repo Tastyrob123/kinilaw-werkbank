@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script src="../../_schicht/ts-sicher.js?v=1797356604"></script><script src="/kinilaw-werkbank/werkzeuge/_schicht/sprache.js?v=1797356604"></script><script src="/kinilaw-werkbank/werkzeuge/_haus/demo/demo.js?v=1797356604"></script>
+<script src="../../_schicht/wechsel.js?v=1797356604" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title data-haus-titel="Check · Print & feed · {name}">Check · Print & feed · KINILAW</title>
+<link rel="icon" href="../../_werkzeuge/imprimerie/_ob/kleid/catgun-zeichen.svg">
+<!-- Eigene Prüfseite von Print & feed (Werkzeug-Master R23, Prüfung 16.10.2026). Läuft ohne das Werkzeug: prüft Browser, Dateien des Hauses,
+     die Ablage im Browser, zeigt die mitgeschriebenen Skriptfehler, erklärt jede Meldung (Lexikon) und bietet Reparaturen mit Doppelklick. -->
+<style>
+:root{--marine:#261a13;--nacht:#19100b;--papier:#f7f2e8;--creme:#ede3d0;--gold:#c9a37f;--gold2:#8a5a3b;--tinte:#19100b;--rot:#8a5a3b;--gruen:#542a14}
+*{box-sizing:border-box}body{margin:0;background:var(--papier);color:var(--tinte);font:15px/1.55 "Instrument Sans",system-ui,-apple-system,sans-serif}
+header{background:linear-gradient(rgba(25,16,11,.5),rgba(25,16,11,.5)),var(--tapete) 50% 0/224px auto,var(--nacht);color:var(--papier);padding:36px 24px 30px}
+header .in,main{max-width:980px;margin:0 auto}header small{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:13px}
+h1{font:400 34px/1.15 "LB",Georgia,serif;margin:8px 0 6px}h1 em{color:var(--gold);font-style:normal}header p{margin:0;opacity:.85;max-width:620px}
+header a{color:var(--gold)}main{padding:24px 16px 60px}h2{font:400 21px "LB",Georgia,serif;margin:34px 0 10px}
+.platte{background:#fcf9f2;border-radius:14px;box-shadow:0 1px 0 rgba(25,16,11,.06),0 10px 30px -18px rgba(25,16,11,.35);padding:6px 18px}
+.z{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid rgba(25,16,11,.08);align-items:start}.z:last-child{border:0}
+.z i{width:12px;height:12px;border-radius:50%;margin-top:5px;background:#c9a37f}.z.ok i{background:var(--gruen)}.z.gelb i{background:#c9a37f}.z.rot i{background:var(--rot)}
+.z b{font-weight:500}.z span{color:#6b5b50;font-size:13.5px}.z code{font:13px "DM Mono",ui-monospace,monospace;background:var(--creme);padding:1px 5px;border-radius:4px}
+.lex dt{font-weight:500;margin-top:14px}.lex dd{margin:4px 0 0;color:#4a3e36}.lex dd b{color:var(--tinte);font-weight:500}
+button{font:inherit;border:0;border-radius:999px;padding:9px 16px;background:var(--marine);color:var(--papier);cursor:pointer}button.scharf{background:var(--rot)}
+.fehler{font:13px/1.5 "DM Mono",ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;margin:10px 0}
+.rep{display:flex;flex-wrap:wrap;gap:10px;padding:14px 0}.leise{color:#6b5b50;font-size:13.5px}
+@media (max-width:600px){h1{font-size:27px}.z{grid-template-columns:18px 1fr}.z>:last-child{grid-column:2}}
+/* Nachbesserung 23.11.2026 (Prüfung Punkt 4): Auftritte beim Scrollen wie in den übrigen Seiten des Hauses */
+@media (prefers-reduced-motion:no-preference){.auftritt{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.19,1,.22,1),transform 1.1s cubic-bezier(.19,1,.22,1)}
+.auftritt.da{opacity:1;transform:none}}
+</style>
+<script src="haus.js?v=1797356604"></script><!-- imprimerie-F55: Ordner des Hauses aus haus.js (Schrift und Tapete des Kopfs) -->
+<script src="haeuser/catgun/marke-rueckfall.js?v=1797356604"></script>
+<script>(function(b){document.write('<style>@font-face{font-family:"LB";src:url('+b+'schriften/gloock-400.ttf);font-weight:100 900;size-adjust:84%}:root{--tapete:url('+b+'tapete-dunkel.svg)}</style>')})(DS_HAUS.ordner)</script>
+<link rel="stylesheet" href="/kinilaw-werkbank/werkzeuge/_schicht/wechsel.css?v=1797356604"></head>
+<body>
+<header><div class="in"><small>KINILAW · Print & feed</small><h1>Is everything <em>all right?</em></h1>
+<p>This page checks Print & feed without opening it. It only reads, unless you start a repair below with a double-click. <a href="./">Go to Print & feed</a></p></div></header>
+<main>
+<h2>Checks</h2><div class="platte" id="liste"><div class="z"><i></i><div><b>Checking …</b></div></div></div>
+<h2>Logged errors</h2><div class="platte"><div id="fehler" class="fehler leise">None.</div></div>
+<h2>Repairs</h2><div class="platte"><div class="rep">
+  <button data-rep="sichern">Save all designs as a file</button>
+  <button data-rep="fehler" class="scharf">Clear the error list</button>
+  <button data-rep="begruessung">Open the short tour</button>
+</div><p class="leise" id="repText">Repairs need a double-click. «Save» puts a file with all designs from this browser on your computer. In Print & feed, «Saved → Open work file» reads them all back in (in another browser too).</p></div>
+<h2>What the messages mean</h2><div class="platte"><dl class="lex" id="lexikon"></dl></div>
+</main>
+<script>
+(function () {
+  const HAUS = DS_HAUS.haus, B = DS_HAUS.ordner,   /* imprimerie-F55 */ $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const zeilen = [];
+  const zeig = () => { $('#liste').innerHTML = zeilen.map(z => `<div class="z ${z.s}"><i></i><div><b>${esc(z.t)}</b><br><span>${esc(z.d)}</span></div><span>${esc(z.w || '')}</span></div>`).join(''); };
+  const z = (t, s, d, w) => { zeilen.push({ t, s, d, w }); zeig(); };
+  const hol = async (u, art = 'json') => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status + ' ' + u); return art === 'json' ? r.json() : art === 'kopf' ? r : r.text(); };
+  const kb = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
+  (async () => {
+    // Browser
+    try { localStorage.setItem('ds-probe', '1'); localStorage.removeItem('ds-probe'); z('Browser storage', 'ok', 'Designs can be saved.'); }
+    catch (e) { z('Browser storage', 'rot', 'The browser does not allow saving (private window or blocked site data). Designs are lost when you close it.'); }
+    const fotoZahl = new Promise(ok => {
+      const r = indexedDB.open('ds-' + HAUS + '-fotos', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('fotos', { keyPath: 'key' });
+      r.onblocked = r.onerror = () => ok(null);
+      r.onsuccess = () => {
+        const db = r.result, n = db.transaction('fotos').objectStore('fotos').count();
+        n.onsuccess = () => { db.close(); ok(n.result); };
+        n.onerror = () => { db.close(); ok(null); };
+      };
+    }).catch(() => null);
+    const nFotos = window.TS_SICHER ? await TS_SICHER.mitFrist(fotoZahl, 2500, null) : await fotoZahl;
+    if (nFotos === null) z('Eigene Fotos', 'gelb', 'Der Fotospeicher dieses Browsers ist gerade nicht verfügbar.');
+    else z('Your own photos', 'ok', nFotos + ' of your own photos in this browser.');
+    const cv = document.createElement('canvas'); cv.width = cv.height = 4; z('Making images (PDF, PNG)', cv.getContext('2d') && cv.toBlob ? 'ok' : 'rot', cv.toBlob ? 'The browser can render photos and pattern for the PDF.' : 'The browser cannot render images, so PDF and PNG do not work.');
+    // Ablage
+    try { const roh = localStorage.getItem('ds-' + HAUS + '-docs') || '{}', d = JSON.parse(roh), n = Object.keys(d).length, gr = roh.length * 2;
+      z('My designs', gr > 4e6 ? 'gelb' : 'ok', `${n} designs, ${kb(gr)} of about 5 MB a browser stores per website.`, gr > 4e6 ? 'Delete or save older ones' : ''); }
+    catch (e) { z('My designs', 'rot', 'The saved designs are damaged and cannot be read. «Save all designs as a file» keeps the raw text.'); }
+    // Dateien des Hauses
+    let M = null;
+    try { M = await hol(B + 'marke.json'); z('Print colours & fonts', 'ok', `${M.name}: ${M.bilder.length} photos, ${Object.keys(M.farben || {}).length} colours, mark ${M.zeichen ? 'present' : 'missing'}.`); }
+    catch (e) {
+      if (window.DS_MARKE_RUECKFALL?.key === HAUS) {
+        M = window.DS_MARKE_RUECKFALL;
+        z('Druckfarben & Schriften', 'gelb', 'Drucksachen & Feed verwendet die mitgelieferten Markendaten.');
+      } else z('Druckfarben & Schriften', 'rot', 'Die Markendaten des Hauses sind nicht erreichbar.');
+    }
+    try { const idx = await hol(B + 'vorlagen/index.json'), n = idx.reduce((s, x) => s + x.zahl, 0); z('Templates', n > 0 ? 'ok' : 'gelb', `${n} templates in ${idx.length} kinds.`);   /* Abnahme 28.11.2026: Schwelle 60 stammte aus einem früheren Stand; das Haus hat 55 Vorlagen, der Punkt stand grundlos auf Gelb */ }
+    catch (e) { z('Templates', 'rot', 'The list of templates is missing (' + e.message + ').'); }
+    if (M) {
+      const tt = [...new Set(Object.values(M.schriften || {}).map(s => s && s.datei).filter(Boolean))];
+      let fehlt = [];
+      for (const f of tt) { try { await hol(B + (f.includes('/') ? f : 'schriften/' + f), 'kopf'); } catch (e) { fehlt.push(f); } }
+      z('Fonts for the PDF', fehlt.length ? 'rot' : 'ok', fehlt.length ? 'Missing: ' + fehlt.join(', ') : (tt.length ? tt.length + ' font files found. They are embedded in the PDF.' : 'Fonts are listed in marke.json.'));
+    }
+    try { const dr = await hol(B + 'druck.json'), k = Object.keys(dr); let ok = 0; for (const x of k.slice(0, 3)) { try { await hol(B + 'druck/' + x + '.jpg', 'kopf'); ok++; } catch (e) { } }
+      z('Print versions of the photos', ok === Math.min(3, k.length) ? 'ok' : 'gelb', !k.length ? 'Each photo prints in its largest version; the print check shows the resolution for each format.' : ok ? `${k.length} photos have a 300 dpi version.` : 'The print versions cannot be reached. PDFs use the website photos, and the print check then shows the lower resolution.'); }
+    catch (e) { z('Print versions of the photos', 'gelb', 'druck.json is missing: PDFs use the website photos.'); }
+    try { const F0 = await hol('../fundus/stand.json'); z('Brand book photos', 'ok', `Photos come from the brand book (published state): ${(F0.fotos || []).filter(f => !f.aus).length} photos.`); }
+    catch (e) { z('Brand book photos', 'gelb', 'The published brand book does not answer (' + e.message + '). Print & feed then uses its own copy of the photos.'); }
+    try { const F = await hol('../fundus/fundus.json'); z('Brand kit', 'ok', `Brand book data: ${(F.farben || []).length} colours, ${(F.schriften || []).length} fonts, ${(F.elemente || []).length} elements, ${(F.fotos || []).length} photos.`); }
+    catch (e) { z('Brand kit', 'gelb', 'The brand book data does not load (' + e.message + '). The «Brand kit» tab stays empty; templates, editor and PDF still work.'); }
+    // Fehler
+    let f = []; try { const alt = JSON.parse(localStorage.getItem('cg-imprimerie-fehler') || '[]'); if (Array.isArray(alt)) f = alt.filter(x => x && x.t); } catch (e) { }
+    $('#fehler').textContent = f.length ? f.map(x => new Date(x.z).toLocaleString('de-CH') + '  ' + x.t).join('\n') : 'None.';
+    z('Script errors', f.length ? 'gelb' : 'ok', f.length ? f.length + ' logged, listed below.' : 'None logged.');
+  })();
+  // Lexikon: Sehen · Grund · Tun
+  const LEX = [
+    ['The browser storage is full.', 'A browser stores about 5 MB per website. Large designs with many pages fill it.', 'Delete older designs in My designs, or use «Save all designs as a file» above.'],
+    ['This design was changed in another window.', 'The same design was open in two windows, and the other one saved first.', 'Nothing is lost: your version is a copy «(second window)» in My designs. Keep the one you want and delete the other.'],
+    ['This file is not a Print & feed work file.', 'Another file was chosen under «Open work file», or the file is damaged.', 'Choose the .json file that «Save for print → Work file» made.'],
+    ['Upload did not work: the browser cannot read this image format.', 'The file is not an image, or its format is unknown to the browser.', 'Save it as JPG or PNG and upload it again.'],
+    ['These characters are missing from the house font and were left out.', 'The house fonts have no emoji or special characters.', 'Replace or remove them in the text. The PDF does not show them.'],
+    ['Print check: placeholder in [brackets].', 'The template leaves gaps the house fills in each time (name, date, code).', 'Double-click the text and fill it in.'],
+    ['Print check: photo with low resolution (dpi).', 'The photo is too small for its size on the page.', 'Make it smaller, choose a larger photo or use a smaller format.'],
+    ['Print check: text too close to the edge or outside.', 'The printer can cut up to 3 mm off at the edge.', 'Move the text at least 4 mm away from the edge, or shorten it.'],
+    ['Print & feed does not start.', 'The files of the house did not arrive (no internet, or the site was just updated).', 'Reload. If it stays, open this check page and pass the red dots on to whoever looks after the tools.'],
+  ];
+  $('#lexikon').innerHTML = LEX.map(([s, g, t]) => `<dt>${esc(s)}</dt><dd><b>Why:</b> ${esc(g)}<br><b>What to do:</b> ${esc(t)}</dd>`).join('');
+  // Reparaturen (Doppelklick)
+  document.addEventListener('dblclick', e => {
+    const b = e.target.closest('[data-rep]'); if (!b) return; const r = b.dataset.rep, txt = $('#repText');
+    if (r === 'fehler') { try { localStorage.removeItem('cg-imprimerie-fehler'); } catch (x) { } $('#fehler').textContent = 'None.'; txt.textContent = 'Error list cleared.'; }
+    if (r === 'begruessung') location.href = './?hilfe=fuehrung';
+    if (r === 'sichern') sichern(txt);
+  });
+  document.addEventListener('click', e => { if (e.target.closest('[data-rep]')) $('#repText').textContent = 'Double-click to run it.'; });
+  /* imprimerie-F42 (09.12.2026): die Sicherung nimmt die eigenen Fotos mit, die in den Entwürfen stehen (IndexedDB «ds-<haus>-fotos», wie die Arbeitsdatei:
+     eigeneFotos je Entwurf, Bild und Miniatur als Daten). Beim Öffnen der Datei in Print & feed kommen sie zurück in den Fotospeicher. */
+  async function sichern(txt) {
+    let roh;
+    try { roh = localStorage.getItem('ds-' + HAUS + '-docs') || '{}'; }
+    catch (e) { txt.textContent = 'Die Ablage dieses Browsers ist gesperrt.'; return; }
+    const laden = (inhalt, n) => {
+      const a = document.createElement('a'), datum = new Date();
+      const tag = [datum.getFullYear(), datum.getMonth() + 1, datum.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+      a.href = URL.createObjectURL(new Blob([inhalt], { type: 'application/json' }));
+      a.download = 'drucksachen-entwuerfe-' + tag + '.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      txt.textContent = n ? `File saved, with ${n} ${n === 1 ? 'photo' : 'photos'} of your own.` : 'File saved.';
+    };
+    let docs; try { docs = JSON.parse(roh) || {}; } catch (e) { return laden(roh, 0); }   // beschädigt: den rohen Text sichern wie bisher
+    const elemente = d => Array.isArray(d?.seiten) ? d.seiten.flatMap(s => Array.isArray(s?.el) ? s.el.filter(Boolean) : []) : [];
+    const keys = new Set();
+    Object.values(docs).forEach(d => elemente(d).forEach(el => { if (el.typ === 'bild' && /^eigen-/.test(el.bild || '')) keys.add(el.bild); }));
+    if (!keys.size) return laden(roh, 0);
+    txt.textContent = 'Collecting your photos …';
+    const text = (b, typ) => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => ok(null); f.readAsDataURL(b instanceof Blob ? b : new Blob([b], { type: typ })); });
+    const fotos = {};
+    try {
+      const db = await new Promise((ok, nein) => { const q = indexedDB.open('ds-' + HAUS + '-fotos'); q.onupgradeneeded = () => q.transaction.abort(); q.onsuccess = () => ok(q.result); q.onerror = () => nein(q.error); setTimeout(() => nein(new Error('zeit')), 4000); });
+      for (const k of keys) {
+        const f = await new Promise(ok => { try { const g = db.transaction('fotos', 'readonly').objectStore('fotos').get(k); g.onsuccess = () => ok(g.result || null); g.onerror = () => ok(null); } catch (e) { ok(null); } });
+        if (!f || !f.blob || !f.mini) continue;
+        const [blob, mini] = await Promise.all([text(f.blob, f.blobTyp), text(f.mini, f.miniTyp)]);
+        if (blob && mini) fotos[k] = { name: f.name, w: f.w, h: f.h, datum: f.datum, blob, mini };
+      }
+      db.close();
+    } catch (e) { /* kein Fotospeicher in diesem Browser: Entwürfe trotzdem sichern */ }
+    Object.values(docs).forEach(d => {
+      const eig = {};
+      elemente(d).forEach(el => { if (fotos[el.bild]) eig[el.bild] = fotos[el.bild]; });
+      if (Object.keys(eig).length) d.eigeneFotos = eig;
+    });
+    laden(JSON.stringify(docs), Object.keys(fotos).length);
+  }
+})();
+</script>
+<script>/* Auftritte: Blöcke unterhalb des ersten Bildschirms schweben herein, sobald sie ins Bild kommen.
+   Erst nach dem Laden gesetzt, weil die Liste der Prüfungen beim Laden wächst. */
+addEventListener('load', () => setTimeout(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const b = [...document.querySelectorAll('main>h2,main>.platte')].filter(e => e.getBoundingClientRect().top > innerHeight);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  b.forEach(e => { e.classList.add('auftritt'); io.observe(e); });
+}, 300));</script>
+</body>
+</html>

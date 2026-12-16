@@ -1,0 +1,97 @@
+{
+"art": "schale",
+"format": "r107",
+"vorlagen": [
+{
+"id": "schale-001",
+"titel": "Deckel · Roher Fisch",
+"bereich": "Hamburg Gänsemarkt",
+"vorlage": "rund",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "9°47' N · 126°09' E",
+"titel": "KINILAW",
+"unter": "Roher Fisch · Calamansi · Kokosessig"
+}
+},
+{
+"id": "schale-002",
+"titel": "Deckel · Hamburg Gänsemarkt",
+"bereich": "Hamburg Gänsemarkt",
+"vorlage": "rund",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Hamburg Gänsemarkt",
+"titel": "KINILAW",
+"unter": "Erst beim Essen angiessen"
+}
+},
+{
+"id": "schale-003",
+"titel": "Deckel · Die eigene Schale",
+"bereich": "Die Karte",
+"vorlage": "rundliste",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Build your own",
+"titel": "Die eigene Schale",
+"liste": [
+{
+"name": "Basis",
+"detail": "",
+"preis": ""
+},
+{
+"name": "Kilaw",
+"detail": "",
+"preis": ""
+},
+{
+"name": "Säure",
+"detail": "",
+"preis": ""
+},
+{
+"name": "Vom Grill",
+"detail": "",
+"preis": ""
+},
+{
+"name": "Frisch",
+"detail": "",
+"preis": ""
+},
+{
+"name": "Abschluss",
+"detail": "",
+"preis": ""
+}
+]
+}
+}
+]
+}

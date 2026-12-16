@@ -1,0 +1,399 @@
+{
+ "_lies_mich": "Beschreibung des Hauses für das Werkzeug «website» (Website bearbeiten). KINILAW, Siargao und Hamburg Gänsemarkt, Website deutsch. Jeder Text, jede Zahl, jedes Foto wird aus den gebauten Seiten gelesen (KINILAW/website/). Läuft im Rahmen des Hauses: /kinilaw-werkbank/werkzeuge/_werkzeuge/bureau/ (Tor 9790). Geschrieben von _werkzeuge/bureau/beschreibung.py, nie von Hand ändern.",
+ "seiten": [
+  {
+   "datei": "index.html",
+   "start": true
+  },
+  {
+   "datei": "geschichte.html"
+  },
+  {
+   "datei": "karte.html"
+  },
+  {
+   "datei": "siargao.html"
+  },
+  {
+   "datei": "hamburg.html"
+  }
+ ],
+ "startname": "Start",
+ "sprachen": [],
+ "kopie": {
+  "unter": "website",
+  "ordner": [
+   "assets",
+   "bilder",
+   "fonts",
+   "video",
+   "favicon.svg",
+   "bilder.json",
+   "besuch.js"
+  ]
+ },
+ "gesperrt": [
+  {
+   "wahl": ".gang__text, .kachel__text, .saeuren__reihe, .schale .schritte",
+   "werkzeug": "karten"
+  }
+ ],
+ "frei_links": [],
+ "auslassen": [
+  "video",
+  ".film"
+ ],
+ "vorschau": {
+  "ohne_skripte": [
+   "besuch.js",
+   "assets/besuch.js",
+   "/_unterbau/messung.js",
+   "/kinilaw-werkbank/werkzeuge/_schicht/besuch.js",
+   "/kinilaw-werkbank/werkzeuge/_werkzeuge/reception/chat/chat.js"
+  ],
+  "zusatz_css": "@media (hover:none){[data-ws-e],img[data-ws-b]{cursor:pointer}}"
+ },
+ "bereiche": {
+  "zimmer": {
+   "an": false
+  },
+  "preisstufen": {
+   "an": false
+  },
+  "packages": {
+   "an": false
+  },
+  "saele": {
+   "an": false
+  },
+  "unterlagen": {
+   "an": false
+  },
+  "stellen": {
+   "an": false
+  }
+ },
+ "zahlen": {
+  "muster": "(\\bPHP\\b|₱|€|\\d{1,2}[.:]\\d{2}\\s?(?:[–-]|bis)\\s?\\d{1,2}[.:]\\d{2}|\\b\\d{1,2}\\s?[–-]\\s?\\d{1,2}\\s?Uhr\\b|\\b\\d{1,2}\\s?(?:AM|PM)\\b|\\d+\\s?(?:Minuten|Min\\.|Stunden|km|Personen|Plätze|%))"
+ },
+ "kleid": {
+  "foto": "b24"
+ },
+ "website": [
+  {
+   "key": "start",
+   "name": "Start",
+   "satz": "The first look: what KINILAW is, the dishes, the two places and how the menu is built.",
+   "seiten": [
+    "index.html"
+   ],
+   "foto": "R4-02"
+  },
+  {
+   "key": "karte",
+   "name": "Karte",
+   "satz": "Every dish, the five acids and the bowl of your own. Dishes and prices come from Menus & price lists.",
+   "seiten": [
+    "karte.html"
+   ],
+   "foto": "PR-17"
+  },
+  {
+   "key": "siargao",
+   "name": "Siargao",
+   "satz": "The first place: the island, the room, the morning market, hours, phone and address.",
+   "seiten": [
+    "siargao.html"
+   ],
+   "foto": "R3-21"
+  },
+  {
+   "key": "hamburg",
+   "name": "Hamburg",
+   "satz": "The second place at Gänsemarkt: take away, delivery, the counter, hours, phone and address.",
+   "seiten": [
+    "hamburg.html"
+   ],
+   "foto": "R3-29"
+  },
+  {
+   "key": "geschichte",
+   "name": "Geschichte",
+   "satz": "What kinilaw is, where it comes from and how it differs from ceviche.",
+   "seiten": [
+    "geschichte.html"
+   ],
+   "foto": "PR-28"
+  }
+ ],
+ "angaben": [
+  {
+   "key": "telefon",
+   "label": "Phone Siargao",
+   "art": "telefon",
+   "wert": "+63 917 555 0142",
+   "link": "tel:+639175550142",
+   "vorwahl": "+63",
+   "quelle": "website/siargao.html (Kopf, eingesetzt von _werkzeuge/bureau/kinilaw/website_angaben.py)",
+   "ort": "siargao",
+   "seiten": [
+    "siargao.html"
+   ],
+   "wahl": ".skopf__an"
+  },
+  {
+   "key": "adresse",
+   "label": "Address Siargao",
+   "art": "text",
+   "wert": "Adresse folgt",
+   "quelle": "website/siargao.html (Kopf, eingesetzt von _werkzeuge/bureau/kinilaw/website_angaben.py)",
+   "ort": "siargao",
+   "seiten": [
+    "siargao.html"
+   ],
+   "wahl": ".skopf__an"
+  },
+  {
+   "key": "auf",
+   "label": "Opens daily at",
+   "art": "text",
+   "wert": "10",
+   "quelle": "website/siargao.html (Kopf, eingesetzt von _werkzeuge/bureau/kinilaw/website_angaben.py)",
+   "ort": "siargao",
+   "seiten": [
+    "siargao.html"
+   ],
+   "wahl": ".skopf__an"
+  },
+  {
+   "key": "zu",
+   "label": "Closes daily at",
+   "art": "text",
+   "wert": "21",
+   "quelle": "website/siargao.html (Kopf, eingesetzt von _werkzeuge/bureau/kinilaw/website_angaben.py)",
+   "ort": "siargao",
+   "seiten": [
+    "siargao.html"
+   ],
+   "wahl": ".skopf__an"
+  },
+  {
+   "key": "telefon_hh",
+   "label": "Phone Hamburg",
+   "art": "telefon",
+   "wert": "+49 40 555 014 20",
+   "link": "tel:+494055501420",
+   "vorwahl": "+49",
+   "quelle": "website/hamburg.html (Kopf, eingesetzt von _werkzeuge/bureau/kinilaw/website_angaben.py)",
+   "ort": "hamburg",
+   "seiten": [
+    "hamburg.html"
+   ],
+   "wahl": ".skopf__an"
+  },
+  {
+   "key": "adresse_hh",
+   "label": "Address Hamburg",
+   "art": "text",
+   "wert": "Adresse folgt",
+   "quelle": "website/hamburg.html (Kopf, eingesetzt von _werkzeuge/bureau/kinilaw/website_angaben.py)",
+   "ort": "hamburg",
+   "seiten": [
+    "hamburg.html"
+   ],
+   "wahl": ".skopf__an"
+  },
+  {
+   "key": "auf_hh",
+   "label": "Opens daily at",
+   "art": "text",
+   "wert": "11",
+   "quelle": "website/hamburg.html (Kopf, eingesetzt von _werkzeuge/bureau/kinilaw/website_angaben.py)",
+   "ort": "hamburg",
+   "seiten": [
+    "hamburg.html"
+   ],
+   "wahl": ".skopf__an"
+  },
+  {
+   "key": "zu_hh",
+   "label": "Closes daily at",
+   "art": "text",
+   "wert": "22",
+   "quelle": "website/hamburg.html (Kopf, eingesetzt von _werkzeuge/bureau/kinilaw/website_angaben.py)",
+   "ort": "hamburg",
+   "seiten": [
+    "hamburg.html"
+   ],
+   "wahl": ".skopf__an"
+  }
+ ],
+ "standorte": [
+  {
+   "key": "siargao",
+   "name": "Siargao",
+   "seite": "siargao.html",
+   "telefon": "telefon",
+   "adresse": "adresse",
+   "auf": "auf",
+   "zu": "zu"
+  },
+  {
+   "key": "hamburg",
+   "name": "Hamburg",
+   "seite": "hamburg.html",
+   "telefon": "telefon_hh",
+   "adresse": "adresse_hh",
+   "auf": "auf_hh",
+   "zu": "zu_hh"
+  }
+ ],
+ "google": {
+  "an": false
+ },
+ "hochladen": {
+  "an": true,
+  "ordner": "assets/bild"
+ },
+ "funktionen": [
+  "leiste_klar",
+  "team_wer"
+ ],
+ "anleitung": "/kinilaw-werkbank/werkzeuge/_werkzeuge/bureau/anleitung.html",
+ "karten_ziele": [
+  {
+   "seite": "karte.html",
+   "karte": "siargao"
+  },
+  {
+   "seite": "index.html",
+   "karte": "siargao"
+  },
+  {
+   "seite": "siargao.html",
+   "karte": "siargao"
+  },
+  {
+   "seite": "hamburg.html",
+   "karte": "hamburg"
+  }
+ ],
+ "angaben_fotos": {
+  "auf": "b08",
+  "zu": "b04",
+  "telefon": "b35",
+  "adresse": "b06",
+  "auf_hh": "b14",
+  "zu_hh": "b31",
+  "telefon_hh": "b17",
+  "adresse_hh": "b30"
+ },
+ "zeiten_fotos": [],
+ "hinweis_fotos": {
+  "An einem Tag geschlossen": "b18",
+  "Zeiten an Feiertagen": "b08",
+  "Heute früher zu": "b31",
+  "Geschlossene Gesellschaft": "b16",
+  "Bereich geschlossen": "b10",
+  "Nur an einem Ort": "b30",
+  "Besonderer Abend": "b04",
+  "Neu auf der Karte": "b13"
+ },
+ "zusatz": {
+  "seite": "siargao.html",
+  "seiten": [
+   "siargao.html",
+   "hamburg.html"
+  ],
+  "liste": "Zeiten · Telefon · Ort"
+ },
+ "karten_listen": [
+  {
+   "wahl": ".gaenge, .kacheln, .saeuren__reihe, .schale .schritte"
+  }
+ ],
+ "abschnitt_fotos": {
+  "_lies_mich": "Abschnitte ohne eigenes Foto (Kopf und Menü, Karte aus Speisekarten, übrige Texte) zeigen in der Liste ein passendes Foto des Hauses (Fotoplätze assets/bild/bNN), das erste, das in der Liste dieser Seite noch nicht steht",
+  "motive": {
+   "b01": "PR-17",
+   "b02": "R3-02",
+   "b03": "PR-73",
+   "b04": "R4-10",
+   "b05": "R3-19",
+   "b06": "R3-20",
+   "b07": "ZS-01",
+   "b08": "R2-03",
+   "b09": "R4-06",
+   "b10": "R2-08",
+   "b11": "ZS-02",
+   "b12": "R3-13",
+   "b13": "PR-72",
+   "b14": "R3-30",
+   "b15": "PR-28",
+   "b16": "PR-14",
+   "b17": "PR-81",
+   "b18": "R4-04",
+   "b19": "R3-36",
+   "b20": "PR-70",
+   "b21": "PR-25",
+   "b22": "PR-26",
+   "b23": "PR-27",
+   "b24": "R2-01",
+   "b25": "R3-35",
+   "b26": "PR-77",
+   "b27": "R2-02",
+   "b28": "PR-80",
+   "b29": "R3-16",
+   "b30": "R2-10",
+   "b31": "R4-01",
+   "b32": "PR-24",
+   "b33": "PR-23",
+   "b34": "R3-21",
+   "b35": "PR-08",
+   "b36": "ZS-35"
+  },
+  "fest": [
+   "b24",
+   "b02",
+   "b19"
+  ],
+  "karten": [
+   "b01",
+   "b13",
+   "b32"
+  ],
+  "seiten": {
+   "index.html": [
+    "b17",
+    "b02",
+    "b11"
+   ],
+   "karte.html": [
+    "b13",
+    "b21",
+    "b23"
+   ],
+   "siargao.html": [
+    "b05",
+    "b12",
+    "b25"
+   ],
+   "hamburg.html": [
+    "b14",
+    "b30",
+    "b18"
+   ],
+   "geschichte.html": [
+    "b26",
+    "b07",
+    "b36"
+   ]
+  },
+  "sonst": [
+   "b20",
+   "b28",
+   "b29",
+   "b33"
+  ]
+ }
+}

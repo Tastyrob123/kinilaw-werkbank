@@ -1,0 +1,94 @@
+{
+"art": "story",
+"format": "story",
+"vorlagen": [
+{
+"id": "story-001",
+"titel": "Story · Die eigene Schale",
+"bereich": "Die Karte",
+"vorlage": "buehne",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b03",
+"ueber": "Build your own",
+"titel": "Die eigene Schale",
+"text": "Sechs Schritte. Basis, Fisch, Säure, Crunch und Kraut gehören in jede Schale.",
+"aktion": "Siargao · Hamburg Gänsemarkt"
+}
+},
+{
+"id": "story-002",
+"titel": "Story · Vom Morgenmarkt",
+"bereich": "Siargao",
+"vorlage": "fenster",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b26",
+"ueber": "Siargao",
+"titel": "Vom Morgenmarkt",
+"unter": "Gelbflossen-Thun · Tanigue · Talakitok",
+"text": "Fisch und Meeresfrüchte kommen auf Siargao vom Markt, je nach Fang."
+}
+},
+{
+"id": "story-003",
+"titel": "Story · Erst beim Essen angiessen",
+"bereich": "Hamburg Gänsemarkt",
+"vorlage": "buehne",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b20",
+"ueber": "Hamburg Gänsemarkt",
+"titel": "Erst beim Essen angiessen",
+"text": "Säure aus dem Becher über den Fisch.",
+"aktion": "Hamburg · 11–22 Uhr"
+}
+},
+{
+"id": "story-004",
+"titel": "Story · Die Geschichte",
+"bereich": "Die Geschichte",
+"vorlage": "fenster",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b35",
+"ueber": "Die Geschichte",
+"titel": "Auf den Philippinen wird Kinilaw seit Jahrhunderten so gegessen",
+"unter": "Butuan · 1613 · 1991",
+"text": ""
+}
+}
+]
+}

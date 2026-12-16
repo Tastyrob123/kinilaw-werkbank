@@ -1,0 +1,69 @@
+{
+ "_lies_mich": "Hausdatei von Edit website (bureau-F47, 09.12.2026): was nur zu diesem Haus gehört und nicht in der gemeinsamen Hausdatei _werkzeuge/_haus/haus.json steht (Name, Kürzel, Ort, Ansprechperson, Namen und Ports der Werkzeuge stehen dort). Gelesen von stamm/werkzeuge/website/hausdatei.py; der Server gibt die Werte an den Browser. Werte unverändert aus dem Code vom 09.12.2026 übernommen. KINILAW 11.12.2026: Vorwahl, Uhr und fertige Hinweise auf KINILAW umgestellt (Website deutsch, zwei Standorte).",
+ "vorwahl": "+63",
+ "_vorwahl": "Telefonlinks: Die Standardvorwahl ist +63 für Siargao. Die Ortsseiten und ihre Zusatzzeilen verwenden die jeweilige Vorwahl aus catgun.json (angaben › vorwahl).",
+ "uhr_versatz": 8,
+ "_uhr_versatz": "Uhr des Hauses in Stunden zu UTC, ohne Sommerzeit (Siargao, UTC+8; bureau-F30): Band oben und «Guests see it now». Hamburg (UTC+1/+2) läuft nach derselben Uhr, siehe OFFEN-KINILAW.md",
+ "preis_zeichen": "\\bPHP\\b|₱|€",
+ "_preis_zeichen": "Muster für Preise in «Times» (PHP, ₱ und €)",
+ "hinweis_vorlagen": [
+  [
+   "kalender",
+   "An einem Tag geschlossen",
+   "Am [Datum] haben wir geschlossen. Ab [Datum] sind wir wieder für Sie da."
+  ],
+  [
+   "uhr",
+   "Zeiten an Feiertagen",
+   "Am [Datum] geöffnet von [Uhrzeit] bis [Uhrzeit]."
+  ],
+  [
+   "mond",
+   "Heute früher zu",
+   "Heute schliessen wir früher, um [Uhrzeit]."
+  ],
+  [
+   "schild",
+   "Geschlossene Gesellschaft",
+   "Am [Datum] ab [Uhrzeit] geschlossene Gesellschaft in [Siargao oder Hamburg]."
+  ],
+  [
+   "verbergen",
+   "Bereich geschlossen",
+   "[Bereich] ist heute geschlossen. Alles andere ist wie gewohnt geöffnet."
+  ],
+  [
+   "pin",
+   "Nur an einem Ort",
+   "Nur in [Siargao oder Hamburg]: [was anders ist]."
+  ],
+  [
+   "megafon",
+   "Besonderer Abend",
+   "Am [Datum] ab [Uhrzeit]: [was stattfindet]."
+  ],
+  [
+   "menu",
+   "Neu auf der Karte",
+   "Neu auf der Karte: [Gericht]. Fragen Sie am Tresen danach."
+  ]
+ ],
+ "_hinweis_vorlagen": "Fertige Hinweise in «Hinweis für Gäste», je [Symbol, Titel, Satz], deutsch wie die Website (KINILAW 11.12.2026). Titel = Schlüssel in catgun.json «hinweis_fotos».",
+ "namen_sonst": {
+  "werkbank": "Werkbank"
+ },
+ "nachbar_saetze": {
+  "maison": "All tools in one place, each with its state.",
+  "carte": "Dishes, drinks and prices. The menu page and the price lists come from here.",
+  "reception": "Questions from guests that the chat could not answer.",
+  "livre": "Logo, photos, colours and fonts of the house in one place.",
+  "registre": "Who visits the website: from where, when, which pages.",
+  "imprimerie": "Signs, stickers and posts in the style of the house.",
+  "sticker": "Stickers in the style of the house.",
+  "markenbuch-editor": "Logo, colours, fonts and photos of the house.",
+  "werkbank": "All tools and documents of the house."
+ },
+ "_nachbar_saetze": "Satz auf der Seite «läuft auf diesem Rechner noch nicht» (nachbar.html) je Werkzeug, wie in oberflaeche/kleid/catgun.js (WO_HAUS.saetze)",
+ "log_sprache": "de",
+ "_log_sprache": "KINILAW 11.12.2026: Zeilen im Log (Frühere Fassungen) deutsch wie die Website (api.py › log_zeile)"
+}

@@ -1,0 +1,86 @@
+{
+"art": "siegel",
+"format": "r95",
+"vorlagen": [
+{
+"id": "siegel-001",
+"titel": "Siegel · Siargao",
+"bereich": "Siargao",
+"vorlage": "rund",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Siargao",
+"titel": "KINILAW",
+"unter": "9°47' N · 126°09' E"
+}
+},
+{
+"id": "siegel-002",
+"titel": "Siegel · Hamburg Gänsemarkt",
+"bereich": "Hamburg Gänsemarkt",
+"vorlage": "rund",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Hamburg · Gänsemarkt",
+"titel": "KINILAW",
+"unter": "53°33' N · 10°00' E"
+}
+},
+{
+"id": "siegel-003",
+"titel": "Sticker · Roher Fisch",
+"bereich": "Hamburg Gänsemarkt",
+"vorlage": "rund",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Roher Fisch",
+"titel": "KINILAW",
+"unter": "Sofort gegessen"
+}
+},
+{
+"id": "siegel-004",
+"titel": "Sticker · Fisch nach Fang",
+"bereich": "Die Karte",
+"vorlage": "rund",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Fisch nach Fang",
+"titel": "KINILAW",
+"unter": "Hamburg · Siargao"
+}
+}
+]
+}

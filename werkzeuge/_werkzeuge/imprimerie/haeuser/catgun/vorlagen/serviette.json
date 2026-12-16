@@ -1,0 +1,48 @@
+{
+"art": "serviette",
+"format": "q330",
+"vorlagen": [
+{
+"id": "serviette-001",
+"titel": "Serviette · Schriftzug",
+"bereich": "Laden und Papier",
+"vorlage": "deckel",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "KINILAW",
+"unter": "Siargao · Hamburg Gänsemarkt",
+"fuss": ""
+}
+},
+{
+"id": "serviette-002",
+"titel": "Serviette · Tablea",
+"bereich": "Laden und Papier",
+"vorlage": "deckel",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "KINILAW",
+"unter": "Roher Fisch · Calamansi · Kokosessig",
+"fuss": ""
+}
+}
+]
+}
