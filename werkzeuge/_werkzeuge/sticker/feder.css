@@ -66,7 +66,7 @@
 /* Leistung (Oberchat 06.12.2026, jeder Wechsel unter 50 ms je Bild): Die Unschärfe läuft als eigene Animation mit gleicher Dauer, Staffel und Kurve
    (0 % blur 8 px, 60 % blur 0). Sie beginnt erst zum Startzeitpunkt der Karte; vorher ist die Karte ganz durchsichtig (Deckkraft 0), man sieht keinen
    Unterschied. Gemessen in WebKit: Bisher malte der Browser alle unscharfen Karten schon im ersten Bild der Ansicht unscharf, das kostete rund 20 ms. */
-@keyframes ce-unscharf{0%{filter:blur(8px)}60%{filter:blur(0)}100%{filter:blur(0)}}
+@keyframes ce-unscharf{0%{}100%{}}   /* Oberchat 16.12.2026, Robert: «ruckelig und wackelig»; Regel 55: ohne Weichzeichner, die Stücke erscheinen nur über Deckkraft und Lage (ce-feder-o) */
 [data-fd].da.fd-blur{animation-name:ce-feder-o,ce-unscharf!important;animation-fill-mode:backwards,none!important}
 /* Leistung 06.12.2026: In der Übersicht kein Ebenen-Hinweis (will-change) auf den Karten, Kacheln und Fotos. Gemessen in WebKit: Mit dem Hinweis legte der
    Browser im zweiten Bild nach dem Wechsel für jede Karte im Bild sofort eine eigene Ebene an und malte sie (46–71 ms); ohne ihn 34–40 ms. Die Bewegung bleibt gleich. */

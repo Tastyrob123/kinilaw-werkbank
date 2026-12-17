@@ -22,7 +22,7 @@ window.dxSpaeter = (function () { var q = [], an = false; function lauf() { var 
   }
   var runter = function () {
     if (zustand !== 'held') return;
-    zustand = 'zieht'; sperre = Date.now() + DAUER() + 500;
+    zustand = 'zieht'; sperre = Date.now() + DAUER() + 500; binde();   /* 17.12.2026: ohne Scroll-Sperre fängt das Fenster selbst Rad und Wischen ab, solange der Vorhang zieht */
     scrollTo(0, 0);
     k.classList.add('dx-hoch'); kopf();
     requestAnimationFrame(function () { if (root) root.classList.add('dx-los'); requestAnimationFrame(function () { document.dispatchEvent(new Event('dx-vorhang-auf')); }); });
@@ -34,7 +34,7 @@ window.dxSpaeter = (function () { var q = [], an = false; function lauf() { var 
   };
   var hoch = function () {
     if (zustand !== 'unten' || scrollY > 2) return;
-    zustand = 'zieht'; sperre = Date.now() + DAUER() + 500;
+    zustand = 'zieht'; sperre = Date.now() + DAUER() + 500; binde();   /* 17.12.2026: ohne Scroll-Sperre fängt das Fenster selbst Rad und Wischen ab, solange der Vorhang zieht */
     k.classList.remove('dx-weg');
     requestAnimationFrame(function () { if (zustand !== 'zieht') return; html.classList.add('dx-zu'); requestAnimationFrame(function () { if (zustand === 'zieht') k.classList.remove('dx-hoch'); }); });
     clearTimeout(uhr);
@@ -57,12 +57,13 @@ window.dxSpaeter = (function () { var q = [], an = false; function lauf() { var 
     if (!an() || ty == null) return;
     if (rundgang()) { e.preventDefault(); return; }
     var d = ty - e.touches[0].clientY;
+    if (zustand === 'zieht') { e.preventDefault(); return; }   /* 17.12.2026: kein Verschieben der Seite, während der Vorhang zieht */
     if (zustand === 'held') { e.preventDefault(); if (d > 24 && Date.now() >= sperre) runter(); }
     else if (zustand === 'unten' && scrollY <= 2 && d < -24 && Date.now() >= sperre) { e.preventDefault(); hoch(); }
   };
   var binde = function () {
     var soll = an() && (zustand !== 'unten' || scrollY <= 2 || rundgang());
-    var ziel = soll ? (zustand === 'unten' ? 'u' : 'k') : null, wo = { u: [root || window, oben], k: [k, oben] };
+    var ziel = soll ? (zustand === 'unten' ? 'u' : zustand === 'zieht' ? 'z' : 'k') : null, wo = { u: [root || window, oben], k: [k, oben], z: [window] };
     if (ziel === gebunden) return;
     if (gebunden) wo[gebunden].forEach(function (x) { if (x) { x.removeEventListener('wheel', rad, { passive: false }); x.removeEventListener('touchmove', wisch, { passive: false }); } });
     gebunden = ziel;
@@ -71,6 +72,7 @@ window.dxSpaeter = (function () { var q = [], an = false; function lauf() { var 
   addEventListener('keydown', function (e) {
     if (!an() || rundgang() || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     var r = ['ArrowDown', 'PageDown', ' ', 'End'].indexOf(e.key) >= 0, h = ['ArrowUp', 'PageUp', 'Home'].indexOf(e.key) >= 0;
+    if (zustand === 'zieht' && (r || h)) { e.preventDefault(); return; }   /* 17.12.2026: Tasten schieben die Seite nicht, während der Vorhang zieht */
     if (zustand === 'held' && r) { e.preventDefault(); runter(); }
     else if (zustand === 'unten' && scrollY <= 2 && h) { e.preventDefault(); hoch(); }
   });
@@ -292,7 +294,7 @@ dxSpaeter(function () {
     [].slice.call(e.target.querySelectorAll('img')).forEach(function (i) { if (i.loading === 'lazy') i.loading = 'eager'; if (i.decode) i.decode().catch(function () {}); }); }); }, { rootMargin: '0px 0px 900px 0px' });
   teile.forEach(function (t) { vor.observe(t); });
   var k = document.querySelector('.dx-kulisse');
-  if (!k || !k.classList.contains('dx-zieht')) r.classList.add('dx-los');
+  r.classList.add('dx-los');   /* 17.12.2026 (Oberchat, schnelles Scrollen): auch hinter dem Vorhang gleich frei, die Kacheln stehen fertig da, wenn er hochgeht */
 })();
 (function () {
   'use strict';
@@ -704,6 +706,8 @@ dxSpaeter(function () {
 (function () {
   'use strict';
   var r = document.querySelector('.dx-root'), o = document.querySelector('.dx-oben2'); if (!r || !o) return;
+  /* Oberchat 17.12.2026 (Robert: «wenn ein Mensch … schneller scrollt», hakelt und wackelt es): liegt der Vorhang davor, steht das Dashboard beim Hochziehen schon fertig da; kein Auftritt beim Scrollen */
+  var vorhang = document.querySelector('.dx-kulisse'); if (vorhang && vorhang.classList.contains('dx-zieht')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !window.Wiederkehr) return;
   var rail = o.querySelector('.dx-rail');
   if (rail) {

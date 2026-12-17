@@ -890,7 +890,7 @@ const WK = window.Wiederkehr ? Wiederkehr({
        Staffel (--i 0); Richtung, Weg aus der Maske, Dauer, 110 ms je Zeile und 45 ms je Wort bleiben (TEMPO.md) */
     const imKopf = !!el.closest('.li-kopf, .li-held');
     el.style.setProperty('--wk-dir', dir); el.style.setProperty('--i', imKopf && el.hasAttribute('data-fd-t') ? 0 : i);
-    if (el.classList.contains('wk-still')) { el.classList.remove('wk-still'); el.classList.add('da', 'steht'); return; }
+    if (el.classList.contains('wk-still') || el.__wkSofort) { el.classList.remove('wk-still'); el.classList.add('da', 'steht'); return; }   /* __wkSofort (17.12.2026): beim Laden ausserhalb des Bildes, steht fertig da */
     if (el.hasAttribute('data-fd-t')) fdZeilen(el);
     el.classList.remove('wk-b', 'steht');
     /* Unschärfe nur auf kleinen Karten (LEISTUNG.md Regel 12: nie auf grossen Fotos oder ganzen Tafeln, höchstens acht zugleich) */

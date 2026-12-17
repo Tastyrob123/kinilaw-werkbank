@@ -1,0 +1,4 @@
+/* KINILAW · Logo oben links in der Leiste grösser (Robert 16.12.2026: «Das Logo oben links, das muss grösser»; wie bei TIDE: füllt die Breite
+   neben dem Pfeil-Knopf, 164 px statt 118 px). K über dem Schriftzug (kopf-weiss.svg), Seitenverhältnis 1485:1271, die Leiste wird dafür etwas höher. */
+html body :is(.marke,.dx-marke,.dx-marke__reihe,.dx-mreihe,.nl-marke__w,.nl-marke__reihe) img[src*="kopf-weiss.svg"]{width:164px!important;max-width:none!important;height:auto!important;aspect-ratio:1485/1271!important}
+html body .dx-marke .li-wm{width:164px!important;max-width:none!important;height:auto!important;aspect-ratio:1485/1271!important}

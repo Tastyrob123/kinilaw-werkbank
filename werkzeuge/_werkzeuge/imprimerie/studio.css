@@ -284,6 +284,10 @@ label>select,label>input,label>.hwahl{margin-top:7px!important;font:13px var(--s
 .sicher{position:absolute;outline:1px dashed rgba(206,161,122,.45)}
 .ohneHilfen .schnitt{box-shadow:0 0 0 9999px rgba(24,14,9,.64);outline:0}
 .ohneHilfen .sicher{display:none}
+/* Druckprüfung (Oberchat 16.12.2026): die angeklickte Stelle ist markiert, die 4-mm-Linie steht auch ohne «Beschnittrand» da */
+.wirt.stelle-an .sicher{display:block;outline:1.5px dashed #e0a467}
+.stelle{position:absolute;border:2px solid #e0a467;border-radius:4px;pointer-events:none;animation:stelle-puls 1.1s ease-in-out 3}
+@keyframes stelle-puls{50%{opacity:.25}}
 .auswahl{position:absolute;outline:1.5px solid #bd9b7d;outline-offset:1px;box-shadow:0 0 0 1px rgba(24,14,9,.35)}
 .auswahl.ausschnitt{outline:2px dashed #bf8655}
 .griff{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:auto;background:linear-gradient(180deg,#ffffff,#c9bcb1);box-shadow:0 0 0 1.5px #a47f5f,0 2px 5px rgba(0,0,0,.45);transition:transform .3s var(--e2)}
@@ -1627,6 +1631,13 @@ span.ll-d__f[style*="background-image"]{background-size:220px auto;background-re
    rechte Leiste, die Seite nutzt die ganze Fläche und passt sich beim Auf- und Zugehen an (studio.js passeZoom). Grösser gezoomt: Rollen ab dem Rand. */
 .flaeche{display:flex;padding:40px}
 .wirt{margin:auto;flex:none}
+/* Vorder- und Rückseite nebeneinander (Oberchat 16.12.2026): beide Seiten mittig in der Fläche, die nicht gewählte nur zum Ansehen */
+.flaeche.paar{gap:var(--paar-luft,32px)}
+.flaeche.paar>.wirt{margin:auto 0}
+.flaeche.paar>.wirt:first-child{margin-left:auto}
+.flaeche.paar>.wirt:last-child{margin-right:auto}
+.wirt.nachbar{cursor:pointer}
+.wirt.nachbar .blatt,.wirt.nachbar .ueber{pointer-events:none}
 /* imprimerie-F05 (Prüfung 07.12.2026, Sollsatz imprimerie-059): das Blatt behält Grösse und Platz, ob ein Stück gewählt ist oder nicht. Bei zugeklappter
    rechter Leiste hält die Fläche deren Breite frei (320 px, unter 1240 px 284 px), wie beim Entscheid vom 16.10.2026. */
 .studio.rechts-zu .flaeche{padding-right:360px}

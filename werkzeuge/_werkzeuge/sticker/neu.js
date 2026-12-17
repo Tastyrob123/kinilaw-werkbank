@@ -101,7 +101,7 @@
       return `<a class="${jetzt ? 'dx-jetzt' : ''}" href="${jetzt ? '?ansicht=start' : esc(H.wege[key] || '#')}" data-nl-tool="${key}" data-nl-tip="${esc(TT(kurz))}"${jetzt ? ' aria-current="page"' : ''}>${jetzt ? '<mark class="nl-mark" aria-hidden="true"></mark>' : ''}<kbd>${k}</kbd>${ic(sym, 'dx-ico')}<span><b>${esc(kurz)}</b><i data-nl-sub="${key}">${esc(sub)}</i></span></a>${jetzt ? unterHtml() : ''}`;
     }).join('');
     const haus = hausHtml();
-    return `<div class="dx-s6rahmen"><div class="dx-marke"><a href="${esc(ZENTRALE)}" title="${esc(NAME('zentrale'))}"><img src="look/wortmarke-weiss.svg" alt="${esc(SK_HAUS.name)} · ${esc(NAME('zentrale'))}"></a><span class="dx-mono">${esc(SK_HAUS.ort)}</span><button type="button" class="nl-klapp" aria-label="Collapse the sidebar" aria-expanded="true" data-nl-tip="Collapse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
+    return `<div class="dx-s6rahmen"><div class="dx-marke"><a href="${esc(ZENTRALE)}" title="${esc(NAME('zentrale'))}"><img src="look/kopf-weiss.svg" alt="${esc(SK_HAUS.name)} · ${esc(NAME('zentrale'))}"></a><span class="dx-mono">${esc(SK_HAUS.ort)}</span><button type="button" class="nl-klapp" aria-label="Collapse the sidebar" aria-expanded="true" data-nl-tip="Collapse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
       <div class="dx-mono dx-rk">Tools <span>keys 1–8</span></div><nav aria-label="Tools of the house">${nav}</nav>
       ${haus ? `<div class="dx-rhaus">${haus}</div>` : ''}
       <div class="dx-rfuss">

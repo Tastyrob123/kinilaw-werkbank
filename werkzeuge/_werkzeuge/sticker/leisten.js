@@ -21,7 +21,10 @@
   document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#wirt, .mitte')) zieht = true; }, true);
   addEventListener('pointerup', () => { zieht = false; }, true); addEventListener('pointercancel', () => { zieht = false; }, true);
   const letzt = new WeakMap();
-  function weg(an) { H.classList.toggle('sk-leisten-weg', an); }
+  /* 17.12.2026 (Oberchat, Robert: «ruckelig und wackelig»): die Klasse sitzt an der Leiste und am Meldungs-Anker, nicht mehr an <html>. Jede Klasse an <html> oder
+     <body> liess die ganze Übersicht neu berechnen (3.700 Teile, gemessen 50–95 ms bei 4× gedrosselt, bei jedem Richtungswechsel ein langes Bild). */
+  function weg(an) { document.querySelectorAll('#leiste, .sk-meldung-anker').forEach(function (e) { e.classList.toggle('sk-weg', an); }); }
+  document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('#leiste')) weg(false); }, true);   /* mit der Tabulator-Taste erreicht: die Leiste kommt ins Bild (Codex 17.12.2026) */
   function gerollt(el) {
     if (zieht || document.body.classList.contains('sk-bau-offen')) return;
     const y = el === document ? (scrollY || H.scrollTop) : el.scrollTop, max = el === document ? H.scrollHeight - innerHeight : el.scrollHeight - el.clientHeight;

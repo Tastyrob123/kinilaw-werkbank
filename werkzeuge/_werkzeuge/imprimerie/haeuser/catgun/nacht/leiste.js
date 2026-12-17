@@ -34,7 +34,7 @@
         + (jetzt ? '<mark class="nl-mark" aria-hidden="true"></mark>' : '') + '<kbd>' + (i + 1) + '</kbd>'
         + SVG(t[3]) + '<span><b>' + esc(t[1]) + '</b><i>' + esc(((window.WO_HAUS && WO_HAUS.unterzeilen) || {})[{ website: 'bureau', karten: 'carte', gaeste: 'reception', marke: 'livre', markeneditor: 'markenbuch-editor', sticker: 'sticker', druck: 'imprimerie', besuche: 'registre' }[t[0]]] || t[2]) + '</i></span></a>';   /* sticker-F30 */
     }).join('');
-    return '<div class="nl-marke"><div class="nl-marke__reihe"><a href="' + esc(maison()) + '" title="Control panel"><img src="' + O + 'nacht/wortmarke-weiss.svg" alt="' + esc(N.name) + ' · Control panel" decoding="sync"><span class="nl-marke__z"><img src="' + O + 'nacht/et-weiss.svg" alt=""></span></a>'
+    return '<div class="nl-marke"><div class="nl-marke__reihe"><a href="' + esc(maison()) + '" title="Control panel"><img src="' + O + 'nacht/kopf-weiss.svg" alt="' + esc(N.name) + ' · Control panel" decoding="sync"><span class="nl-marke__z"><img src="' + O + 'nacht/et-weiss.svg" alt=""></span></a>'
       + '<button class="nl-leiste-kn" type="button" data-nl-leiste="1"></button></div><span class="nl-mono">' + esc(N.ort) + '</span></div>'
       + '<div class="nl-mono nl-rk">Tools <span>keys 1–8</span></div><nav class="nl-tools" aria-label="Tools of the house">' + rows + '</nav>'
       + '<div class="nl-rhaus"></div><div class="nl-rfuss">' + fuss() + '</div>';

@@ -161,7 +161,9 @@
       foto(c, i.bild, -B, -B, c.w + 2 * B, c.h + 2 * B);
       const dunkel = c.ton !== 'hell';
       const schild = dunkel ? 'papier' : 'navy', tf = dunkel ? 'navy' : 'papier', mf = dunkel ? 'taupe' : 'gold';
-      const pad = 4.6 * c.s8, max = c.w * .62;
+      /* Oberchat 16.12.2026 (Druckprüfung beim ersten Öffnen ohne Hinweis): in kleinen Formaten (120 × 60, 85 × 55) fiel der Abstand unter die 4 mm
+         Sicherheitsabstand; Text und Schild rücken dort auf mindestens 4 mm vom Rand, grössere Formate bleiben wie sie sind */
+      const pad = Math.max(4.6 * c.s8, DS.SICHER + .2), max = c.w * .62;
       const t = tx(c, 'titel', i.titel, max, Math.min(6.4 * c.s8, c.w / 15), tf, { ausr: 'l', slot: 'titel', x: pad });
       const u = i.unter ? tx(c, 'mono', i.unter, max, 1.55 * c.s8, mf, { ausr: 'l', slot: 'unter', x: pad }) : null;
       const bw = Math.max(DS.mess(t).bw, u ? DS.mess(u).bw : 0);

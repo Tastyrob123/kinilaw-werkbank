@@ -767,3 +767,6 @@ body.li .li-wahl.li-mitzug>button[aria-pressed="true"] .dx-ico{color:currentColo
 @media (max-width:600px){.li-held.dx-bheld .dx-ghi h2{font-size:54px}}
 /* Titelgrösse der Werkzeuge (Robert 15.12.2026, Lösung A): 100 px bei 1440, darunter im selben Verhältnis, auf dem Handy 52 px. */
 .li-held.dx-bheld .dx-ghi h2:not(#_) { font-size: clamp(52px, calc(100vw * 100 / 1440), 100px) !important; }
+
+/* Robert 16.12.2026 «Das K gross darüber»: im Kopf der Leiste das K über dem Schriftzug (kopf-weiss.svg) */
+.dx-marke .li-wm{aspect-ratio:1485/1271;-webkit-mask-image:url(look/kopf-weiss.svg);mask-image:url(look/kopf-weiss.svg)}

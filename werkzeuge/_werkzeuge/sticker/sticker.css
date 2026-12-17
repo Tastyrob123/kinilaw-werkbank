@@ -487,7 +487,7 @@ html.nl #start .sk-karte .sk-aktionen button.an{background:linear-gradient(150de
 
 /* Leisten beim Scrollen (leisten.js): untere Leiste nach unten, Suchleiste der Übersicht nach oben, 250 ms */
 #leiste,#start .ms-kopf{transition:transform .25s ease,opacity .25s ease}
-html.sk-leisten-weg #leiste{transform:translateY(calc(100% + 40px))!important}
+#leiste.sk-weg{transform:translateY(calc(100% + 40px))!important}
 /* 06.12.2026: die Kopfleiste der Übersicht bleibt beim Scrollen stehen, rechts steht «To the top» (ZURUECK.md Regel 3 Nachtrag, Regel 4: «Kopfleiste, die beim Scrollen stehen bleibt»); die untere Leiste gleitet weiter weg */
 /* «← Back to …» (Oberchat 06.12.2026, wechsel/ZURUECK.md): rechts in der Kennzeile über dem Titel, gleiche Schrift und Grösse wie die Kennzeile, Pfeil links,
    Gold wie in Visitors. Steht im Fluss der Zeile (nie fixed oder sticky); am Handy rückt er in die zweite Zeile der Kennzeile. */

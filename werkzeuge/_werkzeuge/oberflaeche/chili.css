@@ -1,0 +1,12 @@
+/* KINILAW · Grund hinter den Tafeln: «Chili», tiefes Rot mit warmem Licht oben (Robert 16.12.2026: Wahl 6 aus zehn Farbwelten).
+   Gebaut aus oberflaeche/grund-wahl.js (Fassung 6). Tafeln, Schrift und Farben der Tafeln bleiben; die durchscheinenden Tafeln bekommen über chili.js
+   den Espresso-Boden von vorher (#1b120c), damit sie ihre Farbe behalten. Nichts bewegt sich, kein Weichzeichner. */
+html:root, html:root body, html:root body.startoffen.startoffen, html:root body.vx.vx, html:root body.nl.nl, html:root body.ma.ma { background-color: #1e0a0b !important; background-image: radial-gradient(120% 80% at 50% 0%, rgba(150,48,44,.32), transparent 70%), linear-gradient(180deg, #1e0a0b 35%, #0b0304) !important; background-size: auto !important; background-repeat: repeat !important; background-position: 0 0 !important; background-attachment: fixed !important; }
+html:root body::before, html:root body.startoffen.startoffen::before { background: radial-gradient(110% 70% at 50% 0%, rgba(150,48,44,.32), transparent 72%) !important; opacity: .55 !important; }
+html:root body .bg.bg, html:root body .nl-bg.nl-bg, html:root body .dx-bg.dx-bg, html:root body .dk-bg.dk-bg, html:root body .vx-bg.vx-bg, html:root body .nl-grund.nl-grund { background-color: #1e0a0b !important; background-image: radial-gradient(120% 80% at 50% 0%, rgba(150,48,44,.32), transparent 70%), linear-gradient(180deg, #1e0a0b 35%, #0b0304) !important; background-size: auto !important; background-repeat: repeat !important; background-position: 0 0 !important; }
+html:root body .bg *, html:root body .nl-bg *, html:root body .dx-bg *, html:root body .dk-bg *, html:root body .vx-bg *, html:root body .nl-grund * { visibility: hidden !important; }
+html:root body .nl-grund.nl-grund::before, html:root body .nl-grund.nl-grund::after { display: none !important; }
+html:root body #start.start.start.start { background-color: #1e0a0b !important; background-image: radial-gradient(120% 80% at 50% 0%, rgba(150,48,44,.32), transparent 70%), linear-gradient(180deg, #1e0a0b 35%, #0b0304) !important; background-size: auto !important; background-repeat: repeat !important; background-position: 0 0 !important; }
+html:root body [data-gw-tafel] { background-color: #1b120c !important; }
+html:root body .dx-band > .dx-band__v.dx-band__v { background: radial-gradient(110% 70% at 50% 0%, transparent, rgba(0,0,0,.38) 80%) !important; }
+html:root body #start.start.start.start::before { background: radial-gradient(110% 70% at 50% 0%, rgba(150,48,44,.32), transparent 72%) !important; }

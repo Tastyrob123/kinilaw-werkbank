@@ -832,3 +832,7 @@ html body.cgl .mkchips span{white-space:normal;max-width:100%}
 @media (min-width:901px) and (max-width:989px){html body.cgl .wkopf .tab{flex-basis:calc(50% - 4px)}}
 /* KINILAW (12.12.2026, Codex): lange Preisangaben brechen an den Abständen um (Betrag und Währung bleiben über das feste Leerzeichen zusammen) */
 html body.cgl .r__p{white-space:normal;max-width:45%;text-align:right;overflow-wrap:anywhere}
+/* Titelgrösse der Werkzeuge (Robert 15.12.2026, Lösung A): 100 px bei 1440, darunter im selben Verhältnis, auf dem Handy 52 px. Speisekarten: Grundwert, titelPasst() in carte.js verkleinert, bis das Wort in die Spalte passt (bei 1440 etwa 91 px). */
+#kopf .wki h2:not(#_) { font-size: clamp(52px, calc(100vw * 100 / 1440), 100px); }
+/* Helle Abschnittskarten der Liste: kein Übergang auf der Hintergrundfarbe. Nach dem Einflug kehrte die helle Fläche sonst über 0,3 s aus «durchsichtig» zurück (kurz dunkel). */
+.cgl #liste .r--rubrik{transition-property:border-color}

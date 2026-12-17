@@ -1167,3 +1167,35 @@ body.nl .re-n__kopf{white-space:normal;flex-wrap:wrap;text-align:center;letter-s
 }
 /* Titelgrösse der Werkzeuge (Robert 15.12.2026, Lösung A): 100 px bei 1440, darunter im selben Verhältnis, auf dem Handy 52 px. */
 .nl-held--start .nl-h:not(#_) { font-size: clamp(52px, calc(100vw * 100 / 1440), 100px) !important; }
+
+/* ---------- Ihre Antworten als Zeilen (Robert 16.12.2026: «schöner mit dem Text und übersichtlicher … diese Leerräume sehen auch scheisse aus») ----------
+   Jede Antwort eine ganze Zeile: Bild links so hoch wie der Inhalt, rechts Frage und Antwort linksbündig. Keine Karte wird auf die Höhe
+   einer Nachbarin gestreckt, darum keine leeren Flächen. Listen der Antwort als Liste, Name vorn. Beispiel-Karten ohne Antwort (--bsp) bleiben. */
+body.nl .re-nliste:not(.re-nliste--bsp){grid-template-columns:minmax(0,1fr)!important;gap:18px}
+body.nl .re-nliste:not(.re-nliste--bsp)>*{grid-column:auto!important}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);column-gap:44px;align-content:start;text-align:left;padding:30px 36px 26px 30px}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n>*{grid-column:2;margin-left:0!important;margin-right:0!important;text-align:left}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n>.re-n__bild{grid-column:1;grid-row:1/span 8;align-self:stretch;height:auto;margin:0;border-radius:12px}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n>.re-n__bild{position:relative;min-height:200px}   /* das Bild gibt die Höhe nicht vor, es füllt nur die Höhe des Textes */
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n>.re-n__bild img{position:absolute;inset:0}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n__kopf{justify-content:flex-start;text-align:left;margin-bottom:18px;letter-spacing:.16em}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n__q{text-wrap:pretty;max-width:none}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n__zier{justify-content:flex-start;margin:16px 0 18px!important}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n__zier>i:first-child{display:none}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n__a{max-width:68ch;line-height:1.6}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n__a p{margin:0 0 10px}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n__a p:last-child{margin-bottom:0}
+body.nl .re-n__liste{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:0}
+body.nl .re-n__liste li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);column-gap:22px;padding:11px 0;align-items:baseline;border-top:1px solid var(--li)}
+body.nl .re-n__liste li:last-child{border-bottom:1px solid var(--li)}
+body.nl .re-n__liste li>span:only-child{grid-column:1/-1}
+body.nl .re-n__liste b{font-weight:500;color:var(--tx)}
+body.nl .re-nliste:not(.re-nliste--bsp) .re-n__kn{justify-content:flex-start;margin-top:22px!important;padding-top:0}
+@media (max-width:860px){
+  body.nl .re-nliste:not(.re-nliste--bsp) .re-n{grid-template-columns:minmax(0,1fr);padding:26px 22px 22px}
+  body.nl .re-nliste:not(.re-nliste--bsp) .re-n>*{grid-column:1}
+  body.nl .re-nliste:not(.re-nliste--bsp) .re-n>.re-n__bild{grid-row:auto;min-height:0;height:180px;margin:0 0 18px}
+  body.nl .re-nliste:not(.re-nliste--bsp) .re-n>.re-n__bild img{position:static}
+  body.nl .re-n__liste li{grid-template-columns:minmax(0,1fr);row-gap:2px}
+}
+body.nl .re-n__dp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* Doppelpunkt bleibt für Kopieren und Vorlesen, sichtbar steht der Name in der eigenen Spalte */

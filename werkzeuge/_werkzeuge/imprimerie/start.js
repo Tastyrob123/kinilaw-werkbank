@@ -500,11 +500,11 @@
       const el = c && c.schl === schl && !c.el.querySelector('.doc__umbenennen') && !c.el.classList.contains('weg') ? c.el : x.el(i); el.style.setProperty('--i', Math.min(i, 8)); el.style.setProperty('--r', ([-1.2, 1, -.6, 1.4, -1, .8][i % 6]) + 'deg'); el.hidden = false;
       neu.set(k, { schl, el }); return el;
     };
-    const box = $('#bibliothek'); box.textContent = ''; box.className = 'atelier wv ms-buehne kv-buehne';
+    const box = $('#bibliothek'); box.textContent = ''; box.className = 'atelier wv ms-buehne kv-buehne' + (box.classList.contains('nl-kacheln') ? ' nl-kacheln' : '');   // nl-kacheln bleibt (Stückgrösse, 16.12.2026)
     box.appendChild(neuStueck());
     alle.forEach((x, i) => box.appendChild(nimm('b', x, i + 1)));
     if ($('#startZuletztSatz')) $('#startZuletztSatz').hidden = !nurBeispiele;
-    const zl = $('#startZuletzt'); zl.textContent = ''; zl.className = 'atelier wv ms-buehne kv-buehne';
+    const zl = $('#startZuletzt'); zl.textContent = ''; zl.className = 'atelier wv ms-buehne kv-buehne' + (zl.classList.contains('nl-kacheln') ? ' nl-kacheln' : '');   // nl-kacheln bleibt (Stückgrösse, 16.12.2026)
     if (!alle.length || nurBeispiele) zl.appendChild(neuStueck());
     alle.slice(0, nurBeispiele ? 5 : 6).forEach((x, i) => zl.appendChild(nimm('z', x, i + (nurBeispiele ? 1 : 0))));
     karteCache = neu;
@@ -540,7 +540,7 @@
     return DS.dokument(DS.M, { name: (kontext ? kontext + ' · ' : '') + x.n, format: x.format, seiten });
   }
   function kvRaster(box, liste, kontext) {
-    box.innerHTML = ''; box.className = 'atelier wv ms-buehne kv-buehne';
+    box.innerHTML = ''; box.className = 'atelier wv ms-buehne kv-buehne' + (box.classList.contains('nl-kacheln') ? ' nl-kacheln' : '');   // nl-kacheln bleibt (Stückgrösse, 16.12.2026)
     /* Robert 24.11.2026 («… sich alles komplett überlappt»): Grösse aus der echten Spaltenzahl des Rasters, breite Etiketten nie breiter als ihre Spalte */
     const c = DS.spaltenWahl(liste.length, spalten(), {}).c, g = GROSS(c);
     liste.forEach((x, i) => {

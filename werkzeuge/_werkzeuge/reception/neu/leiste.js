@@ -133,7 +133,7 @@
     var haus = (z ? '<span>' + ic('uhr') + esc(String(z).replace(/\.$/, '')) + '</span>' : '') + (tel ? '<span>' + ic('tel') + esc(tel).replace(/ /g, ' ') + '</span>' : '');
     var f = function (href, ico, b, i, extra) { return '<a href="' + href + '"' + (extra || '') + ' data-tip="' + tipp(b) + '">' + ic(ico) + '<span><b>' + esc(b) + '</b><i>' + i + '</i></span></a>'; };
     return '<div class="nl-s6">' +
-      '<div class="nl-marke"><div class="nl-marke__w"><a href="' + esc(mitZu(S)) + '" data-nl-weg="' + esc(S) + '" title="' + esc(zname()) + '"><img src="neu/wortmarke-weiss.svg" alt="KINILAW · ' + esc(zname()) + '" width="118" height="101"></a><span class="nl-mono">Siargao · Hamburg</span></div>' + klappKnopf() + '</div>' +
+      '<div class="nl-marke"><div class="nl-marke__w"><a href="' + esc(mitZu(S)) + '" data-nl-weg="' + esc(S) + '" title="' + esc(zname()) + '"><img src="neu/kopf-weiss.svg" alt="KINILAW · ' + esc(zname()) + '" width="118" height="101"></a><span class="nl-mono">Siargao · Hamburg</span></div>' + klappKnopf() + '</div>' +
       '<div class="nl-mono nl-rk">Tools <span>keys 1–8</span></div><nav aria-label="Tools of the house">' + rows + '</nav>' +
       '<div class="nl-rhaus"' + (haus ? '' : ' hidden') + '>' + haus + '</div>' +
       '<div class="nl-rfuss wo-rand__wege">' +

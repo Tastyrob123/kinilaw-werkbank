@@ -15,7 +15,7 @@
 /* Fotos ab dem ersten Bild voll sichtbar, sie zoomen nur (Auftrag Leerbleiben 06.12.2026: «Bilder sind ab dem ersten Bild voll sichtbar und zoomen nur»; vorher blendeten
    sie dabei von 0 ein, durch die Glastafel sah man solange nur den verschwommenen Grund). Zoom 1,15 → 1, Dauer 1,8 s und Kurve bleiben. */
 @keyframes ef-zoom{from{scale:1.05}}
-@keyframes ef-rand{from{border-color:transparent;box-shadow:none}}
+@keyframes ef-rand{from{border-color:transparent}}   /* 17.12.2026 (Oberchat 16.12.2026, Robert: «ruckelig und wackelig»; Regel 55): kein Schatten in Bewegung, er steht von Anfang an */
 @keyframes ef-balken{from{transform:scaleX(0)}}
 
 /* Startlage (unter oder über dem Bildschirm, bis 15 % zu sehen sind): steht im Anfangsbild der Bewegung */
@@ -46,6 +46,12 @@
 .ef-los.ef-mitbild .ef-teil,.ef-los.ef-mitbild>.ef-rahmen{will-change:opacity;animation:ef-hell .78s var(--ef-e) var(--ef-d,0ms) both}
 .ef-los.ef-zeile.ef-mitbild .ef-teil,.ef-los.ef-zeile.ef-mitbild>.ef-rahmen{animation-duration:.6s}
 .ef-los.ef-blur.ef-mitbild .ef-teil,.ef-los.ef-blur.ef-mitbild>.ef-rahmen{will-change:opacity,filter;animation:ef-hell .78s var(--ef-e) var(--ef-d,0ms) both,ef-scharf .78s var(--ef-e) var(--ef-d,0ms) both}
+/* Helle Abschnittskarten der Liste (.r--rubrik, Oberchat 16.12.2026: flackerten in Safari auf): die Karte kommt als ein Stück, Fläche, Foto und Text zusammen.
+   Ihre helle Fläche blendet nicht getrennt vom Foto ein. Weg, Dauer und Kurve wie die übrigen Zeilen; dunkle Zeilen bleiben wie oben. */
+.ef-wart.ef-zeile.ef-mitbild.r--rubrik{opacity:0}
+.ef-wart.ef-mitbild.r--rubrik .ef-teil,.ef-wart.ef-mitbild.r--rubrik>.ef-rahmen{opacity:1}
+.ef-los.ef-zeile.ef-mitbild.r--rubrik{will-change:translate,opacity;animation:ef-hoch 1s var(--ef-e) var(--ef-d,0ms) both,ef-hell .6s var(--ef-e) var(--ef-d,0ms) both,ef-rand .6s var(--ef-e) var(--ef-d,0ms) both}
+.ef-los.ef-mitbild.r--rubrik .ef-teil,.ef-los.ef-mitbild.r--rubrik>.ef-rahmen{will-change:auto;animation:none}
 
 /* Bilder: das Foto (eigene Ebene ::before mit demselben Bild) zoomt im Rahmen und blendet ein; der Rahmen zeigt solange nur seine Farbe */
 .ef-bild{isolation:isolate;overflow:hidden;background-image:none!important}

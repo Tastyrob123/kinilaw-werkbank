@@ -50,7 +50,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
 /* Bewegung der Werkzeuge: bewegung.js neben oberflaeche.js, async und mit wenig Vorrang nachgeladen, damit es nie vor dem ersten Knopf steht */
 (function () {
   var me = document.currentScript, s = document.createElement('script');
-  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/kinilaw-werkbank/werkzeuge/_werkzeuge/imprimerie/_ob/bewegung.js') + '?v=abae4e84';   /* sticker-geteilt bewegung.js: Nummer = Anfang der sha1 von ../bewegung.js (nach jeder Änderung an bewegung.js neu setzen) */
+  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/kinilaw-werkbank/werkzeuge/_werkzeuge/imprimerie/_ob/bewegung.js') + '?v=27996f6c';   /* sticker-geteilt bewegung.js: Nummer = Anfang der sha1 von ../bewegung.js (nach jeder Änderung an bewegung.js neu setzen) */
   s.async = true; s.setAttribute('fetchpriority', 'low'); document.head.appendChild(s);
 })();
 /* Titel fliegen zeilenweise hoch. WO_ZEILEN(el) setzt jedes Wort eines Titels in <span class="wo-w"> und schreibt die Zeile als --z daran;
@@ -135,7 +135,8 @@ if (window.WO_HAUS) (function (H) {
 })(window.WO_HAUS);
 /* Edit website: Angaben der Übersicht (aus bureau/oberflaeche/kleid/catgun.js, unverändert) */
 WO_HAUS.dash = {
-  marke: '/kinilaw-werkbank/werkzeuge/_werkzeuge/bureau/dash/wortmarke-weiss.svg', ort: 'Siargao · Hamburg',
+  marke: '/kinilaw-werkbank/werkzeuge/_werkzeuge/bureau/dash/wortmarke-weiss.svg', kopf: '/kinilaw-werkbank/werkzeuge/_werkzeuge/bureau/dash/kopf-weiss.svg', ort: 'Siargao · Hamburg',   /* Robert 16.12.2026 «Das K gross darüber»: im Kopf der Leiste das K über dem Schriftzug (kopf-weiss.svg) */
+
   guides: WO_HAUS.guides.adresse, guidesZahl: WO_HAUS.guides.satz,
   werkzeuge: [['bureau', 'Website', 'web', ''], ['carte', 'Menus', 'menu', 'Food and drinks with prices'], ['reception', 'Guests', 'chat', 'Guest questions and the chat'],
     ['livre', 'Brand book', 'buch', 'Logo, colours, fonts, photos'], ['markenbuch-editor', 'Brand editor', 'palette', 'Keeping the brand book up to date'],

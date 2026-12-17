@@ -2269,7 +2269,7 @@ window.cgCarte = { nachbau, offen: () => OFFEN, handy: HANDY, sicht: () => SICHT
   const IO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
     const k = e.target;
     if (e.isIntersecting && e.intersectionRatio >= 0.25) { k.__sicht = true; bereit(k); }
-    else if (!e.isIntersecting) { k.__sicht = false; k.classList.remove('da'); k.querySelectorAll('.vs-bild').forEach(b => b.classList.remove('da')); }
+    else if (!e.isIntersecting) { k.__sicht = false; }   /* 16.12.2026: einmal, dann steht sie (vorher: da weg, Auftritt bei jedem Hereinscrollen) */
   }), { threshold: [0, 0.25] }) : null;
   function bereit(k) {
     if (!(k.__sicht || !IO) || !k.classList.contains('fertig') || k.classList.contains('da')) return;

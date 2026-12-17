@@ -1018,6 +1018,21 @@ function entfernen(titel, satz, tun) {
 /* ---------- Your answers (Vom Team nachgetragen) ---------- */
 const zusammen = t => t.replace(/ (\S+)$/, ' $1');
 const paar = t => t.replace(/ (\S+) (\S+)$/, (m, a, b) => (a.length + b.length < 14 ? ' ' + a + ' ' + b : m));
+/* Robert 16.12.2026 («schöner mit dem Text und übersichtlicher»): Zeilen mit «- » werden eine Liste, der Teil vor dem ersten Doppelpunkt
+   (Name, Ort) steht vorne in fett; übrige Zeilen sind Absätze. Der Text selbst bleibt, wie das Haus ihn geschrieben hat. */
+function antwortHtml(roh) {
+  const zeilen = String(roh || '').split(/\n+/).map(z => z.trim()).filter(Boolean);
+  let h = '', liste = [];
+  const ende = () => { if (liste.length) { h += `<ul class="re-n__liste">${liste.join('')}</ul>`; liste = []; } };
+  zeilen.forEach(z => {
+    const m = /^[-–•]\s+(.*)$/.exec(z);   // nur «- » mit Leerzeichen ist ein Listenpunkt, «-18 °C» bleibt Text
+    if (!m) { ende(); h += `<p>${esc(z)}</p>`; return; }
+    const d = m[1].indexOf(': ');
+    liste.push(d > 0 && d < 60 ? `<li><b>${esc(m[1].slice(0, d))}<span class="re-n__dp">:</span></b><span>${esc(m[1].slice(d + 2))}</span></li>` : `<li><span>${esc(m[1])}</span></li>`);
+  });
+  ende();
+  return h;
+}
 function nachgetragenS() {
   const l = S.nachgetragen;
   return kopf('Your answers', 'What the chat <em>knows from you.</em>',
@@ -1030,7 +1045,7 @@ function nachgetragenS() {
         <h3 class="re-n__q" dir="auto">${zusammen(esc(x.frage))}</h3>
         <div class="re-n__zier" aria-hidden="true"><i></i>${ZEICHEN}<i></i></div>
         <span class="re-n__l">Answer of the house</span>
-        <p class="re-n__a" dir="auto">${esc(x.antwort).replace(/\n/g, '<br>')}</p>
+        <div class="re-n__a" dir="auto">${antwortHtml(x.antwort)}</div>
         <footer class="re-n__kn"><button class="re-n__k" type="button" data-akt="aendern"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5l2 2L6 12H4v-2z"/></svg>Change</button><button class="re-n__k re-n__k--weg" type="button" data-akt="weg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>Remove</button></footer>
       </article>`; }).join(''))(l.slice().reverse(), themaBilder(l.slice().reverse(), x => themaVon(x.frage)))}</div>`
       /* R20: nie leer, Beispiele stehen da. Erfunden ist nur die Frage, die Antwort bleibt die Leerstelle des Hauses */

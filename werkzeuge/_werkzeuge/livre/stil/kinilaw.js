@@ -141,6 +141,7 @@
    marke.js, erstkontakt.js und den Teilen oben. ---------- */
 (function () {
   'use strict';
+  return;   /* aus seit 16.12.2026 (stil_bau.py 6d): einmal, dann steht es */
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var KL = ['da', 'st-da', 'ko-da', 'frei'];

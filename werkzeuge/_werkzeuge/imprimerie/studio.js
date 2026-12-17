@@ -52,7 +52,9 @@
         const li = e.target.closest('li[data-id]');
         if (li) zu({ springe: li.dataset.id, seite: +li.dataset.seite });
       };
-      $('#dialogKarte button').focus({ preventScroll: true });
+      /* Hinweise der Druckprüfung auch mit der Tastatur (Tab, dann Enter oder Leertaste), Oberchat 16.12.2026 */
+      $('#dialogKarte').onkeydown = e => { const li = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('li[data-id]'); if (li) { e.preventDefault(); li.click(); } };
+      ($('#dialogKarte li[data-id]') || $('#dialogKarte button')).focus({ preventScroll: true });   // Druckprüfung: der erste Hinweis zuerst, Tab geht durch die Hinweise zu den Knöpfen
     });
   }
 
@@ -127,7 +129,7 @@
     /* Zwei Fenster mit derselben Drucksache (Prüfung 16.10.2026): hat das andere Fenster inzwischen gespeichert, wird dessen Fassung nicht
        überschrieben; diese Fassung geht als Kopie in die Ablage und bleibt hier offen. */
     if (da && ST.stand && (da.geaendert || 0) > ST.stand) {
-      const k = JSON.parse(JSON.stringify(ST.doc)); k.id = 'd' + Date.now().toString(36); k.name = (k.name || 'Entwurf') + ' (zweites Fenster)'; ST.doc = k;
+      const k = JSON.parse(JSON.stringify(ST.doc)); k.id = 'd' + Date.now().toString(36); k.name = (k.name || 'Entwurf') + ' (zweites Fenster)'; delete k.freigabe; ST.doc = k;   /* Oberchat 16.12.2026: Kopien sind nicht freigegeben */
       $('#docName').value = k.name; nameEinpassen();   // Prüfung 23.11.2026: der längere Name der Kopie bekam sonst die alte Höhe (abgeschnitten)
       danach = [`This design was changed in another window. Nothing was overwritten: your version is saved as «${k.name}» in My designs.`, 12000];
     }
@@ -241,6 +243,7 @@
      ist, an Höhe oder Breite, mit ruhigem Rand (Innenabstand der Fläche, studio.css). Beim Auf- und Zugehen der rechten Leiste passt sie sich neu an
      (ResizeObserver in los). ST.zoom ist der Faktor dazu; die Anzeige unten zeigt den echten Massstab (100 % = Originalgrösse am Bildschirm). */
   const PX_MM = 96 / 25.4;
+  const PAAR_LUFT = 32;   // Abstand zwischen Vorder- und Rückseite in der Ansicht nebeneinander (px)
   function passeZoom() {
     const f = DS.blattF(ST.doc, ST.seite), fl = $('#flaeche'), g = getComputedStyle(fl);
     const w = fl.clientWidth - parseFloat(g.paddingLeft) - parseFloat(g.paddingRight);
@@ -255,7 +258,15 @@
       } else if (mi.style.height) mi.style.height = '';
     }
     const h = fl.clientHeight - parseFloat(g.paddingTop) - parseFloat(g.paddingBottom);
-    const fit = Math.min(w / (f.b + 2 * B), h / (f.h + 2 * B));
+    let fit = Math.min(w / (f.b + 2 * B), h / (f.h + 2 * B));
+    /* Oberchat 16.12.2026 (Türanhänger, Tischkarte: das schmale Stück stand allein in einer leeren Fläche): ein Stück mit Vorder- und Rückseite zeigt beide
+       nebeneinander, wenn die Seite dabei nicht kleiner wird als 70 % der Einzelansicht (schmale Stücke; Visitenkarte, A5 und breite Stücke bleiben einzeln). Bearbeitet wird weiter nur die gewählte Seite. */
+    ST.paar = false;
+    if (ST.doc.seiten.length === 2 && !sozial() && innerWidth > 820 && ST.zoom <= 1) {
+      const o = DS.blattF(ST.doc, 1 - ST.seite);
+      const fit2 = Math.min((w - PAAR_LUFT) / (f.b + o.b + 4 * B), h / (Math.max(f.h, o.h) + 2 * B));
+      if (fit2 >= fit * .7) { fit = fit2; ST.paar = true; }
+    }
     ST.S = Math.max(.05, fit) * ST.zoom;   // Mac 23.11.2026: Untergrenze .6 schnitt Banner (2000 mm) und andere breite Formate rechts ab
   }
   function nameEinpassen() {   // eine Zeile in 23 px, sonst zwei Zeilen in 16 px, ausgewogen umbrochen
@@ -267,13 +278,14 @@
   /* gemeinsam-F04: zeichne() in zwei Teilen (Blatt, dann Leisten rechts und unten), damit der Start dazwischen einen Schritt machen kann; sonst immer beide zusammen */
   function zeichne() { zeichneBlatt(); zeichneRest(); }
   function zeichneBlatt() {
-    const fz = DS.blattF(ST.doc, ST.seite), fzk = fz.b + 'x' + fz.h; if (ST._fz && ST._fz !== fzk) passeZoom(); ST._fz = fzk;   // Stücke des Hauses: Seiten in verschiedenen Grössen
+    const fz = DS.blattF(ST.doc, ST.seite), fzk = fz.b + 'x' + fz.h + '|' + ST.doc.seiten.length; if (ST._fz && ST._fz !== fzk) passeZoom(); ST._fz = fzk;   // Stücke des Hauses: Seiten in verschiedenen Grössen
     const M = ST.M, doc = ST.doc, fk0 = DS.blattK(doc, ST.seite), f = Object.assign({}, DS.FORMATE[fk0], fz), S = ST.S;
     const wirt = $('#wirt');
     wirt.style.width = (f.b + 2 * B) * S + 'px'; wirt.style.height = (f.h + 2 * B) * S + 'px';
     wirt.innerHTML = '';
     const blatt = DS.seiteDom(M, doc, ST.seite, S, { editor: true });
     wirt.appendChild(blatt);
+    const auftritt = ST.auftritt;
     if (ST.auftritt) {
       ST.auftritt = false;
       [...blatt.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 24)));
@@ -292,7 +304,36 @@
       (dg ? '' : `<div class="sicher" style="left:${(B + DS.SICHER) * S}px;top:${(B + DS.SICHER) * S}px;width:${(f.b - 2 * DS.SICHER) * S}px;height:${(f.h - 2 * DS.SICHER) * S}px;${f.rund ? 'border-radius:50%' : ''}"></div>`);
     wirt.appendChild(ue);
     wirt.classList.toggle('ohneHilfen', !$('#zeigeHilfen').checked);
+    zeichneNachbar(sauber, dg, auftritt);
     zeichneAuswahl();
+  }
+  /* Die andere Seite eines zweiseitigen Stücks neben der gewählten (siehe passeZoom): nur zum Ansehen, ein Klick wechselt auf sie wie der Knopf oben */
+  function zeichneNachbar(sauber, dg, auftritt) {
+    const fl = $('#flaeche'), wirt = $('#wirt');
+    let n = $('#nachbar');
+    if (!ST.paar || ST.doc.seiten.length !== 2) { if (n) n.remove(); fl.classList.remove('paar'); return; }
+    if (!n) { n = document.createElement('div'); n.id = 'nachbar'; n.className = 'wirt nachbar'; }
+    const i = 1 - ST.seite, doc = ST.doc, f = Object.assign({}, DS.FORMATE[DS.blattK(doc, i)], DS.blattF(doc, i)), S = ST.S;
+    fl.classList.add('paar'); fl.style.setProperty('--paar-luft', PAAR_LUFT + 'px');
+    fl.insertBefore(n, i ? wirt.nextSibling : wirt);   // Vorderseite immer links, Rückseite rechts
+    n.style.width = (f.b + 2 * B) * S + 'px'; n.style.height = (f.h + 2 * B) * S + 'px';
+    n.className = 'wirt nachbar' + (dg ? ' digital' : '') + (sauber ? ' sauber' : '') + ($('#zeigeHilfen').checked ? '' : ' ohneHilfen');
+    n.innerHTML = '';
+    const blatt = DS.seiteDom(ST.M, doc, i, S, { editor: true });
+    blatt.style.clipPath = sauber ? (f.rund ? `circle(${f.b * S / 2}px at 50% 50%)` : `inset(${B * S}px${f.ecke ? ' round ' + f.ecke * S + 'px' : ''})`) : '';
+    n.appendChild(blatt);
+    const ue = document.createElement('div'); ue.className = 'ueber';
+    ue.innerHTML = `<div class="schnitt" style="left:${B * S}px;top:${B * S}px;width:${f.b * S}px;height:${f.h * S}px${dg ? ';outline:0' : ''};${f.rund ? 'border-radius:50%' : f.ecke ? 'border-radius:' + f.ecke * S + 'px' : ''}"></div>` +
+      (dg ? '' : `<div class="sicher" style="left:${(B + DS.SICHER) * S}px;top:${(B + DS.SICHER) * S}px;width:${(f.b - 2 * DS.SICHER) * S}px;height:${(f.h - 2 * DS.SICHER) * S}px;${f.rund ? 'border-radius:50%' : ''}"></div>`);
+    n.appendChild(ue);
+    const name = sozial() ? 'Image ' + (i + 1) : i ? 'Back side' : 'Front';
+    n.title = name; n.setAttribute('role', 'button'); n.setAttribute('aria-label', name); n.tabIndex = 0;
+    if (auftritt) { n.classList.remove('schwebt'); void n.offsetWidth; n.classList.add('schwebt'); clearTimeout(n._a); n._a = setTimeout(() => n.classList.remove('schwebt'), 3200); }
+    if (!n._klick) { n._klick = 1; n.addEventListener('click', nachbarWaehlen); n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nachbarWaehlen(); } }); }
+  }
+  function nachbarWaehlen() {   // wie der Knopf der Seite oben (Seiteneinstellungen rechts inbegriffen)
+    if (!ST.paar) return; if (ST.modus === 'text') textEnde();
+    ST.seite = 1 - ST.seite; ST.sel = null; ST.modus = null; ST.seitePanel = true; zeichne();
   }
   function zeichneRest() {
     const doc = ST.doc, fk0 = DS.blattK(doc, ST.seite), f = Object.assign({}, DS.FORMATE[fk0], DS.blattF(doc, ST.seite)), S = ST.S, dg = DS.FORMATE[doc.formatKey]?.digital;
@@ -306,13 +347,22 @@
   function domVon(id) { return $(`#wirt .blatt .el[data-id="${id}"]`); }
   function zeichneAuswahl(live) {
     const ue = $('#ueber'); if (!ue) return;
-    ue.querySelectorAll('.auswahl,.griff,.hl,.mass').forEach(n => n.remove());
+    ue.querySelectorAll('.auswahl,.griff,.hl,.mass,.stelle').forEach(n => n.remove());
+    /* Oberchat 16.12.2026: nach einem Klick auf einen Hinweis der Druckprüfung bleibt die Stelle markiert und die 4-mm-Linie sichtbar, bis ein anderes Teil gewählt wird */
+    if (ST.stelle && ST.sel !== ST.stelle) ST.stelle = null;
+    $('#wirt').classList.toggle('stelle-an', !!ST.stelle);
     const el = ST.sel && elById(ST.sel); if (!el) return;
     const S = ST.S, b = live || { x: el.x, y: el.y, w: el.w, h: DS.elHoehe(ST.M, el) };
     if (el.typ === 'text' && !String(el.text || '').trim()) b.h = Math.max(b.h, 30 / S);   // leerer Text (Robert 06.12.2026): Auswahl so hoch wie das Feld «Empty text», Griffe auf seiner Mitte
     const a = document.createElement('div'); a.className = 'auswahl' + (ST.modus === 'ausschnitt' ? ' ausschnitt' : '');
     Object.assign(a.style, { left: (b.x + B) * S + 'px', top: (b.y + B) * S + 'px', width: Math.max(2, b.w * S) + 'px', height: Math.max(2, b.h * S) + 'px' });
     ue.appendChild(a);
+    if (ST.stelle === el.id) {
+      const m = document.createElement('div'); m.className = 'stelle';
+      Object.assign(m.style, { left: (b.x + B) * S - 6 + 'px', top: (b.y + B) * S - 6 + 'px', width: Math.max(2, b.w * S) + 12 + 'px', height: Math.max(2, b.h * S) + 12 + 'px' });
+      ue.appendChild(m);
+      if (ST.stelleZeigen) { ST.stelleZeigen = false; requestAnimationFrame(() => m.scrollIntoView({ block: 'nearest', inline: 'nearest' })); }
+    }
     if (ST.modus) return;
     const senk = el.typ === 'linie' && el.h > el.w;
     let gr = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
@@ -332,7 +382,7 @@
   function zeichneSeitenwahl() {
     const n = ST.doc.seiten.length;
     const so = sozial();
-    $('#seitenwahl').innerHTML = ST.doc.seiten.map((_, i) => `<button data-seite="${i}" class="${i === ST.seite ? 'an' : ''}">${so ? 'Image ' + (i + 1) : n === 2 ? (i ? 'Back' : 'Front') : 'Page ' + (i + 1)}</button>`).join('') +
+    $('#seitenwahl').innerHTML = ST.doc.seiten.map((_, i) => `<button data-seite="${i}" class="${i === ST.seite ? 'an' : ''}">${so ? 'Image ' + (i + 1) : n === 2 ? (i ? 'Back side' : 'Front') : 'Page ' + (i + 1)}</button>`).join('') +
       `<button data-seite="neu" title="${so ? 'Add an image in the same style' : 'Add a page'}">+</button>`;
   }
   function zeichnePruefung() {
@@ -430,7 +480,7 @@
     if (schl !== rechtsSchluessel) { rechtsSchluessel = schl; if (eTextVor) { const vor = eTextVor; eTextVor = null; ST.hist.push(vor); ST.zukunft = []; speichern(); } R.classList.remove('wechsel'); void R.offsetWidth; R.classList.add('wechsel'); }
     if (!el) {
       const s = seite(), q = s.quelle;
-      R.innerHTML = `<div class="rechts__kopf"><small>Design</small>${ZU_KNOPF}</div><h2>${sozial() ? (ST.doc.seiten.length > 1 ? 'Image ' + (ST.seite + 1) + ' of ' + ST.doc.seiten.length : 'The post') : ST.doc.seiten.length > 1 ? (ST.doc.seiten.length === 2 ? (ST.seite ? 'Back' : 'Front') : 'Page ' + (ST.seite + 1)) : 'The page'}</h2>
+      R.innerHTML = `<div class="rechts__kopf"><small>Design</small>${ZU_KNOPF}</div><h2>${sozial() ? (ST.doc.seiten.length > 1 ? 'Image ' + (ST.seite + 1) + ' of ' + ST.doc.seiten.length : 'The post') : ST.doc.seiten.length > 1 ? (ST.doc.seiten.length === 2 ? (ST.seite ? 'Back side' : 'Front') : 'Page ' + (ST.seite + 1)) : 'The page'}</h2>
         <p class="klein">Click a part to change it. Double-click text to write on the page, double-click a photo to move what shows.</p>
         <div class="gruppe"><label>Pages</label><div class="knoepfe">${sozial() ? '' : '<button data-tu="rueckseite">Add a back</button>'}<button data-tu="seiteKopie">${sozial() ? 'Copy image' : 'Copy page'}</button>
           ${ST.doc.seiten.length > 1 ? `<button data-tu="seiteWeg" class="weg">${sozial() ? 'Delete this image' : 'Delete this page'}</button>` : ''}</div></div>
@@ -612,7 +662,7 @@
         if (tu === 'teileZurueck') { aendern(() => { delete el.teile; }); return; }
         if (tu === 'eintragNeu' || tu === 'eintragWeg') { eintragAendern(el, tu === 'eintragNeu'); return; }
         if (tu === 'weg') { aendern(() => { s.el = s.el.filter(x => x !== el); }); ST.sel = null; zeichne(); }
-        else if (tu === 'kopie') { const k = JSON.parse(JSON.stringify(el)); k.id = DS.neueId(); k.x += 4; k.y += 4; delete k.slot; aendern(() => { if (el.typ === 'schatten') s.el.splice(s.el.indexOf(el) + 1, 0, k); else s.el.push(k); }); ST.sel = k.id; zeichne(); }
+        else if (tu === 'kopie') { const k = JSON.parse(JSON.stringify(el)); k.id = DS.neueId(); k.x += 4; k.y += 4; delete k.slot; k.zugefuegt = 1; aendern(() => { if (el.typ === 'schatten') s.el.splice(s.el.indexOf(el) + 1, 0, k); else s.el.push(k); }); ST.sel = k.id; zeichne(); }
         else if (tu === 'vorn') aendern(() => { const i = s.el.indexOf(el); if (i < s.el.length - 1) { s.el.splice(i, 1); s.el.splice(i + 1, 0, el); } });
         else if (tu === 'hinten') aendern(() => { const i = s.el.indexOf(el); if (i > 0) { s.el.splice(i, 1); s.el.splice(i - 1, 0, el); } });
         else if (tu === 'ganzHinten') aendern(() => { const i = s.el.indexOf(el); if (i > 0) { s.el.splice(i, 1); s.el.unshift(el); } });
@@ -690,7 +740,7 @@
     aendern(() => {
       if (dazu) {
         let t = 0;   // Kopie des Eintrags mit Platzhaltern: Name und eine Zeile Text (weitere Textzeilen der Vorlage fallen weg)
-        const kopie = eg.posten[eg.i].map(e => { const k = JSON.parse(JSON.stringify(e)); k.id = DS.neueId(); delete k.slot; return k; })
+        const kopie = eg.posten[eg.i].map(e => { const k = JSON.parse(JSON.stringify(e)); k.id = DS.neueId(); delete k.slot; k.zugefuegt = 1; return k; })
           .filter(k => { if (k.typ !== 'text') return true; if (t > 1) return false; k.text = NEU_TEXT[t]; t++; k.h = DS.mess(k).h; return true; });
         neuesId = kopie.find(k => k.typ === 'text')?.id || null;
         const nach = s.el.indexOf(eg.posten[eg.i][eg.posten[eg.i].length - 1]); s.el.splice(nach + 1, 0, ...kopie);
@@ -743,6 +793,14 @@
           if (s.grund !== vorher.grund) neu.grund = s.grund;
           if (s.tapete !== vorher.tapete) neu.tapete = s.tapete;
           kontrastNachGrund(neu);
+          /* Oberchat 16.12.2026: was der Kunde auf die Seite gelegt hat (Text, Foto, Zeichen …), geht beim neuen Format nicht verloren:
+             es kommt mit, Lage und Grösse im selben Verhältnis zur Seite */
+          const dazu = s.el.filter(e => e.zugefuegt);
+          if (dazu.length) {
+            const fa = s.fmt || DS.FORMATE[altKey] || alt, kx = nf.b / fa.b, ky = nf.h / fa.h, k = Math.sqrt(kx * ky);
+            dazu.forEach(e => { e.x *= kx; e.y *= ky; e.w *= kx; if (e.h) e.h *= ky; if (e.gr) e.gr *= k; if (e.typ === 'text') e.h = DS.mess(e).h; neu.el.push(e); });
+            DS.lesbar(ST.M, neu);
+          }
           return neu;
         }
         const fa = s.fmt || alt; delete s.fmt;   // Seite mit eigenem Format (Stück des Hauses): ab jetzt im Format des Dokuments
@@ -780,7 +838,7 @@
       schatten: { typ: 'schatten', art: 'hinter', x: f.b * .15, y: f.h * .38, w: f.b * .7, h: f.h * .24, weich: .6 },
       fundus: (() => { const fe = DS.fundusElement(bildKey) || { b: 40, h: 40 }; let w = Math.min(f.b, f.h) * .45, h = w * fe.h / fe.b; if (h > f.h * .6) { h = f.h * .6; w = h * fe.b / fe.h; } return { typ: 'fundus', fid: bildKey, x: (f.b - w) / 2, y: (f.h - h) / 2, w, h }; })(),
     }[art];
-    E.id = id; E.deck = 1;
+    E.id = id; E.deck = 1; E.zugefuegt = 1;   // Oberchat 16.12.2026: vom Kunden dazugelegt, bleibt beim Formatwechsel
     if (E.typ === 'text') E.h = DS.mess(E).h;
     if (art === 'zeichen' && an && an.z) { E.z = an.z; E.w = Math.min(f.b, f.h) * (an.z === 1 ? .2 : .4); E.x = (f.b - E.w) / 2; }
     if (art === 'bild' && bildKey && ST.M.bildIndex[bildKey]?.datei) { const bb = ST.M.bildIndex[bildKey]; E.w = f.b * (bb.w / bb.h > 3 ? .7 : .45); E.h = E.w * bb.h / bb.w; E.x = (f.b - E.w) / 2; E.y = (f.h - E.h) / 2; }   // Logo, Wortmarke
@@ -1033,11 +1091,11 @@
       if (e.key === 'Escape') { if (ST.modus === 'ausschnitt') { ST.modus = null; zeichne(); } else if (ST.sel || ST.seitePanel) { ST.sel = null; ST.seitePanel = false; zeichne(); } }
       const el = ST.sel && elById(ST.sel); if (!el) return;
       if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); aendern(() => { seite().el = seite().el.filter(x => x !== el); }); ST.sel = null; zeichne(); }
-      if (cmd && e.key.toLowerCase() === 'd') { e.preventDefault(); const k = JSON.parse(JSON.stringify(el)); k.id = DS.neueId(); k.x += 4; k.y += 4; delete k.slot; aendern(() => seite().el.push(k)); ST.sel = k.id; zeichne(); }
+      if (cmd && e.key.toLowerCase() === 'd') { e.preventDefault(); const k = JSON.parse(JSON.stringify(el)); k.id = DS.neueId(); k.x += 4; k.y += 4; delete k.slot; k.zugefuegt = 1; aendern(() => seite().el.push(k)); ST.sel = k.id; zeichne(); }
       const schritt = e.shiftKey ? 5 : .5;
       const pfeil = { ArrowLeft: [-schritt, 0], ArrowRight: [schritt, 0], ArrowUp: [0, -schritt], ArrowDown: [0, schritt] }[e.key];
       if (pfeil) { e.preventDefault(); aendern(() => { el.x += pfeil[0]; el.y += pfeil[1]; }); }
-      if (e.key === 'Enter' && el.typ === 'text') { e.preventDefault(); textStart(el); }
+      if (e.key === 'Enter' && el.typ === 'text' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('button,[role="button"],a'))) { e.preventDefault(); textStart(el); }   // Codex 16.12.2026: Enter auf einem Knopf (Foto entfernen, Druckprüfung) bleibt beim Knopf
     });
   }
 
@@ -1121,7 +1179,7 @@
     box.innerHTML = '';
     for (const doc of d) {
       const r = document.createElement('div'); r.className = 'ab' + (ST.doc && doc.id === ST.doc.id ? ' an' : ''); r.style.animationDelay = Math.min(box.children.length, 12) * 50 + 'ms';
-      r.innerHTML = `<div class="ab__bild" data-oeffne="${doc.id}"></div><div><b data-oeffne="${doc.id}" data-sprache-nicht>${esc(doc.name)}</b><small>${esc(DS.FORMATE[doc.formatKey]?.name || '')} · ${doc.seiten.length} ${doc.seiten.length === 1 ? 'page' : 'pages'} · ${new Date(doc.geaendert).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small>
+      r.innerHTML = `<div class="ab__bild" data-oeffne="${doc.id}"></div><div><b data-oeffne="${doc.id}" tabindex="0" role="button" data-sprache-nicht>${esc(doc.name)}</b><small>${esc(DS.FORMATE[doc.formatKey]?.name || '')} · ${doc.seiten.length} ${doc.seiten.length === 1 ? 'page' : 'pages'} · ${new Date(doc.geaendert).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small>
         <div class="ab__knoepfe"><button data-kopie="${doc.id}">Copy</button><button data-loesch="${doc.id}">Delete</button></div></div>`;
       try { r.firstChild.appendChild(miniBox(doc, 0, 70)); } catch (e) { }
       box.appendChild(r);
@@ -1147,8 +1205,8 @@
     const fl = $('#flaeche');
     fl.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); fl.classList.add('ablegen'); } });
     fl.addEventListener('dragleave', e => { if (!fl.contains(e.relatedTarget)) fl.classList.remove('ablegen'); });
-    fl.addEventListener('drop', e => { e.preventDefault(); fl.classList.remove('ablegen'); hochladen(e.dataTransfer.files, true); });
-    $('#fotos').addEventListener('keydown', e => { if (e.key === 'Enter') { const b = e.target.closest('[data-bild]'); if (b) b.click(); } });
+    fl.addEventListener('drop', e => { e.preventDefault(); fl.classList.remove('ablegen'); if (e.target.closest && e.target.closest('#nachbar')) nachbarWaehlen(); hochladen(e.dataTransfer.files, true); });
+    $('#fotos').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.closest('[data-weg]')) { const b = e.target.closest('[data-bild]'); if (b) b.click(); } });   // Codex 16.12.2026: Enter auf «Remove» setzt das Foto nicht erst auf die Seite
     $('#fotos').addEventListener('click', e => {
       const w = e.target.closest('[data-weg]');
       if (w) {
@@ -1164,16 +1222,18 @@
       else neuesElement('bild', key);
       markiereFoto();
     });
+    $('#ablage').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('b[data-oeffne]')) { e.preventDefault(); e.target.click(); } });   // Codex 16.12.2026: gespeicherte Entwürfe auch mit der Tastatur öffnen
     $('#ablage').addEventListener('click', e => {
       const t = e.target.closest('[data-oeffne],[data-kopie],[data-loesch]'); if (!t) return;
       const d = alleDocs();
+      if (!d[t.dataset.oeffne || t.dataset.kopie || t.dataset.loesch]) { zeichneAblage(); melde('This design was deleted in another window.'); return; }   // Codex 16.12.2026
       if (t.dataset.oeffne) oeffne(d[t.dataset.oeffne]);
-      else if (t.dataset.kopie) { const k = JSON.parse(JSON.stringify(d[t.dataset.kopie])); k.id = 'd' + Date.now().toString(36); k.name += ' (Kopie)'; k.geaendert = Date.now(); d[k.id] = k; schreib(LS.docs, d); oeffne(k); }   // imprimerie-F58: die Kopie liegt sofort in «Saved», nicht erst nach der ersten Änderung
+      else if (t.dataset.kopie) { const k = JSON.parse(JSON.stringify(d[t.dataset.kopie])); k.id = 'd' + Date.now().toString(36); k.name += ' (Kopie)'; delete k.freigabe; k.geaendert = Date.now(); d[k.id] = k; schreib(LS.docs, d); oeffne(k); }   // imprimerie-F58: die Kopie liegt sofort in «Saved», nicht erst nach der ersten Änderung
       else if (t.dataset.loesch) {
         dialog(`<h2>Delete?</h2><p>«${esc(d[t.dataset.loesch].name)}» is removed from this browser.</p>`, [{ t: 'Keep', v: false }, { t: 'Delete', v: true, haupt: true }]).then(ja => {
           if (!ja) return;
-          const id = t.dataset.loesch; delete d[id]; schreib(LS.docs, d);
-          if (ST.doc.id === id) { const rest = Object.values(d).sort((a, b) => b.geaendert - a.geaendert); if (rest[0]) oeffne(rest[0]); else oeffne(leer()); }
+          const id = t.dataset.loesch, d2 = alleDocs(); if (!d2[id]) return zeichneAblage(); delete d2[id]; if (!schreib(LS.docs, d2)) return melde(ablageHinweis(), 6000);   // Codex 16.12.2026: frisch gelesen, Änderungen aus einem zweiten Fenster bleiben
+          if (ST.doc.id === id) { const rest = Object.values(d2).sort((a, b) => b.geaendert - a.geaendert); if (rest[0]) oeffne(rest[0]); else oeffne(leer()); }
           zeichneAblage();
         });
       }
@@ -1196,13 +1256,16 @@
       if (x.eigeneFotos) for (const [k, ft] of Object.entries(x.eigeneFotos)) if (!/^eigen-[\w-]{1,60}$/.test(k) || !ft || !/^data:image\/(jpeg|png|webp);base64,/.test(ft.blob || '') || !/^data:image\/(jpeg|png|webp);base64,/.test(ft.mini || '')) delete x.eigeneFotos[k];
       return x;
     };
+    /* Codex 16.12.2026: lassen sich eigene Fotos aus der Datei nicht speichern (Speicher voll, privates Fenster), sagt das Studio es, statt nur Erfolg zu melden */
+    const fotosFehlen = () => dialog('<h2>Some photos are missing</h2><p>Some of your own photos in this file could not be saved in this browser. Where they were, the designs show an empty space. Please load the file again, or use another browser.</p>', [{ t: 'Close', v: false }]);
     $('#dateiLaden').addEventListener('change', async e => {
       const f = e.target.files[0]; if (!f) return;
       try { const doc = JSON.parse(await f.text());
         if (doc && !doc.seiten && typeof doc === 'object' && !Array.isArray(doc) && Object.values(doc).length && Object.values(doc).every(entwurfGueltig)) {   // Sicherung aller Drucksachen (pruefung.html)
-          const d = alleDocs(); let n = 0; for (const x0 of Object.values(doc)) { const x = sauberDoc(x0); if (x.eigeneFotos) { try { await DS.eigene.einlesen(ST.M, x.eigeneFotos); } catch (fe) { } delete x.eigeneFotos; } if (!d[x.id] || (d[x.id].geaendert || 0) < (x.geaendert || 0)) { d[x.id] = x; n++; } }   // imprimerie-F42: eigene Fotos der Sicherung zurück in den Fotospeicher
-          if (!schreib(LS.docs, d)) throw 0; zeichneAblage(); melde(n ? `${n} designs read from the backup. They are in My designs.` : 'All designs of the backup are already here.', 6000); e.target.value = ''; return; }
-        if (!entwurfGueltig(doc)) throw 0; sauberDoc(doc, true); if (doc.eigeneFotos) { await DS.eigene.einlesen(ST.M, doc.eigeneFotos); delete doc.eigeneFotos; } oeffne(doc); melde('Work file opened.'); }
+          let n = 0, fotoFehlt = false; const neu = []; for (const x0 of Object.values(doc)) { const x = sauberDoc(x0); if (x.eigeneFotos) { try { await DS.eigene.einlesen(ST.M, x.eigeneFotos); } catch (fe) { fotoFehlt = true; } delete x.eigeneFotos; } neu.push(x); }
+          const d = alleDocs(); for (const x of neu) if (!d[x.id] || (d[x.id].geaendert || 0) < (x.geaendert || 0)) { d[x.id] = x; n++; }   // Codex 16.12.2026: Ablage erst nach dem Fotoimport frisch lesen   // imprimerie-F42: eigene Fotos der Sicherung zurück in den Fotospeicher
+          if (!schreib(LS.docs, d)) { melde(ablageHinweis(), 8000); e.target.value = ''; return; } zeichneAblage(); melde(n ? `${n} designs read from the backup. They are in My designs.` : 'All designs of the backup are already here.', 6000); e.target.value = ''; if (fotoFehlt) fotosFehlen(); return; }
+        if (!entwurfGueltig(doc)) throw 0; sauberDoc(doc, true); let fotoFehlt = false; if (doc.eigeneFotos) { try { await DS.eigene.einlesen(ST.M, doc.eigeneFotos); } catch (fe) { fotoFehlt = true; } delete doc.eigeneFotos; } oeffne(doc); melde('Work file opened.'); if (fotoFehlt) fotosFehlen(); }
       catch (x) { melde('This file is not a work file of Print & feed.'); }
       e.target.value = '';
     });
@@ -1261,9 +1324,12 @@
     const p = DS.pruefe(ST.M, ST.doc);
     if (!p.length) { if (!fuer) melde('Ready to print: nothing open.'); return true; }
     const rot = p.some(x => x.stufe === 'rot');
-    const a = await dialog(`<h2>${rot ? 'Look at this before printing' : 'Notes for printing'}</h2><p class="leise">Ein Klick auf einen Punkt zeigt die Stelle.</p><ul>${p.map(x => `<li class="${x.stufe}" data-id="${x.id}" data-seite="${x.seite}" data-sprache-nicht>${esc(x.text)}</li>`).join('')}</ul>`,
+    const a = await dialog(`<h2>${rot ? 'Look at this before printing' : 'Notes for printing'}</h2><p class="leise">Ein Klick auf einen Punkt zeigt die Stelle.</p><ul>${p.map(x => `<li class="${x.stufe}" data-id="${x.id}" data-seite="${x.seite}" tabindex="0" role="button" data-sprache-nicht>${esc(x.text)}</li>`).join('')}</ul>`,
       fuer ? [{ t: 'Back to the page', v: false }, { t: 'Save anyway', v: true, haupt: true }] : [{ t: 'Close', v: false }]);
-    if (a && a.springe) { ST.seite = a.seite; ST.sel = a.springe; zeichne(); return false; }
+    if (a && a.springe) {
+      const id = ST.doc.seiten[a.seite] && ST.doc.seiten[a.seite].el.some(e => e.id === a.springe) ? a.springe : null;   // seitenweite Hinweise haben kein Teil: dann nur die Seite
+      ST.seite = a.seite || 0; ST.sel = id; ST.stelle = id; ST.stelleZeigen = !!id; zeichne(); return false;
+    }
     return a;
   }
   async function ausgabe(art) {
@@ -1392,7 +1458,7 @@
         return () => { clearInterval(uhr); lader.hidden = true; };
       },
       umbenennen(id, name) { const d = alleDocs(); if (!d[id]) return; d[id].name = name; schreib(LS.docs, d); if (ST.doc && ST.doc.id === id) { ST.doc.name = name; $('#docName').value = name; nameEinpassen(); } },
-      kopie(id) { const d = alleDocs(); const k = JSON.parse(JSON.stringify(d[id])); k.id = 'd' + Date.now().toString(36); k.name += ' (Kopie)'; k.geaendert = Date.now(); d[k.id] = k; schreib(LS.docs, d); return k; },
+      kopie(id) { const d = alleDocs(); const k = JSON.parse(JSON.stringify(d[id])); k.id = 'd' + Date.now().toString(36); k.name += ' (Kopie)'; delete k.freigabe; k.geaendert = Date.now(); d[k.id] = k; schreib(LS.docs, d); return k; },
       loeschen(id) { const d = alleDocs(); delete d[id]; schreib(LS.docs, d); if (ST.doc && ST.doc.id === id) oeffne(leer('a5h', true)); zeichneAblage(); },
       zeigeHinweise(l) { const h = $('#entwurfHinweise'); if (!h) return; if (!l || !l.length) { h.hidden = true; return; } h.hidden = false; h.innerHTML = `<b>Please look at this</b><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`; zeigeTab('entwerfen'); } };
     await schritt();   /* gemeinsam-F04: die Startseite (start.js, hört auf ds:bereit) baut in einem eigenen Schritt */

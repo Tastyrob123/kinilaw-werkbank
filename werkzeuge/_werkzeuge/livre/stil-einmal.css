@@ -1,0 +1,12 @@
+/* stil-einmal.css, kommt als stil/einmal.css nach tempo.css in den Style guide (stil_bau.py 5f) */
+/* Robert 16.12.2026: Zeilen im Fenster folgen .hoch statt .da (aus Cat & Gun catgun.css): sie steigen erst, wenn das Fenster den Satz freigibt */
+.fenster__t.luft .fenster__s .z{overflow:visible}   /* .luft setzt das Skript 1,9 s nach .hoch, wenn die Zeilen oben sind */
+.fenster__t:not(.hoch) .z>span{transform:translate3d(0,110%,0)}
+.fenster__t.hoch .z>span{transform:none}
+.fenster__t.frei:not(.luft) .fenster__s .z{overflow:hidden}   /* .frei aus dem älteren Teil öffnet die Zeilen nicht mehr, nur .luft */
+
+/* Oberchat 16.12.2026 (Robert: «flackert total beim Scrollen»): Buchstaben ohne Weichzeichner, nur Deckkraft und Lage (Regel 55) */
+.bu,.bu-nah .bu{filter:none!important}
+
+/* Als PDF: alle Zeilen im Fenster stehen oben, auch in Fenstern, die noch nicht im Bild waren (Codex 17.12.2026) */
+@media print{.fenster__t .z>span{transform:none!important}.fenster__t .fenster__s .z{overflow:visible!important}}

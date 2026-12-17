@@ -28,7 +28,8 @@ WO_HAUS.wegeLokal = true;
 /* Neuer Look (Robert 24.11.2026, gewählt: _entwurf-dashboard/website-bereich/gewaehlt.html): Seitenleiste wie im Control panel (maison/index.html › dx-rail),
    Kurzsätze der Werkzeuge wie dort vor dem Laden ihrer Stände, Aufgaben und Seiten-Symbole wie in website-bereich/bau.py (OFT, PAGES). */
 WO_HAUS.dash = {
-  marke: '/kinilaw-werkbank/werkzeuge/_werkzeuge/bureau/dash/wortmarke-weiss.svg', ort: 'Siargao · Hamburg',
+  marke: '/kinilaw-werkbank/werkzeuge/_werkzeuge/bureau/dash/wortmarke-weiss.svg', kopf: '/kinilaw-werkbank/werkzeuge/_werkzeuge/bureau/dash/kopf-weiss.svg', ort: 'Siargao · Hamburg',   /* Robert 16.12.2026 «Das K gross darüber»: im Kopf der Leiste das K über dem Schriftzug (kopf-weiss.svg) */
+
   guides: '/kinilaw-werkbank/werkzeuge/_werkzeuge/maison/#akademie', guidesZahl: 'In the control panel',
   werkzeuge: [['bureau', 'Website', 'web', ''], ['carte', 'Menus', 'menu', 'Food and drinks with prices'], ['reception', 'Guests', 'chat', 'Guest questions and the chat'],
     ['livre', 'Brand book', 'buch', 'Logo, colours, fonts, photos'], ['markenbuch-editor', 'Brand editor', 'palette', 'Keeping the brand book up to date'],
@@ -52,7 +53,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
 /* Bewegung der Werkzeuge (29.10.2026): bewegung.js neben oberflaeche.js, async und mit wenig Vorrang nachgeladen, damit es nie vor dem ersten Knopf steht */
 (function () {
   var me = document.currentScript, s = document.createElement('script');
-  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/kinilaw-werkbank/werkzeuge/_werkzeuge/bureau/_ob/bewegung.js') + '?v=f3911934';   /* Fassung hochzählen, wenn bewegung.js sich ändert */
+  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/kinilaw-werkbank/werkzeuge/_werkzeuge/bureau/_ob/bewegung.js') + '?v=53ad25ce';   /* Fassung hochzählen, wenn bewegung.js sich ändert */
   s.async = true; s.setAttribute('fetchpriority', 'low'); document.head.appendChild(s);
 })();
 /* Titel fliegen zeilenweise hoch (Kriterium 37, 30.10.2026). WO_ZEILEN(el) setzt jedes Wort eines Titels in <span class="wo-w"> und schreibt die Zeile als --z daran;

@@ -833,5 +833,3 @@ main{display:flex;flex-direction:column;gap:18px;min-width:0}
 .mpap{flex:none}.mpap .papier,.mpap .papier:only-child{width:62%}
 .mliste h4{white-space:normal;font-size:24px}
 .mliste .vk{gap:12px}.mliste .seg{flex:none}
-/* Titelgrösse der Werkzeuge (Robert 15.12.2026, Lösung A): 100 px bei 1440, darunter im selben Verhältnis, auf dem Handy 52 px. Speisekarten: Grundwert, titelPasst() in carte.js verkleinert, bis das Wort in die Spalte passt (bei 1440 etwa 91 px). */
-#kopf .wki h2:not(#_) { font-size: clamp(52px, calc(100vw * 100 / 1440), 100px); }

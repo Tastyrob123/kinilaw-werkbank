@@ -236,7 +236,7 @@ h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.005em}
 .dx-kulisse.dx-zieht.dx-hoch .m-f5__oben{opacity:0;transform:translate3d(0,-60px,0)}
 .dx-kulisse.dx-zieht.dx-weg{visibility:hidden;pointer-events:none}
 .dx-kulisse.dx-zieht:not(.dx-weg) .m-f5__reihe li,.dx-kulisse.dx-zieht:not(.dx-weg) .m-f5__oben{will-change:transform}}
-html.dx-zu,html.dx-zu body{overflow:hidden}
+/* 17.12.2026 (Oberchat, schnelles Scrollen): keine Scroll-Sperre mehr über overflow; das Freigeben baute die ganze Seite neu (ein Bild über 150 ms in Safari). Rad, Wischen und Tasten hält dash.js beim Vorhang an */
 .m-oben.dx-aus{transform:translateY(-140%)!important;opacity:0!important;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .3s ease}
 @media (max-width:800px){.m-oben{background:#19100b;padding-bottom:10px;border-bottom:1px solid rgba(248,238,217,.1)}}
 .dx-lx-r1{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px}
@@ -509,7 +509,7 @@ html.dx-zu,html.dx-zu body{overflow:hidden}
 @keyframes aZeile{from{opacity:0;transform:translate3d(0,30px,0)}}
 @keyframes aPunkt{from{opacity:0;transform:scale(.4) rotate(-24deg)}}
 @keyframes aZeichne{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
-@keyframes aTitel{from{opacity:0;transform:translate3d(0,.55em,0);clip-path:inset(-20% -6% 100% -6%)}to{clip-path:inset(-20% -6% -30% -6%)}}
+@keyframes aTitel{from{opacity:0;transform:translate3d(0,.55em,0)}}   /* 17.12.2026 (Oberchat 16.12.2026, Robert: «ruckelig und wackelig»; Regel 55): ohne Maske, nur Deckkraft und Lage */
 @keyframes aBogen{from{opacity:0;transform:translate3d(0,96px,0) scale(.9)}}
 @keyframes aBild{from{transform:scale(1.05)}}
 @keyframes aSchleier{from{opacity:.45}to{opacity:0}}

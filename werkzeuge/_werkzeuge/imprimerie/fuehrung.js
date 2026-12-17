@@ -165,6 +165,7 @@
   function taste(e) {
     if (e.key === 'Escape') { zu(); return; }
     if (!ebene || !ebene.classList.contains('hs--tour')) return;
+    if (e.key === 'Enter' && e.target && e.target.closest && e.target.closest('button,a,[role="button"]')) return;   // Oberchat 16.12.2026: Enter auf «Zurück» oder «Beenden» tut, was der Knopf sagt
     if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); starte(nr + 1); }
     if (e.key === 'ArrowLeft') starte(nr - 1);
   }
@@ -172,7 +173,7 @@
     const abschluss = schicht(`<div class="hk hk--gross" role="dialog" aria-modal="true">
       <div class="hk__zeichen">${DS.zeichenSvg(DS.M, 'currentColor')}</div>
       <h2>That is all</h2>
-      <p class="hk__unter">Find, choose, adjust, print. All your designs are under «Overview» at the top. The tour is under «Short tour» at the bottom left of the overview, the video under «Help».</p>
+      <p class="hk__unter">All your designs are under «Overview» at the top. The tour is under «Short tour» at the bottom left of the overview, the video under «Help».</p>
       <div class="hk__knoepfe">
         <button class="knopf knopf--voll" data-hk="los">Get started${PFEIL}</button>
         <button class="hk__video" data-hk="video">${PLAY}<span>Watch the demo video</span></button>
@@ -198,6 +199,9 @@
       ${kapitel.length ? `<div class="hk__kapitel">${kapitel.map(k => `<button data-hk="kapitel" data-t="${+k.t || 0}"><b>${rein(k.titel)}</b><span>${fmt(+k.t || 0)}</span></button>`).join('')}</div>` : ''}
       <div class="hk__knoepfe hk__knoepfe--zeile"><button class="knopf" data-hk="los">Try it yourself${PFEIL}</button></div>
     </div>`, true);
+    /* Codex 16.12.2026 (Leerraum-Regel): die Kapitel stehen in vollen Reihen, feste Spaltenzahl nach Anzahl statt auto-fit (4 = 4, am Handy 2 + 2) */
+    const kap = ebene.querySelector('.hk__kapitel');
+    if (kap && DS.vollesRaster) { const reihe = () => kap.isConnected ? DS.vollesRaster(kap, [...kap.children], kap.clientWidth < 330 ? 1 : kap.clientWidth < 620 ? 2 : 4) : removeEventListener('resize', reihe); reihe(); addEventListener('resize', reihe); }
     const v = ebene.querySelector('video');
     v.addEventListener('error', () => {
       v.parentElement?.querySelector('.hk__kapitel')?.remove();

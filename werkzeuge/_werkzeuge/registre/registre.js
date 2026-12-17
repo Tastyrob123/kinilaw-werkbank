@@ -889,7 +889,7 @@ function wkBild() {   /* neues Bild: wieder 8 frei, die Wartenden der Reihe nach
 function wkGestaffelt(o) {
   return Object.assign({}, o, {
     an(x, d, i) {
-      if (x.closest('.wkopf')) { o.an(x, d, i); return; }   /* die Kopfkarte (höchstens sieben Stücke) wartet nie in der Schlange: ihr Auftritt beginnt im ersten Bild der neuen Ansicht */
+      if (x.closest('.wkopf') || x.__wkSofort) { o.an(x, d, i); return; }   /* __wkSofort (17.12.2026): beim Laden ausserhalb des Bildes, ohne Schlange, steht gleich fertig da */   /* die Kopfkarte (höchstens sieben Stücke) wartet nie in der Schlange: ihr Auftritt beginnt im ersten Bild der neuen Ansicht */
       if (WK_ZAHL < 8 && !WK_SCHLANGE.length) { WK_ZAHL++; o.an(x, d, i); } else { x.__wkWart = true; WK_SCHLANGE.push([o, x, d, i]); }
       if (!WK_BILD) WK_BILD = requestAnimationFrame(wkBild);
     },
@@ -1007,7 +1007,9 @@ function schweben(el, still) {
   if (still) ziele.forEach(x => { if (imBild.has(x)) x.classList.add('rg-da', 'rg-los', 'rg-ruhig'); else x.classList.remove('rg-da', 'rg-ruhig'); });
   wkAlle();
   /* Balken füllen sich, sobald knapp die Hälfte ihres Blatts sichtbar ist; zurückgesetzt werden sie mit dem Blatt (aus) */
-  IO_LOS = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (e.intersectionRatio >= .45 || e.intersectionRect.height >= innerHeight * .45)) e.target.classList.add('rg-los'); }), { threshold: [0, .15, .3, .45] });
+  /* Oberchat 17.12.2026 (Robert: «wenn ein Mensch … schneller scrollt», hakelt es): was beim ersten Melden ausserhalb des Bildes liegt, ist gleich gefüllt, ohne Bewegung */
+  const fertigLos = function (x) { try { x.getAnimations({ subtree: true }).forEach(function (a) { var t = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming(); if (!t || t.iterations !== Infinity) a.finish(); }); } catch (e) {} };
+  IO_LOS = new IntersectionObserver(es => es.forEach(e => { if (!e.target.__losErst) { e.target.__losErst = 1; if (!e.isIntersecting) { e.target.classList.add('rg-los'); fertigLos(e.target); return; } } if (e.isIntersecting && (e.intersectionRatio >= .45 || e.intersectionRect.height >= innerHeight * .45)) e.target.classList.add('rg-los'); }), { threshold: [0, .15, .3, .45] });
   ziele.forEach(x => { if (balken(x)) { x.__los = true; IO_LOS.observe(x); } else x.classList.add('rg-los'); });
   ziele.forEach(x => { wkMerke(x); R_ZIELE.push(x); WK_R.beobachte(x); });
   balkenFuellen(el, still, imBild);
@@ -1017,6 +1019,8 @@ const ALLE_IM_BILD = { has: () => true };
 let STILL_IO = null;
 function stillNachsehen(el) {
   if (STILL_IO) STILL_IO.disconnect();
+  /* 17.12.2026 (Oberchat, schnelles Scrollen; Gegenprüfung): nichts geht mehr auf den Anfang zurück, was ausserhalb liegt, steht fertig da (wiederkehr.js setzt es beim ersten Melden) */
+  return;
   const io = STILL_IO = new IntersectionObserver(es => {
     io.disconnect(); if (STILL_IO === io) STILL_IO = null;
     es.forEach(e => { if (e.isIntersecting) return; const x = e.target;

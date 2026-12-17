@@ -359,7 +359,9 @@ html.nl .meldung{background:linear-gradient(165deg,rgba(48,28,18,.94),rgba(23,11
   .nl-wr .nl-wk{flex:1;justify-content:center}
   .nl-r2,.nl-sneu{grid-template-columns:1fr}
   .nl-sneu{gap:22px;padding:20px}
-  .nl-formen{grid-template-columns:repeat(3,1fr)!important;grid-auto-flow:row!important}
+  .nl-formen{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important}
+  .nl-sneu{grid-template-columns:minmax(0,1fr)}
+  .nl-sneu .nl-fo{padding-inline:4px;hyphens:auto;overflow-wrap:break-word}   /* 17.12.2026 (Oberchat, Prüfpunkt 36 bei 390): «Quadratisch» ragte über die Tafel */
   /* Editor */
   html.nl body{overflow:auto!important}
   html.nl .kopf{position:relative!important;inset:auto!important;height:auto!important;display:block!important;margin:12px 16px 0;padding:0!important;overflow:hidden;animation:none}
@@ -480,7 +482,7 @@ html.nl .meldung .sk-q__zu:hover{background:rgba(250,242,227,.12)!important}
 /* sticker-F24: am Handy 14 px über der unteren Leiste (Leiste 68 px hoch, 8 px vom Rand); ist die Leiste beim Scrollen weg, rückt die Meldung an ihren Platz nach unten */
 @media (max-width:820px){
   html.nl .sk-meldung-anker{position:fixed;inset:auto 0 90px;height:0;z-index:60}
-  html.nl.sk-leisten-weg .sk-meldung-anker{bottom:8px}
+  html.nl .sk-meldung-anker.sk-weg{bottom:8px}
   html.nl .sk-meldung-anker .meldung{position:absolute;bottom:0!important}
   html.nl #leiste{z-index:65} /* Die Quittung darf die Aktionen auch beim Scrollen in WebKit nicht überdecken. */
 }
@@ -710,7 +712,11 @@ html.nl .studio .kante-gleitet::before{content:'';position:absolute;inset:-1px;z
   html.nl .sk-leiste{display:grid;grid-template-columns:42px 42px minmax(0,1fr) minmax(0,1.2fr);padding:6px 8px!important;gap:2px 5px!important}
   html.nl .sk-leiste__text{grid-column:1/-1;text-align:center;white-space:normal}
   html.nl .sk-leiste :is(#btnSichern,#btnVeroeff){padding-inline:9px!important}
-  html.nl:not(.sk-leisten-weg) .sk-meldung-anker{bottom:100px}
+  html.nl .sk-meldung-anker:not(.sk-weg){bottom:100px}
 }
 /* Titelgrösse der Werkzeuge (Robert 15.12.2026, Lösung A): 100 px bei 1440, darunter im selben Verhältnis, auf dem Handy 52 px. */
 html.nl #start .nl-held h1:not(#_), html.nl #start .nl-held--klein h1:not(#_) { font-size: clamp(52px, calc(100vw * 100 / 1440), 100px) !important; }
+
+/* Oberchat 16.12.2026, Robert: «flackert total beim Scrollen … ruckelig und wackelig»; Regel 55: kein Weichzeichner über Bewegtem. Die schwebende Leiste liegt über dem scrollenden Inhalt: deckend statt Glas. */
+html.nl .sk-leiste,html.nl .kopf__werk,html.nl .insel,html.nl .start.ms .ms-kopf{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.nl .sk-leiste{background:linear-gradient(165deg,rgb(48,28,18),rgb(23,11,5))!important}

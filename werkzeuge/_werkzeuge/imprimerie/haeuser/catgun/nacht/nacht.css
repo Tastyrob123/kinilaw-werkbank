@@ -955,3 +955,7 @@ html.nacht #start .nl-uebersicht .nl-titel{font-size:clamp(48px,6.6vw,104px)!imp
   html.nacht #start #msNav.nl-tabs [data-ansicht]>*{grid-column:1!important} }
 /* Titelgrösse der Werkzeuge (Robert 15.12.2026, Lösung A): 100 px bei 1440, darunter im selben Verhältnis, auf dem Handy 52 px. Drucksachen & Feed: unter 1300 px zwei Zeilen, weil die Kopfkarte dort für eine Zeile zu schmal ist; bis 700 px zwei Zeilen und so gross, wie «Drucksachen» in die Spalte passt (bei 390 etwa 46 px). */
 html.nacht #start .nl-uebersicht .nl-titel:not(#_) { font-size: clamp(52px, calc(100vw * 100 / 1440), 100px) !important; } @media (max-width:1299px){html.nacht #start .nl-uebersicht .nl-titel:not(#_){white-space:normal;width:auto;max-width:100%}} @media (max-width:700px){html.nacht #start .nl-uebersicht .nl-titel:not(#_){font-size:min(52px, calc((100vw - 106px) / 6.15))!important;white-space:normal;width:auto;max-width:100%}}
+
+/* Oberchat 16.12.2026, Robert: «flackert total beim Scrollen … ruckelig und wackelig»; Regel 55: kein Weichzeichner über Bewegtem. Kopfleisten liegen über dem scrollenden Inhalt: deckend statt Glas. */
+html.nacht .kopf,html.nacht #start.start.ms .ms-kopf,html.nacht .insel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.nacht .kopf,html.nacht #start.start.ms .ms-kopf{background:#1b120c!important}
