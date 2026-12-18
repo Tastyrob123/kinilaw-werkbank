@@ -231,6 +231,9 @@ async function veroeffentlichen(H, S, wer, z, d, env, hilfe) {
   if (b0.laeuft) throw S.fehler(409, 'A menu is being published right now. Please wait a moment.', 'BUILD');
   const e = await lies(H, 'carte:entwurf:' + z), s = await lies(H, 'carte:stand:' + z);
   if (!e.d || inhalt(e.d) === inhalt(s.d)) return { ok: true, geaendert: false };
+  /* Codex-Fund 17.12.2026: veröffentlicht wird nur der Entwurf, den das Fenster geprüft hat (wie carte.py veroeffentlichen) */
+  if (d.erwartet !== undefined && d.erwartet !== null && (e.d.gespeichert || e.d.veroeffentlicht || '') !== String(d.erwartet || ''))
+    throw S.fehler(409, 'A newer version of this menu was saved in the meantime. Nothing was published. Please reload the page and check the draft.', 'CONFLICT');
   pruefe(S, e.d);
   const pdf = await pdfBytes(S, d.pdf);
   // Website-Seiten mit der neuen Karte: vom Browser fertig geschickt (d.seiten), sonst hier mit web-bau.js gebaut

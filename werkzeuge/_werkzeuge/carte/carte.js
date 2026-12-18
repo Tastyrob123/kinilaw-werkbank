@@ -95,6 +95,15 @@ let LISTE = [], Z = '', STAND = null, D = null, BASIS = '', MODUS = 'einfach', O
 const ABLAGE = window.TS_SICHER ? TS_SICHER.speicher('catgun-carte:') : null;
 const ablageSchl = z => 'catgun-carte:offen:' + z;   // voller Schlüssel mit Vorsilbe (ts-sicher liest beim Start nur Schlüssel mit der Vorsilbe)
 let ABLAGE_T = 0;
+/* Codex-Fund 17.12.2026: ein zweiter Tab ohne Eingaben löschte beim Verlassen die Eingaben des ersten aus dem gemeinsamen Speicher. Jede Ablage trägt jetzt die
+   Kennung ihres Tabs; ein Tab räumt nur seine eigene weg (eine fremde bleibt für das nächste Öffnen) */
+const TAB = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+function eigeneWeg(schl) {   // entschieden wird nach dem gemeinsamen Browserspeicher, nicht nach der Kopie dieses Tabs (die kennt später Geschriebenes anderer Tabs nicht)
+  try { let roh; try { roh = localStorage.getItem(schl); } catch (e) { roh = undefined; } if (roh === undefined) roh = ABLAGE.getItem(schl);
+    const x = JSON.parse(roh || 'null'); if (!x || !x.tab || x.tab === TAB || UEBERNOMMEN.has(x.tab)) ABLAGE.removeItem(schl); } catch (e) { /* nie aufhalten */ } }
+/* Codex-Gegenprüfung 17.12.2026: Ablagen eines geschlossenen Tabs, die dieser Tab beim Öffnen wiederhergestellt hat, gehören jetzt ihm (sonst kamen sie nach dem Speichern wieder) */
+const UEBERNOMMEN = new Set();
+function frischLesen(schl) { let roh; try { roh = localStorage.getItem(schl); } catch (e) { roh = undefined; } if (roh === undefined || roh === null) roh = ABLAGE.getItem(schl); return roh; }
 /* carte-F24: kann der Browser die Eingaben nicht mehr dauerhaft ablegen (Speicher voll oder gesperrt), sagt Menus das einmal: sie liegen dann nur noch in diesem Tab */
 let ABLAGE_GEWARNT = false;
 function ablageDauerhaftPruefen() {
@@ -104,28 +113,53 @@ function ablageDauerhaftPruefen() {
 }
 function ablageSchreiben() {
   clearTimeout(ABLAGE_T); if (!ABLAGE || !Z || !D) return;
+  /* Codex-Gegenprüfung 17.12.2026: ein neuer, noch nicht gespeicherter Eintrag steht nur in der Fenster-Ablage, sonst käme er beim Wiederherstellen doppelt */
+  let raus = null; try { const fx = FENSTER_ABLAGE && FENSTER_ABLAGE(); if (fx && fx.neu) { const v = vater(fx.pfad); if (v && Array.isArray(v.arr) && v.idx < v.arr.length) raus = { v, el: v.arr.splice(v.idx, 1)[0] }; } } catch (e) { raus = null; }
   try { if (OFFEN) { let o = null; try { o = JSON.parse(BASIS); } catch (e) { o = null; }
       /* carte-F07: dazu der Entwurf, auf dem getippt wurde (o, oc), damit die Eingaben nach einem Konflikt auf den neuen Entwurf gelegt werden können */
-      ABLAGE.setItem(ablageSchl(Z), JSON.stringify({ basis: ERWARTET || '', s: D.seiten, c: D.css, o: o ? o.s : null, oc: o ? o.c : null })); }
-    else ABLAGE.removeItem(ablageSchl(Z)); } catch (e) { /* nie aufhalten */ }
+      ABLAGE.setItem(ablageSchl(Z), JSON.stringify({ basis: ERWARTET || '', s: D.seiten, c: D.css, o: o ? o.s : null, oc: o ? o.c : null, tab: TAB })); }
+    else eigeneWeg(ablageSchl(Z)); } catch (e) { /* nie aufhalten */ }
+  finally { if (raus) raus.v.arr.splice(raus.v.idx, 0, raus.el); }
   fensterSchreiben();
   ablageDauerhaftPruefen();
 }
 /* carte-F12 (Korrekturliste alle-097): Eingaben im offenen Fenster «Edit item» liegen ebenfalls in der Ablage und stehen beim Zurückkommen wieder im Fenster, weiter als «Not saved yet» */
 let FENSTER_ABLAGE = null;
 const fensterSchl = z => 'catgun-carte:fenster:' + z;
+/* Codex-Gegenprüfung 17.12.2026: jeder Tab hat in der Fenster-Ablage seinen eigenen Platz ({tabs: {Tab: Eingaben}}); ein zweiter Tab überschreibt die Eingaben
+   des ersten nicht mehr. Ältere Ablagen (ein einzelner Eintrag) werden weiter gelesen */
+function fensterAlle() {
+  let a = null; try { a = JSON.parse(frischLesen(fensterSchl(Z)) || 'null'); } catch (e) { a = null; }
+  if (!a || typeof a !== 'object') return {};
+  if (typeof a.pfad === 'string') return { [a.tab || '_alt']: a };
+  return a.tabs && typeof a.tabs === 'object' ? a.tabs : {};
+}
+function fensterAlleSchreiben(t) { if (Object.keys(t).length) ABLAGE.setItem(fensterSchl(Z), JSON.stringify({ tabs: t })); else ABLAGE.removeItem(fensterSchl(Z)); }
 function fensterSchreiben() {
   if (!ABLAGE || !Z) return;
-  try { const x = FENSTER_ABLAGE && FENSTER_ABLAGE(); if (x) ABLAGE.setItem(fensterSchl(Z), JSON.stringify(x)); } catch (e) { /* nie aufhalten */ }
+  try { const x = FENSTER_ABLAGE && FENSTER_ABLAGE(); if (x) { const t = fensterAlle(); t[TAB] = { ...x, tab: TAB, zeit: Date.now() }; fensterAlleSchreiben(t); } } catch (e) { /* nie aufhalten */ }
   ablageDauerhaftPruefen();
 }
-function fensterWeg() { FENSTER_ABLAGE = null; if (!ABLAGE || !Z) return; try { ABLAGE.removeItem(fensterSchl(Z)); } catch (e) { /* nie aufhalten */ } }
+function fensterWeg() { FENSTER_ABLAGE = null; if (!ABLAGE || !Z) return; try { const t = fensterAlle(); let w = false; Object.keys(t).forEach(k => { if (k === TAB || UEBERNOMMEN.has(k)) { delete t[k]; w = true; } }); if (w) fensterAlleSchreiben(t); } catch (e) { /* nie aufhalten */ } }
 function fensterWieder() {
   if (!ABLAGE || !Z || !D) return;
-  let x = null; try { x = JSON.parse(ABLAGE.getItem(fensterSchl(Z)) || 'null'); } catch (e) { x = null; }
-  if (!x || typeof x.pfad !== 'string' || !x.werte || typeof x.werte !== 'object') return;
+  const t = fensterAlle();
+  /* die eigenen Eingaben zuerst, sonst die jüngsten eines geschlossenen Tabs; sie gehören ab jetzt diesem Tab */
+  const k = t[TAB] ? TAB : Object.keys(t).sort((a, b) => (Number(t[b] && t[b].zeit) || 0) - (Number(t[a] && t[a].zeit) || 0))[0];
+  if (!k) return;
+  const x = t[k];
+  const weg = () => { try { const t2 = fensterAlle(); delete t2[k]; fensterAlleSchreiben(t2); } catch (e) { /* nie aufhalten */ } };
+  if (!x || typeof x.pfad !== 'string' || !x.werte || typeof x.werte !== 'object') return weg();
+  if (k !== TAB) { UEBERNOMMEN.add(k); try { const t2 = fensterAlle(); delete t2[k]; t2[TAB] = { ...x, tab: TAB }; fensterAlleSchreiben(t2); } catch (e) { /* nie aufhalten */ } }
+  /* Codex-Fund 17.12.2026: ein neuer oder kopierter Eintrag kommt mit seinen Eingaben an dieselbe Stelle zurück (vorher gingen Text und Preis beim Schliessen verloren) */
+  if (x.neu) {
+    let v = null, el = null; try { v = vater(x.pfad); el = JSON.parse(x.n); } catch (e) { v = null; }
+    if (!v || !Array.isArray(v.arr) || !(v.idx >= 1 && v.idx <= v.arr.length) || !istEl(el)) return weg();
+    v.arr.splice(v.idx, 0, el); liste(); vorschau();
+    return eintragFenster(x.pfad, true, x);
+  }
   const n = liesPfad(D, x.pfad);
-  if (!istEl(n) || JSON.stringify(n) !== x.n) { try { ABLAGE.removeItem(fensterSchl(Z)); } catch (e) { /* nie aufhalten */ } return; }   // der Eintrag hat sich inzwischen geändert
+  if (!istEl(n) || JSON.stringify(n) !== x.n) return weg();   // der Eintrag hat sich inzwischen geändert
   eintragFenster(x.pfad, false, x);
 }
 function ablageMerken() { clearTimeout(ABLAGE_T); ABLAGE_T = setTimeout(ablageSchreiben, 250); }
@@ -142,7 +176,7 @@ function ablageHolen(z) {
        wurde dasselbe Feld in beiden Fenstern geändert, gilt die eigene Eingabe und die Meldung nennt den Wert aus dem anderen Fenster (beide). */
     if (Array.isArray(o)) { s = zusammen(o, x.s, neu, beide); c = zusammen(x.oc, x.c, D.css, beide); }
     if (ungueltigeSeite(s, neu) !== -1 || s.every(seite => seite.aus)) return null;
-    return { basis: ERWARTET || '', s, c, alt: true, beide };
+    return { basis: ERWARTET || '', s, c, alt: true, beide, tab: x.tab };
   } catch (e) { return null; } }
 function zusammen(o, m, t, beide) {
   const j = v => JSON.stringify(v);
@@ -213,6 +247,7 @@ async function formularSenden(was, felder) {
   if (!j || !r.ok) { const e = new Error((j && j.fehler) || 'That did not work.'); e.stichwort = (j && j.stichwort) || ''; e.status = r.status; throw e; }
   return j;
 }
+const NEUER = 'A newer version of this menu was saved in the meantime. Nothing was published. Please reload the page and check the draft.';
 const fehlerMit = (text, stichwort) => Object.assign(new Error(text), { stichwort });
 async function pdfImBrowser(z, art, daten) {
   if (!window.CartePdf) throw fehlerMit('The PDF part of the tool did not load. Please reload the page.', 'PRINT');
@@ -243,6 +278,9 @@ async function veroeffentlichenOnline(schritt) {
   schritt(0);
   const k = await api('karte?z=' + encodeURIComponent(Z));
   if (!k.entwurf) return { ok: true, geaendert: false };
+  /* Codex-Fund 17.12.2026: wurde inzwischen eine neuere Fassung gespeichert oder veröffentlicht, geht nichts raus, was hier niemand geprüft hat */
+  const erwartet = ERWARTET || '';
+  if ((k.entwurf_zeit || (k.stand && k.stand.veroeffentlicht) || '') !== erwartet) throw fehlerMit(NEUER, 'CONFLICT');
   schritt(1);
   const p = await pdfImBrowser(Z, 'entwurf', k.entwurf);
   if (p.fehler.length) throw fehlerMit('Not everything fits on the pages: ' + p.fehler.slice(0, 3).join('; ') + '. Please move items to another page.', 'FIT');
@@ -252,7 +290,7 @@ async function veroeffentlichenOnline(schritt) {
   let w;
   try { w = await seitenImBrowser(Z, k.entwurf); } catch (e) { throw fehlerMit('The website page could not be built with this menu. Nothing was changed.', 'WEBSITE'); }
   schritt(4);
-  return formularSenden('veroeffentlichen', { z: Z, pdf: p.blob, seiten: w.seiten, web_warn: w.warn, woerter: p.v.woerter, mass: p.mass, warn: p.warn });
+  return formularSenden('veroeffentlichen', { z: Z, erwartet, pdf: p.blob, seiten: w.seiten, web_warn: w.warn, woerter: p.v.woerter, mass: p.mass, warn: p.warn });
 }
 async function gerichtOnline(d) {   // wie gerichte.py aendern(): im Browser gerechnet, die Entwürfe gehen als ein Speichern an den Worker
   const karten = {}, erwartet = {};
@@ -1556,9 +1594,9 @@ function eintragFenster(pfad, neu, wieder) {
   miniLos(() => ({ knoten: bauen(false), kette: kette(pfad), seite: D.seiten[+pfad.split('.')[1]].a[0] }));
   if (!neu) stellenZeigen(n);
   $('#fenster').oninput = () => { sende(); clearTimeout(ABLAGE_T); ABLAGE_T = setTimeout(ablageSchreiben, 250); };
-  if (!neu) {
+  {
     const nJ = JSON.stringify(n), felder = () => [...$('#fenster').querySelectorAll('.felder input[id], .felder textarea[id]')];
-    FENSTER_ABLAGE = () => ({ pfad, n: nJ, werte: Object.fromEntries(felder().map(e => [e.id, e.value])), z: zWahl, zeigen: zs ? zs.getAttribute('aria-checked') : null });
+    FENSTER_ABLAGE = () => ({ pfad, n: nJ, neu: !!neu, werte: Object.fromEntries(felder().map(e => [e.id, e.value])), z: zWahl, zeigen: zs ? zs.getAttribute('aria-checked') : null });
     if (wieder) {
       felder().forEach(e => { if (wieder.werte && e.id in wieder.werte) e.value = wieder.werte[e.id]; });
       if (Array.isArray(wieder.z) && cz) { zWahl = wieder.z.slice(); cz.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', zWahl.includes(+b.dataset.t))); }
@@ -1587,7 +1625,12 @@ function eintragFenster(pfad, neu, wieder) {
       if (st && st.n > 1) {
         const aendern = {}; if (gn.name !== ga.name) aendern.name = gn.name; if (gn.beschreibung !== ga.beschreibung) aendern.beschreibung = gn.beschreibung;
         const fremd = st.stellen.filter(s => s.art === 'pdf' && s.karte !== Z);
+        /* Codex-Fund 17.12.2026: wer «Cancel» wählt, kommt in das ausgefüllte Fenster zurück; vorher war die Eingabe weg */
+        const offen = FENSTER_ABLAGE ? FENSTER_ABLAGE() : null;
         BEIM_ZU = null; zu();
+        /* Codex-Gegenprüfung 17.12.2026: solange die Frage offen ist, bleiben die Eingaben in der Ablage (wird der Tab dabei geschlossen, steht das Fenster beim nächsten Öffnen wieder da);
+           «Change everywhere» und «Cancel» räumen sie über zu() weg */
+        if (offen) setTimeout(() => { BEIM_ZU = () => { eintragFenster(pfad, false, offen); const fh = $('#f-fehler'); if (fh) fh.textContent = ''; }; FENSTER_ABLAGE = () => offen; fensterSchreiben(); }, 0);
         return frage(`In ${st.n} <em>places.</em>`, `«${ga.name}» is in ${st.n} places: ${st.text}. Change it everywhere? The website pages change when you publish.`, 'Change everywhere', async () => {
           if (!(await tun(() => { v.arr[v.idx] = x; }, `${FN[art] || 'Item'} saved`, `«${titelVon(x, art)}»`, pfad))) return;
           if (fremd.length) {
@@ -2017,7 +2060,7 @@ async function lade(z, still) {
   if (window.cgVersionen) cgVersionen.neu(z);
   Z = z; STAND = r.stand; D = kopie(r.entwurf || r.stand); BASIS = inhalt(D); OFFEN = false; UNDO = []; GESCHRIEBEN = [];
   ERWARTET = r.entwurf_zeit || STAND.veroeffentlicht;   // auch ein Entwurf, der dem Stand gleicht (nach «Rückgängig»), hat seine eigene Zeit
-  const ab = ablageHolen(z); if (ab && JSON.stringify({ s: ab.s, c: ab.c }) !== BASIS) { D.seiten = ab.s; D.css = ab.c; OFFEN = true; }   // Eingaben vom letzten Besuch
+  const ab = ablageHolen(z); if (ab && JSON.stringify({ s: ab.s, c: ab.c }) !== BASIS) { D.seiten = ab.s; D.css = ab.c; OFFEN = true; if (ab.tab && ab.tab !== TAB) UEBERNOMMEN.add(ab.tab); }   // Eingaben vom letzten Besuch
   const kurz = v => typeof v === 'string' || typeof v === 'number' ? `«${String(v).replace(/<[^>]*>/g, '').slice(0, 40)}»` : 'a part of the menu';
   const beideT = ab && ab.beide && ab.beide.length ? ` Changed in both windows: ${ab.beide.slice(0, 3).map(b => `${kurz(b.ihr)} from the other window is now ${kurz(b.mein)}`).join(', ')}${ab.beide.length > 3 ? ` and ${ab.beide.length - 3} more` : ''}. Check this before you save.` : '';
   if (ab && ab.alt && OFFEN) setTimeout(() => sag('Your input is back', 'Not saved yet, marked yellow. The menu was saved in another window meanwhile; what was changed only there stays.' + beideT, [{ t: 'Discard my input', f: async () => { ablageWeg(Z); OFFEN = false; await lade(Z, true); } }], false, beideT ? 60000 : 15000), 400);
@@ -2484,7 +2527,10 @@ document.addEventListener('keydown', ev => {
   }
   if (ev.key === 'Escape' && document.documentElement.classList.contains('wo-rand-auf')) return randZu();
   if (ev.key === 'Escape' && !$('#fenster').hidden && $('#fenster [data-zu]')) zu();
-  if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 's') { ev.preventDefault(); if (OFFEN) speichern('Saved in the draft'); }
+  if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 's') { ev.preventDefault();
+    /* Codex-Fund 17.12.2026: im Fenster «Edit item» speichert ⌘S / Strg+S das Fenster selbst, mit den Eingaben darin */
+    const fo = !$('#fenster').hidden && $('#fenster #f-ok'); if (fo) { if (!fo.disabled) fo.click(); return; }
+    if (OFFEN) speichern('Saved in the draft'); }
   const sw = ev.target.closest && ev.target.closest('.schalter[data-akt]'); if (sw && (ev.key === ' ' || ev.key === 'Enter')) { ev.preventDefault(); sw.click(); }
 });
 document.addEventListener('click', ev => {   // Handy: Seitenleiste als Schublade

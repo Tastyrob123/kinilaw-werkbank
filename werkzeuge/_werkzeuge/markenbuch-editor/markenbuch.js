@@ -757,7 +757,7 @@ addEventListener('resize', () => {
 /* Unschärfe auf eigener Ebene (Oberchat 06.12.2026, wie Guests fe180bcf): beim Scrollen hakte es, wenn bis zu zwölf Karten zugleich unscharf hereinkamen, weil
    jede Karte in jedem Bild mit ihrer Unschärfe neu gezeichnet wurde. Nur für die Dauer des Auftritts bekommt die Karte eine eigene Ebene (will-change), die Grafik legt
    Unschärfe, Weg und Deckkraft darüber, ohne neu zu zeichnen; am Ende des Auftritts wird sie frei. Unschärfe, Weg, Dauer und Staffel bleiben gleich. */
-const blurEbene = x => { x.classList.add('mb-blur'); x.style.willChange = 'transform, opacity, filter'; clearTimeout(x.__mbEbene); x.__mbEbene = setTimeout(() => ebeneFrei(x), 2600); };
+const blurEbene = x => { x.classList.add('mb-blur'); x.style.willChange = 'transform, opacity'; clearTimeout(x.__mbEbene); x.__mbEbene = setTimeout(() => ebeneFrei(x), 2600); };
 const ebeneFrei = x => { clearTimeout(x.__mbEbene); x.__mbEbene = 0; if (x.style.willChange) x.style.removeProperty('will-change'); };
 addEventListener('animationend', e => { const x = e.target; if (x.__mbEbene && (/^mb-karte-weg/.test(e.animationName) || (e.animationName === 'mb-karte-ein' && document.documentElement.classList.contains('mb-leicht')))) ebeneFrei(x); }, true);   /* F21: ohne Grafikkarte läuft nur das Einblenden */
 const unscharfIO = x => { if ((auftritte.nb || 0) < 12) { auftritte.nb = (auftritte.nb || 0) + 1; blurEbene(x); } };
@@ -793,6 +793,10 @@ function ohneStart(x, b) {
   const m = new DOMMatrixReadOnly(t), d = m.d || 1;
   return b.top - m.f - (1 - d) * (b.height / d) / 2;
 }
+/* Gegenprüfung 18.12.2026: Stücke unter dem ersten Bild laufen über die gemeinsame Warteschlange (wiederkehr.js: höchstens sechs gleichzeitig, je Bild ein Start),
+   nur ohne sie über den eigenen Beobachter; wkDa fängt den Aufruf ab, bevor WK weiter unten angelegt ist */
+function wkDa() { try { return !!WK; } catch (e) { return false; } }
+function beobachteUnten(x) { if (wkDa() && !RUHIG()) wieder(x); else auftritte.io.observe(x); }
 function auftritte(r, still) {
   $$('[data-r]', r).forEach(wieder);
   const alle = $$('[data-r]', r).filter(x => !x.classList.contains('da'));
@@ -802,10 +806,10 @@ function auftritte(r, still) {
   const unscharf = x => { if ((auftritte.nb || 0) < 12) { auftritte.nb = (auftritte.nb || 0) + 1; blurEbene(x); } };
   /* was unterhalb des ersten Bilds steht, federt beim Hereinscrollen an seinen Platz (oberflaeche_pruefen.js Punkt 11), auch nur über transform */
   /* unter dem Rand: dieselbe Bewegung, sobald 15 % des Stücks im Bild sind (bei sehr hohen Stücken: 15 % der Fensterhöhe) */
-  if (!auftritte.io && 'IntersectionObserver' in window) auftritte.io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !e.target.__ioErst) { e.target.__ioErst = 1; e.target.classList.add('da', 'steht'); auftritte.io.unobserve(e.target); return; } e.target.__ioErst = 1; if (e.isIntersecting && (e.intersectionRatio >= 0.15 || e.intersectionRect.height >= innerHeight * 0.15)) { e.target.style.setProperty('--i', 0); unscharfIO(e.target); e.target.classList.add('da'); auftritte.io.unobserve(e.target); } }), { threshold: [0, 0.05, 0.1, 0.15, 0.3] });
+  if (!auftritte.io && 'IntersectionObserver' in window) auftritte.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (e.intersectionRatio >= 0.15 || e.intersectionRect.height >= innerHeight * 0.15)) { e.target.style.setProperty('--i', 0); unscharfIO(e.target); e.target.classList.add('da'); auftritte.io.unobserve(e.target); } }), { threshold: [0, 0.05, 0.1, 0.15, 0.3] });
   /* im ersten Bild: Reihe für Reihe (gleiche Oberkante = gleiche Reihe), 70 ms je Reihe, höchstens sieben Reihen Staffel */
   const sicht = [], tops = [];
-  alle.forEach(x => { if (auftritte.io && x.closest('.mb-cv')) { auftritte.io.observe(x); return; } const b = x.getBoundingClientRect(), t0 = ohneStart(x, b); if (t0 < H && b.bottom > 0 && n++ < 40) { sicht.push([x, b.top]); if (!tops.some(t => Math.abs(t - b.top) < 12)) tops.push(b.top); } else if (t0 >= H && auftritte.io) auftritte.io.observe(x); else x.classList.add('da', 'steht'); });
+  alle.forEach(x => { if (auftritte.io && x.closest('.mb-cv')) { beobachteUnten(x); return; } const b = x.getBoundingClientRect(), t0 = ohneStart(x, b); if (t0 < H && b.bottom > 0 && n++ < 40) { sicht.push([x, b.top]); if (!tops.some(t => Math.abs(t - b.top) < 12)) tops.push(b.top); } else if (t0 >= H && auftritte.io) beobachteUnten(x); else x.classList.add('da', 'steht'); });
   tops.sort((a, b) => a - b);
   /* höchstens acht Stücke beginnen im selben Bild (FLUESSIG.md): die übrigen einer Reihe folgen je acht um 33 ms später */
   const proReihe = {};

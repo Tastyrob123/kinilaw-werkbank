@@ -25,7 +25,7 @@ h2[data-sw],[data-sw="k"]{--weg:28px;--kl:.97}
    Unschärfe 8 px → 0 in den ersten 60 %; ihre Bilder werden von unten aufgedeckt und zoomen von 1,15 auf 1 (1,2 s, Zoom läuft 300 ms nach); Staffel 70 ms je Reihe, höchstens 500 ms. */
 /* Robert 06.12.2026 (Wiederkehr, TEMPO.md): der Weg folgt dem Scrollen, --wk-dir 1 von unten, -1 von oben (wiederkehr.js). Bilder ohne Aufdecken: ganz zu sehen,
    zoomen von 1,15 auf 1 und blenden dabei ein, 1,2 s. */
-@keyframes sw-feder{from{translate:0 calc(var(--wk-dir,1)*48px);scale:.94;opacity:0;filter:blur(8px)}60%{opacity:1;filter:blur(0)}}
+@keyframes sw-feder{from{translate:0 calc(var(--wk-dir,1)*48px);scale:.94;opacity:0}60%{opacity:1}}
 @keyframes sw-feder-s{from{translate:0 calc(var(--wk-dir,1)*48px);scale:.94;opacity:0}60%{opacity:1}}
 @keyframes sw-bild{from{scale:1.05;opacity:0}}
 /* Zoom der Fotos in der Übersicht (Oberchat 07.12.2026, «gleich aussehen wie heute … aber in echtem Safari kein langes Bild mehr»): Die Fotos der Karten waren

@@ -670,7 +670,7 @@ body.li .li-wahl.li-mitzug>button[aria-pressed="true"] .dx-ico{color:currentColo
 [data-fd-t] .fd-w{display:inline-block;overflow:hidden;vertical-align:top;margin:-.12em -.06em -.18em}
 [data-fd-t] .fd-w>span{display:inline-block;padding:.12em .06em .18em}
 @keyframes wk-karte{from{opacity:0;translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}}
-@keyframes wk-karte-b{0%{opacity:0;translate:0 calc(var(--wk-dir,1) * 48px);scale:.94;filter:blur(8px)}60%{filter:blur(0)}100%{filter:blur(0)}}
+@keyframes wk-karte-b{0%{opacity:0;translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}60%{}100%{}}
 @keyframes wk-klein{from{opacity:0;translate:0 calc(var(--wk-dir,1) * 32px)}}
 @keyframes wk-zwt{from{opacity:0;translate:0 calc(var(--wk-dir,1) * 32px);scale:.96}}
 @keyframes wk-bild{from{scale:1.05}}
@@ -679,7 +679,7 @@ body.li .li-wahl.li-mitzug>button[aria-pressed="true"] .dx-ico{color:currentColo
 @keyframes wk-foto{from{translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}}
 @keyframes wk-foto-b{from{translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}}
 @keyframes wk-teil{from{opacity:0}}
-@keyframes wk-teil-b{0%{opacity:0;filter:blur(8px)}60%{filter:blur(0)}100%{filter:blur(0)}}
+@keyframes wk-teil-b{0%{opacity:0}60%{}100%{}}
 @keyframes wk-roll{from{translate:0 calc(var(--wk-dir,1) * 105%)}}
 @keyframes wk-fuell{from{scale:0 1}}
 @media (prefers-reduced-motion:no-preference){

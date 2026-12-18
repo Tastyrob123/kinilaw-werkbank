@@ -240,7 +240,7 @@
     hut.appendChild(zw); hut.appendChild(w); hut.appendChild(vl); el.textContent = ''; el.appendChild(hut); el.setAttribute('data-wo-zl-laeuft', '');
     var t0 = 0, D = 1300;
     (function schritt(jetzt) {
-      if (!w.isConnected) { el.removeAttribute('data-wo-zl-laeuft'); return; }   /* das Werkzeug hat neu geschrieben: sein Wert gilt */
+      if (!w.isConnected) { if (el.contains(w)) el.textContent = roh; el.removeAttribute('data-wo-zl-laeuft'); return; }   /* das Werkzeug hat neu geschrieben: sein Wert gilt; mit dem Stück herausgenommen: Endwert (18.12.2026) */
       if (!t0) {
         if (deckend(el)) t0 = jetzt + i * 85;
         else if (jetzt - T0 > OFFEN + 2000) t0 = jetzt - D;   /* nie eingeblendet: Wert stehen lassen */
@@ -292,7 +292,7 @@
     + '[data-wo-bw="t"].wo-zl:not(.wo-bw-da) .wo-w{translate:0 .6em}'
     + '[data-wo-bw="t"].wo-zl.wo-bw-da .wo-w{animation:wo-bw-hoch 1.25s cubic-bezier(.19,1,.22,1) backwards;--wo-bw-weg:.6em;--wo-bw-kl:1;animation-delay:calc(var(--wo-bw-i,0) * 85ms + var(--z,0) * 95ms)}'
     /* Zahlen laufen hoch: ein unsichtbarer Zwilling mit dem Endwert hält die Breite */
-    + '.wo-zl-z{display:inline-grid;justify-items:end}.wo-zl-z>*{grid-area:1/1}.wo-zl-z>[aria-hidden]{visibility:hidden}'
+    + '.wo-zl-z{display:inline-grid;justify-items:end}.wo-zl-z>*{grid-area:1/1}.wo-zl-z>[aria-hidden]{visibility:hidden}.wo-zl-z{position:relative}.wo-zl-z>:not([aria-hidden]){position:absolute;right:0;top:0;white-space:nowrap;font-variant-numeric:tabular-nums}'   /* 18.12.2026: der Kasten hat die Breite der fertigen Zahl, die laufende Zahl steht darin, nichts springt */
     + '@media (prefers-reduced-motion:reduce){[data-wo-bw],[data-wo-bw] img,[data-wo-bw] .wo-w{animation:none!important;translate:none!important;scale:none!important}}';
 
   /* Was schwebt: Karten und Blätter der Werkzeuge (k, gestaffelt), Zwischentitel (t, zeilenweise), grosse Zahlen (z). Nur Klassen, die es in den
@@ -332,13 +332,37 @@
           frei(el); return;
         }
         if (e.isIntersecting) {
-          io.unobserve(el);
-          if (!frisch && !el.hasAttribute('data-wo-bw')) return;   /* schon zu sehen, nicht frisch: bleibt, wo es ist */
-          el.style.setProperty('--wo-bw-i', Math.min(k++, 5));
-          el.setAttribute('data-wo-bw', art); el.classList.add('wo-bw-da');
-        } else if (!el.hasAttribute('data-wo-bw')) io.unobserve(el);   /* 17.12.2026 (Oberchat, Robert: «wenn ein Mensch … schneller scrollt»): unter dem Rand steht es schon fertig da, kein Aufstieg beim Hereinscrollen */   /* unter dem Rand: wartet dort, deckend, nur verschoben */
+          if (!frisch && !el.hasAttribute('data-wo-bw')) { io.unobserve(el); return; }   /* schon zu sehen, nicht frisch: bleibt, wo es ist */
+          bwSicht.set(el, true);
+          if (!bwWartet.has(el)) { bwWartet.add(el); bwSchlange.push({ el: el, art: art }); }
+        } else { bwSicht.set(el, false); if (!el.hasAttribute('data-wo-bw')) el.setAttribute('data-wo-bw', art); }   /* unter dem Rand: wartet dort, deckend, nur verschoben */
       });
-    }, { rootMargin: '0px' });   /* 17.12.2026: nur was im ersten Bild steht, bewegt sich beim Öffnen; knapp darunter steht es fertig da */
+      bwPumpe();
+    }, { rootMargin: '0px 0px 8% 0px' });
+  }
+  /* 18.12.2026 (Oberchat, Robert: «weder flüssig noch vorhandene Animationen»): kommen beim schnellen Scrollen viele Stücke auf einmal ins Bild, schweben
+     höchstens sechs gleichzeitig in Staffel, die übrigen warten. Ist ein wartendes Stück schon wieder aus dem Bild, steht es ohne Bewegung fertig da.
+     will-change nur während der Bewegung. */
+  /* je Bild beginnt höchstens ein Stück (Gegenprüfung 18.12.2026); ein entferntes oder schon wieder verlassenes Stück steht ohne Bewegung an seinem Platz;
+     Titel Wort für Wort (wo-zl) halten ihren Platz in der Sechserzahl, bis auch die letzte Zeile oben ist */
+  var bwSchlange = [], bwWartet = new WeakSet(), bwSicht = new WeakMap(), bwLauf = 0, bwPlan = 0, bwPlatz = 0;
+  function bwPumpe() { if (!bwPlan && bwSchlange.length && bwLauf < 6) bwPlan = requestAnimationFrame(bwStart); }
+  function bwStart() {
+    bwPlan = 0;
+    while (bwSchlange.length && bwLauf < 6) {
+      var x = bwSchlange.shift(), el = x.el; bwWartet.delete(el);
+      if (io) io.unobserve(el);
+      if (!el.hasAttribute('data-wo-bw-art')) continue;
+      if (!el.isConnected || bwSicht.get(el) === false) { frei(el); continue; }
+      var i = Math.min(bwPlatz++, 5), extra = 0;
+      if (el.classList.contains('wo-zl')) { var w = el.querySelectorAll('.wo-w'); extra = w.length ? (parseFloat(w[w.length - 1].style.getPropertyValue('--z')) || 0) * 95 : 0; }
+      bwLauf++; el.style.willChange = 'transform, opacity';
+      el.style.setProperty('--wo-bw-i', i);
+      el.setAttribute('data-wo-bw', x.art); el.classList.add('wo-bw-da');
+      setTimeout(function (el) { bwLauf--; el.style.willChange = ''; bwPumpe(); }, 900 + i * 85 + extra, el);   /* Platz frei, sobald das Stück fast angekommen ist */
+      break;
+    }
+    if (!bwSchlange.length) bwPlatz = 0; else bwPumpe();
   }
 
   function frei(el) { if (io) io.unobserve(el); el.removeAttribute('data-wo-bw'); el.removeAttribute('data-wo-bw-art'); el.classList.remove('wo-bw-da'); el.setAttribute('data-wo-bw-nie', ''); }
@@ -386,7 +410,7 @@
         var frisch = performance.now() <= ZFRUEH || performance.now() <= offen;
         es.forEach(function (e) {
           var el = e.target;
-          if (!e.isIntersecting) { zio.unobserve(el); return; }   /* 17.12.2026: unter dem Rand steht die Zahl schon fertig da */   /* unter dem Rand: zählt, sobald es auftaucht */
+          if (!e.isIntersecting) { el.setAttribute('data-wo-zahl', 'wartet'); return; }   /* unter dem Rand: zählt, sobald es auftaucht */
           zio.unobserve(el);
           if (frisch || el.getAttribute('data-wo-zahl') === 'wartet') zaehle(el, zi++);
         });
@@ -410,7 +434,7 @@
     hut.appendChild(zw); hut.appendChild(z); el.textContent = ''; el.appendChild(hut); el.setAttribute('data-wo-zl-laeuft', '');
     var t0 = performance.now() + i * 85, D = 1400;
     (function schritt(jetzt) {
-      if (!z.isConnected) { if (!el.querySelector('.wo-zl-z')) el.removeAttribute('data-wo-zl-laeuft'); return; }   /* das Werkzeug hat neu geschrieben: sein Wert gilt */
+      if (!z.isConnected) { if (el.contains(z)) { el.textContent = roh; el.removeAttribute('data-wo-zl-laeuft'); return; } if (!el.querySelector('.wo-zl-z')) el.removeAttribute('data-wo-zl-laeuft'); return; }   /* 18.12.2026: mit dem Stück herausgenommen: Endwert */   /* das Werkzeug hat neu geschrieben: sein Wert gilt */
       var x = Math.min(1, Math.max(0, (jetzt - t0) / D));
       if (x < 1) { z.textContent = form(ziel * (1 - Math.pow(1 - x, 4))); requestAnimationFrame(schritt); }
       else { el.textContent = roh; el.removeAttribute('data-wo-zl-laeuft'); }

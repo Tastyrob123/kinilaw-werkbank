@@ -46,7 +46,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
 /* Bewegung der Werkzeuge: bewegung.js neben oberflaeche.js, async und mit wenig Vorrang nachgeladen */
 (function () {
   var me = document.currentScript, s = document.createElement('script');
-  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/kinilaw-werkbank/werkzeuge/_werkzeuge/markenbuch-editor/_ob/bewegung.js') + '?v=27996f6c';
+  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/kinilaw-werkbank/werkzeuge/_werkzeuge/markenbuch-editor/_ob/bewegung.js') + '?v=ca7637d8';
   s.async = true; s.setAttribute('fetchpriority', 'low'); document.head.appendChild(s);
 })();
 /* Titel fliegen zeilenweise hoch (wie die Vorlage): WO_ZEILEN(el) setzt jedes Wort in <span class="wo-w"> mit seiner Zeile --z */

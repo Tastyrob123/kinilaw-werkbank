@@ -105,7 +105,7 @@
     els.forEach(function (e) { e.__beob = true; io.observe(e); });
   };
   /* Kacheln in Gruppen: Farbleisten zeigen sich mit ihrer Gruppe */
-  beobachte(document);
+  if (ruhig) beobachte(document);   /* stil_bau.py 6e: sonst spielt wiederkehr-stil.js */
 
   /* ---------- Farben ändern ---------- */
   var tafel = document.createElement('div');

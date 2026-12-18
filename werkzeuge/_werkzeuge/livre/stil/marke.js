@@ -44,11 +44,11 @@
         $$('[data-r]', e.target).forEach(zeige);
       });
     }, { rootMargin: '0px 0px -6% 0px' });
-    gruppen.forEach(function (g) { if (!g.closest('.titel')) gio.observe(g); });
+    /* stil_bau.py 6e: Gruppen und Stücke spielen über wiederkehr-stil.js */
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); zeige(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    alle.forEach(function (el) { if (!el.closest('.titel') && !el.closest('[data-g]')) io.observe(el); });
+
     /* Fenster: der Satz steigt auf, sobald das Fenster ein Drittel des Bildschirms freigibt; ausserhalb des Fensters wird er nicht gemalt */
     $$('.fenster').forEach(function (f) {
       var t = f.querySelector('.fenster__t');

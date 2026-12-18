@@ -42,7 +42,7 @@ const SYM = {
   runter: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v7.5M2.8 6.4 6 9.6l3.2-3.2"/></svg>' };
 const SPRACHE = { en: 'English', tl: 'Filipino', de: 'German', fr: 'French', it: 'Italian', nl: 'Dutch', es: 'Spanish', pt: 'Portuguese', zh: 'Chinese', ja: 'Japanese', ko: 'Korean', fi: 'Finnish', ar: 'Arabic', he: 'Hebrew', ru: 'Russian', xx: 'Other language' };
 const GERAET = { handy: 'Mobile', tablet: 'Tablet', rechner: 'Computer' };
-const EREIGNIS = { anruf: 'Called Siargao', route: 'Called Hamburg' };
+const EREIGNIS = { anruf: 'Tapped Siargao number', route: 'Tapped Hamburg number' };   /* Codex-Fund 17.12.2026: gezählt wird der Klick auf die Nummer, kein Anruf */
 /* Schlüssel wie in allen Häusern (registre.py EREIGNISSE, Master G14). KINILAW (11.12.2026, OFFEN-KINILAW.md): belegt sind nur die zwei Beispielnummern,
    anruf = Anruf Siargao (+63 917 555 0142), route = Anruf Hamburg (+49 40 555 014 20). Instagram (mail) und TravelGO (chat) hat die KINILAW-Website nicht.
    Rest-Prüfung 09.12.2026, registre-F51: die Formular- und Buchungs-Ereignisse der Vorlage sind weg, die Website hat kein Formular und keine Buchung. */
@@ -753,7 +753,7 @@ function besuchBild(b) {
 }
 function karteBesuch(b, i, aktiv) {
   const hat = e => b.weg.some(x => (x.e || []).includes(e));
-  const marke = b.buchung ? (hat('anruf') ? 'Called Siargao' : 'Called Hamburg') : tx(GERAET[b.g] || b.g || '');
+  const marke = b.buchung ? (hat('anruf') ? 'Tapped Siargao number' : 'Tapped Hamburg number') : tx(GERAET[b.g] || b.g || '');
   /* Tor 6 Fund 31 (30.10.2026): Seiten und Dauer sind zwei Teile; der Trenner «·» gehört zum zweiten und wird am Zeilenanfang abgeschnitten (culinarium.css),
      steht also nie am Anfang oder Ende einer Zeile. Das Etikett «Bar · Dirty Chicken» steht in schmalen Karten zweizeilig. */
   /* Demo-Check 21.10.2026: die Zeile unter dem Ort bricht nur zwischen Uhrzeit, Seiten und Dauer um, nie mitten in «5 Min. 28 Sek.» (culinarium.css lässt sie umbrechen statt kürzen) */
@@ -1007,9 +1007,7 @@ function schweben(el, still) {
   if (still) ziele.forEach(x => { if (imBild.has(x)) x.classList.add('rg-da', 'rg-los', 'rg-ruhig'); else x.classList.remove('rg-da', 'rg-ruhig'); });
   wkAlle();
   /* Balken füllen sich, sobald knapp die Hälfte ihres Blatts sichtbar ist; zurückgesetzt werden sie mit dem Blatt (aus) */
-  /* Oberchat 17.12.2026 (Robert: «wenn ein Mensch … schneller scrollt», hakelt es): was beim ersten Melden ausserhalb des Bildes liegt, ist gleich gefüllt, ohne Bewegung */
-  const fertigLos = function (x) { try { x.getAnimations({ subtree: true }).forEach(function (a) { var t = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming(); if (!t || t.iterations !== Infinity) a.finish(); }); } catch (e) {} };
-  IO_LOS = new IntersectionObserver(es => es.forEach(e => { if (!e.target.__losErst) { e.target.__losErst = 1; if (!e.isIntersecting) { e.target.classList.add('rg-los'); fertigLos(e.target); return; } } if (e.isIntersecting && (e.intersectionRatio >= .45 || e.intersectionRect.height >= innerHeight * .45)) e.target.classList.add('rg-los'); }), { threshold: [0, .15, .3, .45] });
+  IO_LOS = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (e.intersectionRatio >= .45 || e.intersectionRect.height >= innerHeight * .45)) e.target.classList.add('rg-los'); }), { threshold: [0, .15, .3, .45] });
   ziele.forEach(x => { if (balken(x)) { x.__los = true; IO_LOS.observe(x); } else x.classList.add('rg-los'); });
   ziele.forEach(x => { wkMerke(x); R_ZIELE.push(x); WK_R.beobachte(x); });
   balkenFuellen(el, still, imBild);
@@ -1060,7 +1058,7 @@ function zeilenFuellen(el, still, imBild) {
 
 function start() {
   const d = S.d, u = d.summe, v = d.vorher;
-  const satzS = einzeln() ? 'Who visited your website: where guests come from, which pages they look at, how long they stay and who calls Siargao or Hamburg. No cookies are set and no names are stored.'
+  const satzS = einzeln() ? 'Who visited your website: where guests come from, which pages they look at, how long they stay and who taps the phone number of Siargao or Hamburg. No cookies are set and no names are stored.'
     : 'Who visited your website: from which country, from which website, on which device, and which pages they look at. No cookies are set and no names are stored.';
   let aus = kopf('', '', satzS, zeitraum()) + hinweisBeispiel();
   const zeitraumWort = 'Last ' + n(d.tage) + ' days';
@@ -1069,7 +1067,7 @@ function start() {
   const K = [['besuch', 'Visits', n(u.besuche), /&nbsp;/.test(vgl) ? `<i>${zeitraumWort}</i>` : vgl, 'b24'],
     ['seiten', 'Pages viewed', n(u.seiten), `<i>${u.seiten_je_besuch != null ? n(u.seiten_je_besuch) + ' per visit' : zeitraumWort}</i>`, 'b16'],
     ['uhr', 'Time per visit', u.dauer_mittel != null ? Math.floor(u.dauer_mittel / 60) + ':' + String(u.dauer_mittel % 60).padStart(2, '0') : '–', `<i>${u.dauer_mittel != null ? 'minutes on average' : 'no visit yet'}</i>`, 'b12'],
-    ['weg', 'On the way', u.buchung == null ? '–' : n(u.buchung), `<i>${u.buchung == null ? 'no visit yet' : u.besuche ? prozent(100 * u.buchung / u.besuche) + ' of visits' : 'Called Siargao or Hamburg'}</i>`, 'b33']];
+    ['weg', 'On the way', u.buchung == null ? '–' : n(u.buchung), `<i>${u.buchung == null ? 'no visit yet' : u.besuche ? prozent(100 * u.buchung / u.besuche) + ' of visits' : 'Tapped a phone number'}</i>`, 'b33']];
   aus += st('besuch', 'Four numbers', zeitraumWort) + `<div class="v4 zahlen">${K.map(([i, name, z, s, f]) => `<div class="v4k p"><img class="v4b" src="../../assets/bild/${f}-480.webp" alt="" decoding="sync"><span class="ski">${ic(i)}</span>
       <div class="v4t"><b>${z}</b><span>${name}</span>${s}</div></div>`).join('')}</div>`;
   const viele = d.je_tag.length, schritt = viele <= 7 ? 1 : viele <= 31 ? 5 : 15;
@@ -1114,7 +1112,7 @@ function besuche() {
   if (!l.some(x => x[1] === S.wahl)) S.wahl = l.length ? l[0][1] : -1;
   const b = d.besuche[S.wahl];
   const f = (k, name) => `<button type="button" data-filter="${k}" class="${S.filter === k ? 'an' : ''}" aria-pressed="${S.filter === k}">${name} · ${n(nach[k].length)}</button>`;
-  aus += `<div class="wahl3 wo-seg wahl3--filter" role="group" aria-label="Choice">${f('alle', 'All')}${f('buchung', 'On the way')}${f('kontakt', 'Called Siargao')}${f('route', 'Called Hamburg')}${f('handy', 'On mobile')}</div>`;
+  aus += `<div class="wahl3 wo-seg wahl3--filter" role="group" aria-label="Choice">${f('alle', 'All')}${f('buchung', 'On the way')}${f('kontakt', 'Tapped Siargao number')}${f('route', 'Tapped Hamburg number')}${f('handy', 'On mobile')}</div>`;
   if (!l.length) return aus + `<div class="leer-hinweis"><b>No visit in this choice.</b> Nobody went this way in this period.</div>`;
   let letzter = '';
   ZUG = {};
@@ -1155,7 +1153,7 @@ function detail(b) {
   const hat = e => b.weg.some(x => (x.e || []).includes(e));
   return `<article class="blatt besuchsblatt">
     <div class="besuchsblatt__kopf"><div><span class="mono" data-sprache-nicht>${esc(DT('Visit'))} · ${esc(DT(tagWort(b.tag, true)))}</span><h2 data-sprache-nicht>${tx(ort(b))}</h2></div>
-      ${b.buchung ? `<span class="siegel">${hat('anruf') ? 'Called Siargao' : 'Called Hamburg'}</span>` : ''}</div>
+      ${b.buchung ? `<span class="siegel">${hat('anruf') ? 'Tapped Siargao number' : 'Tapped Hamburg number'}</span>` : ''}</div>
     <dl class="angaben">
       <div><dt>Arrived</dt><dd>${esc(uhr(b.z))}</dd></div>
       <div><dt>Stayed</dt><dd>${b.dauer ? dauer(b.dauer, true) : '–'}</dd></div>
@@ -1414,7 +1412,7 @@ function zoLage() { const weg = (WK_SY === null ? scrollY : WK_SY) < 400; ZO.for
   const l = $('body > .zo-leiste'); if (l && l.classList.contains('zo-an') === weg) l.classList.toggle('zo-an', !weg); }
 function seiten() {
   const d = S.d;
-  let aus = kopf('Pages', 'What guests <em>look at.</em>', einzeln() ? 'Every page of the website with the number of views, the time guests stay on it on average, and how often it lay on the path of a guest who then called Siargao or Hamburg.'
+  let aus = kopf('Pages', 'What guests <em>look at.</em>', einzeln() ? 'Every page of the website with the number of views, the time guests stay on it on average, and how often it lay on the path of a guest who then tapped a phone number.'
     : 'Every page of the website with the number of views and the time guests stay on it on average.', zeitraum()) + hinweisBeispiel();
   if (d.leer) return aus + leer();
   const max = Math.max(1, ...d.seiten.map(x => x.n));
@@ -1446,7 +1444,7 @@ function verlauf() {
     zeile('Pages per visit', u.seiten_je_besuch, v.seiten_je_besuch, x => Number(x).toLocaleString('de-DE'), false, 'buch'), zeile('Time per visit', u.dauer_mittel, v.dauer_mittel, x => zeitFmt(x), false, 'uhr'),
     /* KINILAW: statt «Instagram or TravelGO» (gibt es nicht) die Zahl der Länder, damit acht Karten bleiben (4 + 4, nie eine halbe Reihe) */
     zeile('On the way', u.buchung, v.buchung, n, false, 'weg'), zeile('Countries', u.laender, v.laender, n, false, 'flagge'),
-    zeile('Called Siargao', u.kontakt, v.kontakt, n, false, 'tel'), zeile('Called Hamburg', u.route, v.route, n, false, 'tel')].filter(Boolean);
+    zeile('Tapped Siargao number', u.kontakt, v.kontakt, n, false, 'tel'), zeile('Tapped Hamburg number', u.route, v.route, n, false, 'tel')].filter(Boolean);
   const spalten = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 3, 7: 4, 8: 4 }[karten.length] || 4;
   aus += `<section class="blatt tafel">
       <header><h3>Visits per day</h3><p><span class="punkt"></span>this period <span class="punkt punkt--hell"></span>before</p></header>
@@ -1489,7 +1487,7 @@ function linieWeich(werte) {   /* weiche Linie (Catmull-Rom), Fläche mit Verlau
 
 function buchung() {
   const d = S.d, w = d.werte;
-  let aus = kopf('On the way', 'How often guests <em>call.</em>', einzeln() ? 'A guest is on the way when they tap Call Siargao or Call Hamburg. Here you see how often that happens and which pages the guest looked at before.'
+  let aus = kopf('On the way', 'How often guests <em>tap a number.</em>', einzeln() ? 'A guest is on the way when they tap Call Siargao or Call Hamburg. Here you see how often that happens and which pages the guest looked at before.'
     : 'A guest is on the way when they tap Call Siargao or Call Hamburg.', zeitraum()) + hinweisBeispiel();
   if (d.leer) return aus + leer();
   /* Robert 05.12.2026: je Kachel ein Ring mit dem Anteil; die Taps als Kreis und Balken mit den echten Logos und Farben der Dienste */
@@ -1498,19 +1496,19 @@ function buchung() {
     return `<div class="wert blatt uw-k"><span class="mono">${name}</span><div class="uw-z"><b>${da ? prozent(x.anteil) : '–'}</b>${ring(da ? x.anteil : 0, schlecht)}</div><p>${da ? text(x) : ohne}</p></div>`; };
   const auf = z => z === 1 ? 'view' : 'views';
   aus += `<div class="werte">
-    ${k('start', 'From the start page', x => n(x.zahl) + ' of ' + n(x.von) + ' ' + auf(x.von) + ' of the start page were in visits that then called Siargao or Hamburg', 'The start page was not opened yet.')}
-    ${k('karte', 'From the menu page', x => n(x.zahl) + ' of ' + n(x.von) + ' ' + auf(x.von) + ' of the menu page were in visits that then called Siargao or Hamburg', 'The menu page was not opened yet.')}
-    ${k('booking', 'Calls to Siargao', x => n(x.zahl) + ' of ' + n(x.von) + ' calls went to Siargao, ' + n(x.anfrage) + ' to Hamburg', 'Nobody called yet.')}
-    ${k('abbruch', 'Siargao page without a call', x => n(x.zahl) + ' of ' + n(x.von) + ' views of the Siargao page ended without a call', 'The Siargao page was not opened yet.', true)}
-    ${k('tisch', 'From the Hamburg page', x => n(x.zahl) + ' of ' + n(x.von) + ' ' + auf(x.von) + ' of the Hamburg page were in visits that then called Siargao or Hamburg', 'The Hamburg page was not opened yet.')}
-    ${k('anfrage', 'From the story page', x => n(x.zahl) + ' of ' + n(x.von) + ' ' + auf(x.von) + ' of the story page were in visits that then called Siargao or Hamburg', 'The story page was not opened yet.')}
+    ${k('start', 'From the start page', x => n(x.zahl) + ' of ' + n(x.von) + ' ' + auf(x.von) + ' of the start page were in visits that then tapped a phone number', 'The start page was not opened yet.')}
+    ${k('karte', 'From the menu page', x => n(x.zahl) + ' of ' + n(x.von) + ' ' + auf(x.von) + ' of the menu page were in visits that then tapped a phone number', 'The menu page was not opened yet.')}
+    ${k('booking', 'Taps on the Siargao number', x => n(x.zahl) + ' of ' + n(x.von) + ' taps went to the Siargao number, ' + n(x.anfrage) + ' to the Hamburg number', 'Nobody tapped a phone number yet.')}
+    ${k('abbruch', 'Siargao page without a tap on a number', x => n(x.zahl) + ' of ' + n(x.von) + ' views of the Siargao page ended without a tap on a number', 'The Siargao page was not opened yet.', true)}
+    ${k('tisch', 'From the Hamburg page', x => n(x.zahl) + ' of ' + n(x.von) + ' ' + auf(x.von) + ' of the Hamburg page were in visits that then tapped a phone number', 'The Hamburg page was not opened yet.')}
+    ${k('anfrage', 'From the story page', x => n(x.zahl) + ' of ' + n(x.von) + ' ' + auf(x.von) + ' of the story page were in visits that then tapped a phone number', 'The story page was not opened yet.')}
   </div>
   ${taps(w)}
   <div class="zwei zwei--fuell">
     <section class="blatt"><header><h3>Pages before the next step</h3></header>
       ${balken(d.seiten.filter(x => x.buchung).sort((a, b) => b.buchung - a.buchung).slice(0, 8).map(x => ({ k: x.s, n: x.buchung })), x => mitBild(x.k), null, d.seiten.reduce((a, x) => a + (x.buchung || 0), 0))}</section>
     <div class="stapel">
-      <section class="blatt"><header><h3>From visit to call</h3></header>${trichter(w)}</section>
+      <section class="blatt"><header><h3>From visit to phone number</h3></header>${trichter(w)}</section>
       <section class="blatt"><header><h3>Week by week</h3></header>${balken(d.wochen.map(x => ({ k: x, n: x.buchung })), x => kurzDatum(x.k.von) + '–' + kurzDatum(x.k.bis), x => x.k.tage < 7 ? x.k.tage + (x.k.tage === 1 ? ' day' : ' days') : '', d.summe.buchung)}</section>
     </div>
   </div>`;
@@ -1534,9 +1532,12 @@ function taps(w) {
     <ul class="uw-reihen">${reihen.map(r => `<li class="uw-r ${r.klasse}">${r.zeichen}<div class="uw-n"><b>${r.name}</b>${r.fein ? `<small>${r.fein}</small>` : ''}</div><div class="uw-bar"><i style="width:${(100 * r.z / gross).toFixed(1)}%"></i></div><b class="uw-zahl">${n(r.z)}</b><span class="uw-ant">${summe ? prozent(100 * r.z / summe, 0) : '–'}</span></li>`).join('')}</ul></div></section>`;
 }
 function trichter(w) {
-  const s = S.d.summe.besuche || 1, besuch = (S.d.seiten.find(x => x.s === 'siargao.html') || {}), auf = Math.min(s, besuch.n || 0);
-  const stufen = [['Visits', s], ['Siargao page opened', auf], ['Then called Siargao or Hamburg', Math.min(auf, besuch.buchung || 0)]];
-  return `<ol class="trichter">${stufen.map(([name, z], i) => `<li style="--i:${i};--w:${Math.max(.04, (z || 0) / s).toFixed(3)}"><i></i><span>${name}</span><b>${z == null ? '–' : n(z)}</b>${i && z != null ? `<em>${prozent(100 * z / (stufen[i - 1][1] || 1), 0)} of these</em>` : '<em>&nbsp;</em>'}</li>`).join('')}</ol>
+  /* Codex-Fund 17.12.2026: die Stufen zeigen die echten Aufrufe der Seite (zweimal geöffnet zählt zweimal, wie der Satz darunter sagt), nicht auf die Besuche gekürzt;
+     nur die Balkenbreite endet bei der ganzen Breite */
+  const s = S.d.summe.besuche || 1, besuch = (S.d.seiten.find(x => x.s === 'siargao.html') || {}), auf = besuch.n || 0;
+  /* Codex-Gegenprüfung 17.12.2026: mehr Aufrufe als Besuche ergeben keinen Anteil über 100 %; dann steht dort, wie viele Aufrufe in wie vielen Besuchen */
+  const stufen = [['Visits', s], ['Siargao page opened', auf], ['Then tapped a phone number', besuch.buchung || 0]];
+  return `<ol class="trichter">${stufen.map(([name, z], i) => `<li style="--i:${i};--w:${Math.min(1, Math.max(.04, (z || 0) / s)).toFixed(3)}"><i></i><span>${name}</span><b>${z == null ? '–' : n(z)}</b>${i && z != null ? (z > (stufen[i - 1][1] || 0) ? `<em>${n(z)} views in ${n(stufen[i - 1][1] || 0)} visits</em>` : `<em>${prozent(100 * z / (stufen[i - 1][1] || 1), 0)} of these</em>`) : '<em>&nbsp;</em>'}</li>`).join('')}</ol>
     <p class="fein">«Siargao» counts every view of the page; a guest who opens it twice counts twice.</p>`;
 }
 

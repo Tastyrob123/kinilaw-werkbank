@@ -59,7 +59,7 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('st-da'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -14% 0px' });
-  st.forEach(function (s) { io.observe(s); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) st.forEach(function (s) { io.observe(s); });   /* stil_bau.py 6e: sonst wiederkehr-stil.js */
 })();
 
 /* ---------- Abschluss: Ebenen ziehen beim Scrollen gegeneinander, Schweben nur, solange er zu sehen ist ---------- */
@@ -100,7 +100,7 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { los(e.target); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -14% 0px' });
-  ko.forEach(function (k) { io.observe(k); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) ko.forEach(function (k) { io.observe(k); });   /* stil_bau.py 6e: sonst wiederkehr-stil.js (zählt gleich) */
 })();
 
 /* ---------- Fenster: sobald die Zeilen oben sind, gibt die Zeilen-Maske den Schatten frei (Robert 05.12.2026) ---------- */

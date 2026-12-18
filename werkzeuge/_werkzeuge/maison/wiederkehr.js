@@ -1,8 +1,10 @@
-window.__stillBeimScrollen = 1;   /* Oberchat 17.12.2026 (schnelles Scrollen, Regel 55): absichtlich keine Auftritte beim Hereinscrollen; Kennzeichen für oberflaeche_pruefen Punkt 11 */
 (function () {
   'use strict';
   if (window.Wiederkehr) return;
   var RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+  var G = { MAX: 6, laufend: 0, bereit: [], plan: 0, pumpen: [] };
+  function gPumpen() { G.pumpen.forEach(function (p) { p(); }); }
+  function gStarte() { G.plan = 0; var x = G.bereit.shift(); if (x) x.los(x); if (G.bereit.length) G.plan = requestAnimationFrame(gStarte); else gPumpen(); }
   window.Wiederkehr = function (o) {
     o = o || {};
     var an = o.an || function (el, dir, i) {
@@ -11,34 +13,63 @@ window.__stillBeimScrollen = 1;   /* Oberchat 17.12.2026 (schnelles Scrollen, Re
     var aus = o.aus || function (el) { el.classList.remove('wk-da'); };
     var stand = new WeakMap();
     var gemeldet = new WeakSet();
-    /* Stücke ausserhalb des Bildes: Endzustand setzen und jede dabei gestartete Bewegung sofort ans Ende (17.12.2026) */
-    function fertig(l) {
-      l.forEach(function (el) { el.__wkSofort = 1; try { an(el, 1, 0); } catch (x) {} el.__wkSofort = 0; });   /* __wkSofort: wer selbst staffelt, zeigt das Stück gleich fertig */
+    var fQ = [], fPlan = 0;
+    function fertig(l) { l.forEach(function (el) { fQ.push(el); }); if (!fPlan) fPlan = requestAnimationFrame(fertigBild); }
+    function fertigBild() {
+      fPlan = 0; var l = fQ.splice(0, 10).filter(function (el) { if (el.isConnected) return true; stand.delete(el); rein.observe(el); return false; });
+      if (!document.getElementById('wk-fertig-stil')) { var st = document.createElement('style'); st.id = 'wk-fertig-stil'; st.textContent = '.wk-fertig,.wk-fertig *,.wk-fertig *::before,.wk-fertig *::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}'; document.head.appendChild(st); }
+      l.forEach(function (el) { el.classList.add('wk-fertig'); });
+      fertigJetzt(l);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { l.forEach(function (el) { el.classList.remove('wk-fertig'); }); }); });
+      if (fQ.length) fPlan = requestAnimationFrame(fertigBild);
+    }
+    function fertigJetzt(l) {
+      l.forEach(function (el) { el.__wkSofort = 1; try { an(el, 1, 0); } catch (x) {} el.__wkSofort = 0; });
       l.forEach(function (el) { try { el.getAnimations({ subtree: true }).forEach(function (a) { var t = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming(); if (t && t.iterations === Infinity) return; a.finish(); }); } catch (x) {} });
     }
+    var schlange = [], sicht = new WeakMap(), wartet = new WeakSet();
+    var TAKT = 110, DAUER = 900;
+    function pumpe() {
+      var platz = 0;
+      while (schlange.length && G.laufend < G.MAX) {
+        var x = schlange.shift(), el = x.el; if (!wartet.has(el)) continue; wartet.delete(el);
+        if (stand.get(el) === 'an') continue;
+        if (!el.isConnected) continue;
+        stand.set(el, 'an');
+        if (sicht.get(el) === false) { rein.unobserve(el); fertig([el]); continue; }
+        G.laufend++; G.bereit.push({ el: el, dir: x.dir, i: platz++, los: los });
+      }
+      if (G.bereit.length && !G.plan) G.plan = requestAnimationFrame(gStarte);
+    }
+    function los(x) {
+      var el = x.el;
+      if (!el.isConnected) { stand.delete(el); G.laufend--; return; }
+      rein.unobserve(el);
+      if (sicht.get(el) === false) { fertig([el]); G.laufend--; return; }
+      el.style.willChange = 'transform, opacity';
+      try { an(el, x.dir, x.i); } catch (f) {  }
+      setTimeout(function () { el.style.willChange = ''; G.laufend--; gPumpen(); }, x.i * TAKT + DAUER);
+    }
+    G.pumpen.push(pumpe);
     var quelle = o.wurzel || window, richtung = 1;
     function lage() { return o.wurzel ? o.wurzel.scrollTop : (window.scrollY || document.documentElement.scrollTop); }
     var zuletzt = 0; requestAnimationFrame(function () { zuletzt = lage(); });
-    quelle.addEventListener('scroll', function () { var y = lage(); if (y !== zuletzt) { richtung = y > zuletzt ? 1 : -1; zuletzt = y; } }, { passive: true });
     if (RUHIG) return {
       beobachte: function (el) { if (stand.get(el) !== 'an') { stand.set(el, 'an'); an(el, 1, 0); } },
       lass: function () {}
     };
     var rein = new IntersectionObserver(function (es) {
-      var neu = [], sofort = [];
+      var neu = [], yy = lage(); if (yy !== zuletzt) { richtung = yy > zuletzt ? 1 : -1; zuletzt = yy; }
       es.forEach(function (e) {
-        /* Oberchat 17.12.2026 (Robert: «wenn ein Mensch … schneller scrollt», hakelt und wackelt es): was bei der ersten Meldung nicht im Bild ist, steht sofort
-           fertig da, ohne Bewegung. Nur das erste Bild spielt seinen Auftritt; beim Scrollen startet nichts mehr. */
-        if (!gemeldet.has(e.target)) { gemeldet.add(e.target); if (!e.isIntersecting && stand.get(e.target) !== 'an') { stand.set(e.target, 'an'); sofort.push(e.target); return; } }
-        if (!e.isIntersecting || stand.get(e.target) === 'an') return;
+        sicht.set(e.target, e.isIntersecting);
+        if (!e.isIntersecting || stand.get(e.target) === 'an' || wartet.has(e.target)) return;
         var rh = e.rootBounds ? e.rootBounds.height : innerHeight;
-        if (e.intersectionRatio >= 0.15 || e.intersectionRect.height >= rh * 0.25) neu.push({ el: e.target, top: e.boundingClientRect.top });
+        if (e.intersectionRatio >= 0.15 || e.intersectionRect.height >= Math.min(rh * 0.25, 30)) neu.push({ el: e.target, top: e.boundingClientRect.top });
       });
-      if (sofort.length) { fertig(sofort); sofort.forEach(function (el) { rein.unobserve(el); }); }   /* 17.12.2026: fertig, nicht mehr messen */
       if (!neu.length) return;
       var dir = richtung;
       neu.sort(function (a, b) { return dir === 1 ? a.top - b.top : b.top - a.top; });
-      neu.forEach(function (x, k) { stand.set(x.el, 'an'); rein.unobserve(x.el); an(x.el, dir, Math.min(k, 7)); });
+      neu.forEach(function (x) { wartet.add(x.el); schlange.push({ el: x.el, dir: dir }); }); pumpe();
     }, { root: o.wurzel || null, threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.35, 0.5] });
     function ruheDraussen(el) {
       if (!el.isConnected || !el.offsetParent) return true;
@@ -59,12 +90,12 @@ window.__stillBeimScrollen = 1;   /* Oberchat 17.12.2026 (schnelles Scrollen, Re
         if (e.isIntersecting || stand.get(el) !== 'an') return;
         if (ruheDraussen(el)) weg.push(el); else spaeter.push(el);
       });
-      weg.forEach(function (el) { /* einmal, dann steht er (Oberchat 16.12.2026, Robert: «flackert total beim Scrollen … ruckelig und wackelig»): kein Zurücksetzen */ });
+      weg.forEach(function (el) {  });
       spaeter.forEach(function (el) { nachsehen.set(el, setTimeout(function () { nachsehen.delete(el); if (stand.get(el) === 'an') { raus.unobserve(el); raus.observe(el); } }, 200)); });
     }, { root: o.wurzel || null, rootMargin: '160px 0px 160px 0px', threshold: 0 });
     return {
-      beobachte: function (el) { if (el && el.nodeType === 1) rein.observe(el); },   /* 17.12.2026 (Oberchat, schnelles Scrollen): kein Zurücksetzen, der zweite Beobachter misst nicht mehr */
-      lass: function (el) { rein.unobserve(el); raus.unobserve(el); stand.delete(el); clearTimeout(nachsehen.get(el)); nachsehen.delete(el); }
+      beobachte: function (el) { if (el && el.nodeType === 1) rein.observe(el); },
+      lass: function (el) { wartet.delete(el); for (var j = G.bereit.length; j--;) if (G.bereit[j].el === el && G.bereit[j].los === los) { G.bereit.splice(j, 1); G.laufend--; } for (j = fQ.length; j--;) if (fQ[j] === el) fQ.splice(j, 1); rein.unobserve(el); raus.unobserve(el); stand.delete(el); clearTimeout(nachsehen.get(el)); nachsehen.delete(el); }
     };
   };
 })();

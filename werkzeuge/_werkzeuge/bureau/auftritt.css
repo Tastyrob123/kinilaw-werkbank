@@ -16,9 +16,9 @@
 /* Robert 06.12.2026 (Wiederkehr, TEMPO.md): der Weg folgt dem Scrollen, --wk-dir 1 von unten, -1 von oben (wiederkehr.js). Bilder: kein Aufdecken mehr (Robert: «Wer hat gesagt,
    dass die Bilder jetzt so hochfahren sollen, wie so ein Fenster, das sich öffnet?»), das Foto ist ganz zu sehen, zoomt von 1,15 auf 1 und blendet dabei ein, 1,2 s. Titel 80 ms je Zeile + 45 ms je Wort. */
 @keyframes fd-roll{from{translate:0 calc(var(--wk-dir,1)*105%);opacity:0}40%{opacity:1}}
-@keyframes fd-hoch{from{translate:0 calc(var(--wk-dir,1)*48px);opacity:0;filter:blur(8px)}60%{opacity:1;filter:blur(0)}}
+@keyframes fd-hoch{from{translate:0 calc(var(--wk-dir,1)*48px);opacity:0}60%{opacity:1}}
 @keyframes fd-hoch-s{from{translate:0 calc(var(--wk-dir,1)*48px);opacity:0}60%{opacity:1}}
-@keyframes ce-feder{from{translate:0 calc(var(--wk-dir,1)*48px);scale:.94;opacity:0;filter:blur(8px)}60%{opacity:1;filter:blur(0)}}
+@keyframes ce-feder{from{translate:0 calc(var(--wk-dir,1)*48px);scale:.94;opacity:0}60%{opacity:1}}
 @keyframes ce-feder-s{from{translate:0 calc(var(--wk-dir,1)*48px);scale:.94;opacity:0}60%{opacity:1}}
 @keyframes ce-zoom{from{scale:1.05;opacity:0}}
 /* Titel: jede Zeile rollt aus ihrer Maske (die Wörter einer Zeile tragen dieselbe Zeilennummer --z, auftritt.js); Polster für Unterlängen und kursive Serifen */

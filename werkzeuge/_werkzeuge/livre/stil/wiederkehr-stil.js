@@ -33,6 +33,15 @@
       zaehle(z, parseFloat(z.getAttribute('data-ko-zahl')), 1400, Math.min(i, 7) * 110, function (v) { z.textContent = v.toFixed(1); }, inout3);
     }
   }
+  /* Endwert ohne Zählen (Gegenprüfung 18.12.2026), Schreibweise wie beim Zählen */
+  function zahlenFertig(el) {
+    $$('[data-zahl]', el).concat(el.matches('[data-zahl]') ? [el] : []).forEach(function (z) {
+      var ziel = parseFloat(z.getAttribute('data-zahl')); z.__lief = true; z.__wkNr = (z.__wkNr || 0) + 1;
+      z.textContent = z.hasAttribute('data-komma') ? ziel.toFixed(1).replace('.', ',') : String(Math.round(ziel));
+    });
+    var k = el.classList.contains('ko') && el.querySelector('[data-ko-zahl]');
+    if (k) { k.__lief = true; k.__wkNr = (k.__wkNr || 0) + 1; k.textContent = parseFloat(k.getAttribute('data-ko-zahl')).toFixed(1); }
+  }
   var klasse = function (el) { return el.classList.contains('her__st') ? 'st-da' : el.classList.contains('ko') ? 'ko-da' : 'da'; };
   var stuecke = function (el) { return el.hasAttribute('data-g') ? [el].concat($$('[data-r]', el)) : [el]; };
 
@@ -43,7 +52,7 @@
       if (el.classList.contains(k)) return;   /* das Buch hat das erste Mal schon gespielt */
       el.classList.remove('wk-zu');
       stuecke(el).forEach(function (x) { x.classList.add(k); });
-      zahlen(el);
+      if (el.__wkSofort) zahlenFertig(el); else zahlen(el);   /* 18.12.2026: ausserhalb des Bildes fertig gestellt: gleich der Endwert */
     },
     aus: function (el) {
       var k = klasse(el);

@@ -22,7 +22,7 @@ window.dxSpaeter = (function () { var q = [], an = false; function lauf() { var 
   }
   var runter = function () {
     if (zustand !== 'held') return;
-    zustand = 'zieht'; sperre = Date.now() + DAUER() + 500; binde();   /* 17.12.2026: ohne Scroll-Sperre fängt das Fenster selbst Rad und Wischen ab, solange der Vorhang zieht */
+    zustand = 'zieht'; sperre = Date.now() + DAUER() + 500; binde();
     scrollTo(0, 0);
     k.classList.add('dx-hoch'); kopf();
     requestAnimationFrame(function () { if (root) root.classList.add('dx-los'); requestAnimationFrame(function () { document.dispatchEvent(new Event('dx-vorhang-auf')); }); });
@@ -34,7 +34,7 @@ window.dxSpaeter = (function () { var q = [], an = false; function lauf() { var 
   };
   var hoch = function () {
     if (zustand !== 'unten' || scrollY > 2) return;
-    zustand = 'zieht'; sperre = Date.now() + DAUER() + 500; binde();   /* 17.12.2026: ohne Scroll-Sperre fängt das Fenster selbst Rad und Wischen ab, solange der Vorhang zieht */
+    zustand = 'zieht'; sperre = Date.now() + DAUER() + 500; binde();
     k.classList.remove('dx-weg');
     requestAnimationFrame(function () { if (zustand !== 'zieht') return; html.classList.add('dx-zu'); requestAnimationFrame(function () { if (zustand === 'zieht') k.classList.remove('dx-hoch'); }); });
     clearTimeout(uhr);
@@ -57,7 +57,7 @@ window.dxSpaeter = (function () { var q = [], an = false; function lauf() { var 
     if (!an() || ty == null) return;
     if (rundgang()) { e.preventDefault(); return; }
     var d = ty - e.touches[0].clientY;
-    if (zustand === 'zieht') { e.preventDefault(); return; }   /* 17.12.2026: kein Verschieben der Seite, während der Vorhang zieht */
+    if (zustand === 'zieht') { e.preventDefault(); return; }
     if (zustand === 'held') { e.preventDefault(); if (d > 24 && Date.now() >= sperre) runter(); }
     else if (zustand === 'unten' && scrollY <= 2 && d < -24 && Date.now() >= sperre) { e.preventDefault(); hoch(); }
   };
@@ -72,7 +72,7 @@ window.dxSpaeter = (function () { var q = [], an = false; function lauf() { var 
   addEventListener('keydown', function (e) {
     if (!an() || rundgang() || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     var r = ['ArrowDown', 'PageDown', ' ', 'End'].indexOf(e.key) >= 0, h = ['ArrowUp', 'PageUp', 'Home'].indexOf(e.key) >= 0;
-    if (zustand === 'zieht' && (r || h)) { e.preventDefault(); return; }   /* 17.12.2026: Tasten schieben die Seite nicht, während der Vorhang zieht */
+    if (zustand === 'zieht' && (r || h)) { e.preventDefault(); return; }
     if (zustand === 'held' && r) { e.preventDefault(); runter(); }
     else if (zustand === 'unten' && scrollY <= 2 && h) { e.preventDefault(); hoch(); }
   });
@@ -81,7 +81,12 @@ window.dxSpaeter = (function () { var q = [], an = false; function lauf() { var 
   var richte = function () {
     var ein = mq.matches;
     k.classList.toggle('dx-zieht', ein);
-    if (!ein) { html.classList.remove('dx-zu'); k.classList.remove('dx-hoch', 'dx-weg'); zustand = 'held'; if (oben) oben.classList.remove('dx-aus'); binde(); return; }
+    if (!ein) {
+      var war = zustand; clearTimeout(uhr);
+      html.classList.remove('dx-zu'); k.classList.remove('dx-hoch', 'dx-weg'); zustand = 'held'; if (oben) oben.classList.remove('dx-aus'); binde();
+      if (root && war !== 'unten') { root.classList.add('dx-los'); document.dispatchEvent(new Event('dx-vorhang-auf')); }
+      return;
+    }
     if (zustand === 'held') { html.classList.add('dx-zu'); scrollTo(0, 0); }
     binde();
   };
@@ -169,14 +174,19 @@ dxSpaeter(function () {
     hinweis.hidden = !leer;
   };
   var sichtbar = function (el, an) { if (el) el.style.display = an ? '' : 'none'; };
-  var fuelle = function (m, bsp) {
+  var kopfZeit = function (n) {
+    var k = lx.querySelector('.dx-lx-bkopf .dx-mono'); if (!k || (k._tage || 14) === n) return;
+    for (var c = k.lastChild; c; c = c.previousSibling) if (c.nodeType === 3 && /\S/.test(c.nodeValue)) { c.nodeValue = 'Visitors · last ' + n + ' days'; k._tage = n; return; }
+  };
+  var fuelle = function (m, bsp, zeitraum) {
+    var tz = zeitraum > 14 ? zeitraum : 14; kopfZeit(tz);
     var tage = m.je_tag.slice(-14).map(function (x) { return Math.max(0, Number(x && x.besuche) || 0); });
-    var sum = tage.reduce(function (a, b) { return a + b; }, 0);
+    var sum = (tz > 14 ? m.je_tag.slice(-tz) : tage).reduce(function (a, x) { return a + (typeof x === 'number' ? x : Math.max(0, Number(x && x.besuche) || 0)); }, 0);
     while (tage.length < 14) tage.unshift(0);
     var mx = Math.max.apply(null, tage) || 1;
     $$('.dx-lx-b').forEach(function (b, i) { b.style.setProperty('--h', (100 * tage[i] / mx).toFixed(1) + '%'); b.setAttribute('data-v', tage[i]); });
     balken(); summen.forEach(function (x) { x.setAttribute('data-ziel', sum); });
-    var hk = liste(m.herkunft), hg = hk.reduce(function (a, x) { return a + Number(x.n); }, 0);
+    var hk = liste(m.herkunft), hg = Math.max(sum, hk.reduce(function (a, x) { return a + Number(x.n); }, 0));
     leerstand(lx.querySelector('.dx-lx-qs'), !hk.length);
     zq.forEach(function (r, i) {
       var x = hk[i]; sichtbar(r, !!x); if (!x) return;
@@ -220,15 +230,16 @@ dxSpaeter(function () {
   var empfang = function (m) {
     m = m || {};
     var mein = ++abruf;
-    var zeige = function (d, bsp) { if (mein === abruf) fuelle(d, bsp); };
-    if (m.zahlen === 'beispiel') { (window.DX_BSP ? window.DX_BSP(14) : Promise.reject(new Error('ohne'))).then(function (d) { zeige(d, true); }).catch(function () { zeige(Array.isArray(m.je_tag) ? m : { je_tag: [] }, true); }); return; }
+    var zeige = function (d, bsp, zeitraum) { if (mein === abruf) fuelle(d, bsp, zeitraum); };
+    var lang = function () { zeige(m, false, m.je_tag.length); };
+    if (m.zahlen === 'beispiel') { (window.DX_BSP ? window.DX_BSP(14) : Promise.reject(new Error('ohne'))).then(function (d) { zeige(d, true); }).catch(function () { zeige(Array.isArray(m.je_tag) ? m : { je_tag: [] }, true, Array.isArray(m.je_tag) ? m.je_tag.length : 14); }); return; }
     if (m.beispiel || !Array.isArray(m.je_tag)) { zeige({ je_tag: [] }); return; }
     if (!m.je_tag.slice(-14).some(function (x) { return Number(x && x.besuche) > 0; })) { zeige({ je_tag: m.je_tag.slice(-14) }); return; }
     var weg = ''; try { weg = [].concat((JSON.parse(document.getElementById('maison-wege').textContent) || {}).registre || []).filter(Boolean)[0] || ''; } catch (f) {}
     var w14 = /tage=\d+/.test(weg) ? weg.replace(/tage=\d+/, 'tage=14') : '';
-    if (!w14) { zeige(m); return; }
+    if (!w14) { lang(); return; }
     fetch(w14, { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.ok && r.status !== 204 ? r.json() : Promise.reject(r.status); })
-      .then(function (d) { zeige(d && !d.beispiel && Array.isArray(d.je_tag) ? d : m); }).catch(function () { zeige(m); });
+      .then(function (d) { if (d && !d.beispiel && Array.isArray(d.je_tag)) zeige(d, false, 14); else lang(); }).catch(lang);
   };
   document.addEventListener('dx-reg', function (e) { empfang(e.detail); });
   if (window.DX_REG) empfang(window.DX_REG);
@@ -285,7 +296,7 @@ dxSpaeter(function () {
   var wk = Wiederkehr({
     an: function (el, dir, i) { if (el._gruppe) reihen(); var td = el.classList.contains('dx-skopf') ? 0 : (el._reihe != null ? el._reihe : i) * 0.11;
       el.style.setProperty('--wk-dir', dir); el.style.setProperty('--td', td.toFixed(2) + 's');
-      el.style.willChange = 'transform, opacity, filter'; clearTimeout(el._wc); el._wc = setTimeout(function () { el.style.willChange = ''; }, Math.round(td * 1000) + 1500);
+      el.style.willChange = 'transform, opacity'; clearTimeout(el._wc); el._wc = setTimeout(function () { el.style.willChange = ''; }, Math.round(td * 1000) + 1500);
       el.classList.add('dx-da'); },
     aus: function (el) { clearTimeout(el._wc); el.style.willChange = ''; if (el.classList.contains('dx-q18k')) el.classList.add('dx-gesehen'); window.dxZurueck(el, ['dx-da']); }
   });
@@ -294,7 +305,7 @@ dxSpaeter(function () {
     [].slice.call(e.target.querySelectorAll('img')).forEach(function (i) { if (i.loading === 'lazy') i.loading = 'eager'; if (i.decode) i.decode().catch(function () {}); }); }); }, { rootMargin: '0px 0px 900px 0px' });
   teile.forEach(function (t) { vor.observe(t); });
   var k = document.querySelector('.dx-kulisse');
-  r.classList.add('dx-los');   /* 17.12.2026 (Oberchat, schnelles Scrollen): auch hinter dem Vorhang gleich frei, die Kacheln stehen fertig da, wenn er hochgeht */
+  if (!k || !k.classList.contains('dx-zieht')) r.classList.add('dx-los');
 })();
 (function () {
   'use strict';
@@ -706,8 +717,6 @@ dxSpaeter(function () {
 (function () {
   'use strict';
   var r = document.querySelector('.dx-root'), o = document.querySelector('.dx-oben2'); if (!r || !o) return;
-  /* Oberchat 17.12.2026 (Robert: «wenn ein Mensch … schneller scrollt», hakelt und wackelt es): liegt der Vorhang davor, steht das Dashboard beim Hochziehen schon fertig da; kein Auftritt beim Scrollen */
-  var vorhang = document.querySelector('.dx-kulisse'); if (vorhang && vorhang.classList.contains('dx-zieht')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !window.Wiederkehr) return;
   var rail = o.querySelector('.dx-rail');
   if (rail) {

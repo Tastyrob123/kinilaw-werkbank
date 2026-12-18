@@ -1874,7 +1874,8 @@ function ausgleich(Z) {
 /* Was tun mit dem Ergebnis (Robert 05.12.2026: «ich weiß immer noch nicht, was ich jetzt mit den Ergebnissen anfangen soll»): die Farben, die nicht
    zum Haus gehören oder nur nahe dran sind, als Liste zum Ersetzen (Farbe im Entwurf → Farbe des Hauses mit Wert), fertig zum Kopieren für den Gestalter,
    und die zwei Schritte danach. Passt alles, steht dort, dass nichts zu ändern ist. */
-const aendern = j => j.messung.toene.slice(0, 8).filter(x => x.urteil !== 'gleich').sort((a, b) => b.anteil - a.anteil);
+/* Codex-Fund 17.12.2026: alle Farben des Entwurfs prüfen, nicht nur die acht grössten; sonst hiess es «nichts zu ändern», obwohl eine kleinere fremde Farbe da war */
+const aendern = j => j.messung.toene.filter(x => x.urteil !== 'gleich').sort((a, b) => b.anteil - a.anteil);
 function wasTun(j) {
   const liste = aendern(j);
   if (!liste.length) return `${st('check', esc(t('w_titel')), esc(t('w_unter')))}<section class="dx-p li-tun" data-r><ol class="li-tun__s"><li><span class="li-tun__n">${ic('check')}</span><div><b>${esc(t('w_gut'))}</b><p>${esc(t('w_guts'))}</p></div></li></ol></section>`;

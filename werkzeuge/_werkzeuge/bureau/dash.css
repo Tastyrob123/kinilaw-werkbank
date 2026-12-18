@@ -1615,7 +1615,7 @@ html:has(#ws-leiste.ws-weg [data-ws-lage="ruhig"]) .dx-root .dx-band,html:not(:h
      Seitenkarten läuft darum auf dem Foto statt auf dem Fotofeld, gleich gross und gleich schnell.
    - Zurückgesetzte Karten (ganz aus dem Bild gewesen) warten in ihrer Startlage auf der Seite, von der sie wiederkommen (schweben.js › aus), so springt beim Wiederkommen nichts. */
 @keyframes sw-feder-f{from{translate:0 calc(var(--wk-dir,1)*48px);scale:.94}}
-@keyframes sw-ein{from{opacity:0;filter:blur(8px)}60%{opacity:1;filter:blur(0)}}
+@keyframes sw-ein{from{opacity:0}60%{opacity:1}}
 @keyframes sw-ein-s{from{opacity:0}60%{opacity:1}}
 @keyframes sw-bild-z{from{scale:1.05}}
 .dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw]:not(.sw-da){opacity:1}

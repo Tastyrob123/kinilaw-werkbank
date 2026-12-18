@@ -10,7 +10,7 @@
 @keyframes ef-karte{from{translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}}
 @keyframes ef-hoch{from{translate:0 calc(var(--wk-dir,1) * 48px)}}
 @keyframes ef-hell{from{opacity:0}}
-@keyframes ef-scharf{from{filter:blur(8px)}}
+@keyframes ef-scharf{from{}}
 @keyframes ef-roll{from{transform:translateY(calc(var(--wk-dir,1) * 105%))}}
 /* Fotos ab dem ersten Bild voll sichtbar, sie zoomen nur (Auftrag Leerbleiben 06.12.2026: «Bilder sind ab dem ersten Bild voll sichtbar und zoomen nur»; vorher blendeten
    sie dabei von 0 ein, durch die Glastafel sah man solange nur den verschwommenen Grund). Zoom 1,15 → 1, Dauer 1,8 s und Kurve bleiben. */

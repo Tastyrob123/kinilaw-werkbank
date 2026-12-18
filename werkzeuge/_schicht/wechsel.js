@@ -319,15 +319,16 @@
        Gehalten wird jetzt nur, wenn sich etwas ändert: der Kasten oder sein Inhalt ändert die Grösse (ResizeObserver, noch vor dem Zeichnen), der Kasten wird
        gescrollt (Werkzeug oder Browser), die Leiste wird umgebaut (Beobachter der Leiste, flipBau), dazu DOMContentLoaded, load und als Netz alle 100 ms. */
     var lt0 = performance.now(), haltAus = false, haltRO = null, haltK = null, haltUhr = 0;
-    var haltEnde = function () { if (haltAus) return; haltAus = true; clearInterval(haltUhr); document.removeEventListener('scroll', haltRollen, true); if (haltRO) haltRO.disconnect(); leisteHalten.pruef = null; };
+    var haltEnde = function () { if (haltAus) return; haltAus = true; clearInterval(haltUhr); document.removeEventListener('scroll', haltRollen, { capture: true }); if (haltRO) haltRO.disconnect(); leisteHalten.pruef = null; };
     var haltPruef = function () {
       if (haltAus) return; if (selbst || performance.now() - lt0 > 8000) return haltEnde();
       leisteHalten();
       var k = leisteHalten.k;
       if (k && k !== haltK && window.ResizeObserver) { haltK = k; if (haltRO) haltRO.disconnect(); haltRO = new ResizeObserver(function () { if (!haltAus && !selbst) leisteHalten(); }); haltRO.observe(k); Array.prototype.forEach.call(k.children, function (c) { haltRO.observe(c); }); }
     };
-    var haltRollen = function (ev) { if (haltAus || selbst) return; var k = leisteHalten.k; if (k && ev.target === k && Math.abs(k.scrollTop - leistenLage) > 1) leisteHalten(); };
-    document.addEventListener('scroll', haltRollen, true);
+    var hrPlan = 0;   /* Gegenprüfung 18.12.2026: das Ereignis merkt sich nur, dass die Leiste gerollt hat; gemessen wird im nächsten Bild */
+    var haltRollen = function (ev) { if (haltAus || selbst || hrPlan || ev.target !== leisteHalten.k) return; hrPlan = requestAnimationFrame(function () { hrPlan = 0; var k = leisteHalten.k; if (!haltAus && !selbst && k && Math.abs(k.scrollTop - leistenLage) > 1) leisteHalten(); }); };
+    document.addEventListener('scroll', haltRollen, { capture: true, passive: true });   /* 18.12.2026: passiv */
     var haltPlan = 0; haltUhr = setInterval(function () { if (haltPlan) return; haltPlan = 1; requestAnimationFrame(function () { haltPlan = 0; haltPruef(); }); }, 100);   /* am Anfang eines Bildes: das Layout dieses Bildes wird ohnehin gerechnet */
     document.addEventListener('DOMContentLoaded', haltPruef);
     window.addEventListener('load', function () { haltPruef(); setTimeout(function () { haltPruef(); haltEnde(); }, 500); });
@@ -1300,15 +1301,30 @@
       });
     });
   }
-  addEventListener('scroll', function (ev) {
-    var t = ev.target, el = (t === document || t === document.documentElement || t === document.body) ? null : t;
-    if (el && (el.closest('aside') || el.scrollHeight - el.clientHeight < 200)) return;
+  /* 18.12.2026 (Oberchat, Robert: «weder flüssig …»): der Lauscher merkt sich nur, wer gescrollt hat; gerechnet wird einmal im nächsten Bild.
+     Die Höhe jeder Fläche wird höchstens einmal je Sekunde gelesen (am Anfang des Bildes), nie in jedem Scroll-Ereignis. */
+  var hoehe = new WeakMap(), gerollt = null, gplan = 0;
+  function mass(el) {
+    var m = hoehe.get(el || window), jetzt = performance.now();
+    if (!m || jetzt - m.t > 1000) { m = { t: jetzt, max: el ? el.scrollHeight - el.clientHeight : document.documentElement.scrollHeight - innerHeight, rand: el ? !!el.closest('aside') : false }; hoehe.set(el || window, m); }
+    return m;
+  }
+  function gleiteJetzt() {
+    gplan = 0; var el = gerollt; gerollt = null;
+    if (el === false) return;
+    var m = mass(el);
+    if (el && (m.rand || m.max < 200)) return;
     var y = el ? el.scrollTop : scrollY, k = el || window, alt = lage.get(k);
     if (alt === undefined) { lage.set(k, y); return; }
-    var d = y - alt, max = el ? el.scrollHeight - el.clientHeight : document.documentElement.scrollHeight - innerHeight;
-    if (y < 80 || y >= max - 4) { lage.set(k, y); if (weg) setze(false); return; }
+    var d = y - alt;
+    if (y < 80 || y >= m.max - 4) { lage.set(k, y); if (weg) setze(false); return; }
     if (d > 8) { lage.set(k, y); if (!weg) setze(true); }
     else if (d < -8) { lage.set(k, y); if (weg) setze(false); }
+  }
+  addEventListener('scroll', function (ev) {
+    var t = ev.target;
+    gerollt = (t === document || t === document.documentElement || t === document.body) ? null : t;
+    if (!gplan) gplan = requestAnimationFrame(gleiteJetzt);
   }, { capture: true, passive: true });
   document.addEventListener('focusin', function (e) { if (weg && e.target.closest && e.target.closest(UNTEN + ',' + OBEN)) setze(false); });
   /* Firefox-Durchgang 10.12.2026: ein Rundgang, der auf eine weggeglittene Leiste zeigt, holt sie damit zurück */

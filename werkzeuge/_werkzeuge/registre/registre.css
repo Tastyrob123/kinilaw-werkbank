@@ -298,7 +298,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold)}
    Prüfung 07.12.2026, registre-F24, F19, F20: Unschärfe nur beim Zeigen einer Ansicht. Was beim Scrollen hereinkommt oder schon einmal gespielt hat, spielt
    denselben Auftritt (Weg, Zoom, Deckkraft, Dauer, Kurve, Staffel) ohne Unschärfe (registre.js WK_R.an setzt .rg-oblur): Unschärfe auf grossen Flächen
    rechnete der Browser beim Scrollen in jedem Bild neu. */
-@keyframes rg-feder{from{translate:0 calc(var(--rg-dir,1) * 48px);scale:.94;opacity:0;filter:blur(8px)}60%{filter:blur(0)}}
+@keyframes rg-feder{from{translate:0 calc(var(--rg-dir,1) * 48px);scale:.94;opacity:0}60%{}}
 @keyframes rg-feder-o{from{translate:0 calc(var(--rg-dir,1) * 48px);scale:.94;opacity:0}}
 @keyframes rg-zoom{from{scale:1.05}}
 @keyframes rg-zeile{from{translate:0 calc(var(--rg-dir,1) * 28px);opacity:0}}
@@ -492,7 +492,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold)}
    Flüssig in Safari (gemessen mit safaridriver): Der Rahmen (Fläche, Rand, Schatten) liegt auf einer eigenen Ebene (::before, bei den Kacheln der Länder ::after)
    und blendet nur über opacity ein; Safari zeichnet dabei nichts neu. Linien und Flächen, in denen ein Foto liegt (.rg-z), stehen mit dem Foto. */
 @keyframes rg-feder-weg{from{translate:0 calc(var(--rg-dir,1) * 48px);scale:.94}}
-@keyframes rg-teil{from{opacity:0;filter:blur(8px)}60%{filter:blur(0)}}
+@keyframes rg-teil{from{opacity:0}60%{}}
 @keyframes rg-teil-o{from{opacity:0}}
 @keyframes rg-bild-zoom{from{scale:1.05}}
 .rg-bild[data-r]{--rg-i:var(--i,0)}   /* Teile spielen mit der Verzögerung ihrer Karte, nicht mit der eigenen Zeilennummer */

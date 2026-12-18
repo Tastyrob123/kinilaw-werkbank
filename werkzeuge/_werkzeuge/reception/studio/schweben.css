@@ -17,7 +17,7 @@ h2[data-sw],[data-sw="k"]{--weg:clamp(30px,3.2vw,48px);--kl:.97}
 /* TEMPO.md (06.12.2026): Karten und Kacheln 48 px, .94, 1,3 s, Kurve (.16,1,.3,1), Staffel 110 ms (bis 800 ms); Kacheln zusätzlich unscharf (8 px) in den ersten 60 %
    (.sw-u, höchstens 8 zugleich, schweben.js); Fotos zoomen von 1,15 in 1,8 s, ohne Aufdecken; Zeilen 1 s; Überschriften 1,4 s */
 @keyframes sw-feder{from{translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94);opacity:0}}
-@keyframes sw-feder-u{0%{translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94);opacity:0;filter:blur(8px)}60%{filter:blur(0)}100%{filter:none}}
+@keyframes sw-feder-u{0%{translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94);opacity:0}60%{}100%{}}
 @keyframes sw-bild{from{scale:1.05}}
 [data-sw]:not(.sw-da){translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94);opacity:0}
 h2[data-sw],[data-sw="k"]{--sw-weg:32px;--sw-kl:.97}
@@ -48,7 +48,7 @@ h2[data-sw].sw-da{animation-duration:1.4s}
    schweben.js) steht im Wartestand deckend da und kommt mit Weg, Grösse, Unschärfe, Dauer und Staffel wie bisher an seinen Platz; das Foto darin zoomt wie bisher.
    Nur das Einblenden aus Deckkraft 0 fällt für Stücke mit Foto weg. Gestartet wird es, sobald es ins Bild ragt (wiederkehr.js «sofort»). */
 @keyframes sw-feder-f{from{translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94)}}
-@keyframes sw-feder-fu{0%{translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94);filter:blur(8px)}60%{filter:blur(0)}100%{filter:none}}
+@keyframes sw-feder-fu{0%{translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94)}60%{}100%{}}
 [data-sw].sw-foto:not(.sw-da){opacity:1}
 [data-sw].sw-foto.sw-da{animation-name:sw-feder-f}
 [data-sw].sw-foto.sw-da.sw-u{animation-name:sw-feder-fu}
